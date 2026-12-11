@@ -10,7 +10,7 @@ This site describes a smart home and homelab that spans two houses: what is runn
 There are two houses. The **weekend house** is the hub: a 20U rack with a small Intel NUC running **Proxmox**, a NAS, a UPS, a few Raspberry Pis and a Mac mini. It runs **Home Assistant**, **InfluxDB** and **Grafana** for both houses, plus a firewalled container that serves a couple of personal web apps through a **Cloudflare Tunnel**. The **main house** stays an **Apple Home** house, with a small 12U rack and its own Proxmox box running Home Assistant just for alerts and history. The two houses are joined by **Tailscale**. Every failure opens a **GitHub issue**, every config lives in **Git**, and every morning **Claude** writes a digest of what happened in the house the day before.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph W["Weekend house (hub)"]
     PVE["Proxmox on a NUC"]
     HA1["Home Assistant VM"]

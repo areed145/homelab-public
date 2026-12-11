@@ -42,3 +42,4 @@ flowchart TB
   NAS --> B2
   NUC2 --> B2
   NUC & NUC2 --> GH
+```

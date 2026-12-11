@@ -3,15 +3,14 @@
 A couple of personal web apps used to run on a paid host. They now run at the weekend house, in one firewalled container, published through a **Cloudflare Tunnel**. The same tunnel carries Grafana, the entity service and Home Assistant on their own names, all behind **Cloudflare Access**.
 
 ```mermaid
-flowchart LR
+flowchart TB
   v["Visitor"] --> cf["Cloudflare DNS + TLS"]
-  cf -->|"public pages"| t
-  cf --> a{"Access<br/>email code"} --> t["Tunnel<br/>(outbound from the container)"]
-  t --> site["Personal site :10000"]
-  t --> g["nginx → Grafana :3000"]
-  t --> e["Entity service :8095"]
-  t --> h["Home Assistant :80<br/>(+ its own login)"]
-  gh["GitHub main moves"] -. "runner on the host" .-> dep["build + health check<br/>roll back if unhealthy"]
+  cf -->|"public pages"| t["Tunnel<br/>(outbound from the container)"]
+  cf --> a{"Access<br/>email code"} --> t
+  t --> site["Personal site"]
+  t --> g["nginx → Grafana"]
+  t --> e["Entity service"]
+  t --> h["Home Assistant<br/>+ its own login"]
 ```
 
 ## The container

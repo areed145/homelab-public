@@ -1,13 +1,19 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 # Architecture
 
 Every diagram on this page is drawn with Mermaid, so you can copy the source into your own docs and edit it. Addresses are left out on purpose; where a subnet matters it's written as `<weekend-lan>` or `<main-lan>`.
 
-**Colour key:** orange is Home Assistant, purple is compute, teal is storage, blue is cloud, grey is Apple Home, black is GitHub. Dashed boxes are planned.
+**Colour key:** orange with a thick border is Home Assistant, purple is compute, teal is storage, blue is network and cloud, light orange is hubs, green is power, grey is Apple Home and GitHub. Dashed boxes are planned.
 
 ## Both houses
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph main["Main house · 12U rack"]
     mapple["Apple Home<br/>HomeView · Apple TV · HomePod mini"]:::apple
     mha["Proxmox on the NUC 7<br/>Home Assistant VM<br/>subnet router"]:::core
@@ -47,63 +53,64 @@ flowchart LR
   cf -->|"outbound only"| web
   cf -->|"behind Access"| graf
 
-  classDef cloud fill:#90caf9,stroke:#1565c0,color:#0d47a1
-  classDef core fill:#ff7043,stroke:#bf360c,color:#fff,stroke-width:3px
-  classDef compute fill:#7e57c2,stroke:#4527a0,color:#fff
-  classDef storage fill:#00897b,stroke:#004d40,color:#fff
+  classDef cloud fill:#bbdefb,stroke:#1565c0,color:#0d47a1
+  classDef core fill:#ffccbc,stroke:#bf360c,color:#4e1a00,stroke-width:3px
+  classDef compute fill:#d1c4e9,stroke:#4527a0,color:#311b92
+  classDef storage fill:#b2dfdb,stroke:#004d40,color:#004d40
   classDef apple fill:#eceff1,stroke:#546e7a,color:#263238
-  classDef gh fill:#24292f,stroke:#000,color:#fff
+  classDef gh fill:#e0e0e0,stroke:#24292f,color:#24292f,stroke-width:2px
 ```
 
 ## Weekend house: today and planned
 
 ```mermaid
-flowchart TB
-  subgraph net["Network"]
-    fiber["Fiber router<br/>bridge mode"] --> eero["eero Max 7<br/>router · Thread BR"]
-    eero --- eero2["eero Pro 6<br/>mesh · Thread BR"]
-    eero --> sw["24-port unmanaged switch"]
-  end
-  subgraph rack["Rack"]
-    ups["CyberPower 2U UPS"]:::power
-    solix["Anker SOLIX<br/>power station"]:::power
-    nuc["Proxmox NUC"]:::compute
-    mac["Mac mini<br/>admin · backup route"]:::compute
-    kvm["JetKVM ×2"]:::compute
-    nas["UGREEN NAS<br/>8 TB"]:::storage
-    pis["Raspberry Pis"]:::compute
-    solix --> ups -. "USB · NUT" .-> nuc
-  end
-  subgraph guests["Proxmox guests"]
-    ha["VM 100 Home Assistant OS"]:::core
-    ct110["CT 110 InfluxDB 2"]:::compute
-    ct111["CT 111 Grafana + nginx<br/>entity service"]:::compute
-    ct112["CT 112 web<br/>Docker · cloudflared · digest"]:::compute
-  end
-  sw --- nuc & mac & nas & pis & hubs
-  nuc --> guests
-  subgraph hubs["Hubs"]
-    hue["Hue Bridge<br/>~25 bulbs"]:::hub
-    eufy["eufy HomeBase 3<br/>4 cameras"]:::hub
-    abode["Abode alarm"]:::hub
-    tempest["Tempest hub"]:::hub
-    rachio["Rachio 3 + hose timer"]:::hub
-  end
-  dns["dns1 · dns2<br/>AdGuard Home"]:::optional
-  radio["radio1 ADS-B · radio2 APRS"]:::optional
-  pis -.-> dns & radio
-  ha --- hubs
-  ha --> ct110 --> ct111
-  ha -. "HomeKit Bridge" .-> apple["Apple Home"]:::apple
-  hue --> apple
+flowchart LR
+  fiber["Fiber router<br/>bridge mode"]:::net --> eero["eero Max 7<br/>router · Thread BR"]:::net
+  eero -. mesh .- eero2["eero Pro 6<br/>mesh · Thread BR"]:::net
+  eero --> sw["24-port<br/>unmanaged switch"]:::net
+  sw --> nuc["Proxmox NUC"]:::compute
+  sw --> mac["Mac mini<br/>admin · backup route"]:::compute
+  sw --> nas["UGREEN NAS · 8 TB"]:::storage
+  sw --> pis["Raspberry Pis"]:::compute
+  sw --> kvm["JetKVM ×2"]:::compute
+  sw --> hue["Hue Bridge · ~25 bulbs"]:::hub
+  sw --> eufy["eufy HomeBase 3 · 4 cameras"]:::hub
+  eero -.- abode["Abode alarm"]:::hub
+  eero -. Wi-Fi .- tempest["Tempest hub"]:::hub
+  eero -.- rachio["Rachio 3 + hose timer"]:::hub
+  solix["Anker SOLIX"]:::power --> ups["CyberPower 2U UPS"]:::power
+  ups -. "USB · NUT" .-> nuc
+  pis -.-> dns["dns1 · dns2<br/>AdGuard Home"]:::optional
+  pis -.-> radio["radio1 ADS-B<br/>radio2 APRS"]:::optional
 
-  classDef compute fill:#7e57c2,stroke:#4527a0,color:#fff
-  classDef storage fill:#00897b,stroke:#004d40,color:#fff
-  classDef core fill:#ff7043,stroke:#bf360c,color:#fff,stroke-width:3px
-  classDef hub fill:#fb8c00,stroke:#e65100,color:#fff
-  classDef power fill:#43a047,stroke:#1b5e20,color:#fff
-  classDef apple fill:#eceff1,stroke:#546e7a,color:#263238
+  classDef net fill:#bbdefb,stroke:#0d47a1,color:#0d47a1
+  classDef compute fill:#d1c4e9,stroke:#4527a0,color:#311b92
+  classDef storage fill:#b2dfdb,stroke:#004d40,color:#004d40
+  classDef hub fill:#ffe0b2,stroke:#e65100,color:#5d2a00
+  classDef power fill:#c8e6c9,stroke:#1b5e20,color:#1b5e20
   classDef optional fill:#ede7f6,stroke:#7e57c2,color:#4527a0,stroke-dasharray: 5 5
+```
+
+What runs on the Proxmox host, and how it ties into Apple Home:
+
+```mermaid
+flowchart LR
+  nuc["Proxmox NUC"]:::compute --> ha["VM 100<br/>Home Assistant OS"]:::core
+  nuc --> ct110["CT 110<br/>InfluxDB 2"]:::compute
+  nuc --> ct111["CT 111<br/>Grafana + nginx<br/>entity service"]:::compute
+  nuc --> ct112["CT 112 web<br/>Docker · cloudflared<br/>digest"]:::compute
+  ha -->|history| ct110 --> ct111
+  ct110 --> ct112
+  hubs["Hue · eufy · Abode<br/>Tempest · Rachio · ecobee"]:::hub --> ha
+  ha -. "HomeKit Bridge" .-> apple["Apple Home"]:::apple
+  hue["Hue Bridge"]:::hub -. direct .-> apple
+  matter["Matter devices"]:::hub -. direct .-> apple
+  matter -. shared .-> ha
+
+  classDef compute fill:#d1c4e9,stroke:#4527a0,color:#311b92
+  classDef core fill:#ffccbc,stroke:#bf360c,color:#4e1a00,stroke-width:3px
+  classDef hub fill:#ffe0b2,stroke:#e65100,color:#5d2a00
+  classDef apple fill:#eceff1,stroke:#546e7a,color:#263238
 ```
 
 **Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7 is replaced by a NUC 15 and moves to the main house; Homebridge is retired; two Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ; the leftover Pis become radio receivers.
@@ -111,32 +118,32 @@ flowchart TB
 ## Main house: planned
 
 ```mermaid
-flowchart TB
-  gw["ISP fiber gateway<br/>bridge mode, Wi-Fi off"] --> eero["eero Pro<br/>router"]
-  eero --- beacon["eero Beacon"]
-  eero --> sw["Small switch<br/>12U rack"]
-  sw --- nuc["NUC 7 · Proxmox"]:::compute
+flowchart LR
+  gw["ISP fiber gateway<br/>bridge mode, Wi-Fi off"]:::net --> eero["eero Pro<br/>router"]:::net
+  eero -. mesh .- beacon["eero Beacon"]:::net
+  eero --> sw["Small switch<br/>12U rack"]:::net
+  sw --> nuc["NUC 7 · Proxmox"]:::compute
   ups["2U UPS"]:::power -. "USB · NUT" .-> nuc
   nuc --> ha["Home Assistant VM"]:::core
-  subgraph apple["Apple Home (unchanged)"]
-    atv["Apple TV · HomePod mini<br/>Thread border routers"]:::apple
-    hv["HomeView"]:::apple
-    eco["ecobee + 3 sensors"]:::apple
-    rachio["Rachio 3"]:::apple
-    roku["Roku TV · Streambar · Soundbar"]:::apple
-    leak["Eve Water Guard ×3"]:::optional
-    govee["Govee eave lights"]:::apple
-  end
   ha --- tempest["Tempest"]:::hub
   ha --- cam["Shed camera"]:::hub
-  ha -. "Matter, shared from Apple Home" .- leak & govee
-  ha -. "ecobee cloud" .- eco
-  ha --- roku
+  ha --- roku["Roku TV · Streambar<br/>Soundbar"]:::apple
+  ha -. "ecobee cloud" .- eco["ecobee + 3 sensors"]:::apple
+  ha -. "Matter, shared" .- leak["Eve Water Guard ×3"]:::optional
+  ha -. "Matter, shared" .- govee["Govee eave lights"]:::apple
+  subgraph apple["Apple Home (unchanged)"]
+    direction TB
+    atv["Apple TV · HomePod mini<br/>Thread border routers"]:::apple
+    hv["HomeView"]:::apple
+    rachio["Rachio 3"]:::apple
+  end
+  atv -. Thread .- leak
 
-  classDef compute fill:#7e57c2,stroke:#4527a0,color:#fff
-  classDef core fill:#ff7043,stroke:#bf360c,color:#fff,stroke-width:3px
-  classDef hub fill:#fb8c00,stroke:#e65100,color:#fff
-  classDef power fill:#43a047,stroke:#1b5e20,color:#fff
+  classDef net fill:#bbdefb,stroke:#0d47a1,color:#0d47a1
+  classDef compute fill:#d1c4e9,stroke:#4527a0,color:#311b92
+  classDef core fill:#ffccbc,stroke:#bf360c,color:#4e1a00,stroke-width:3px
+  classDef hub fill:#ffe0b2,stroke:#e65100,color:#5d2a00
+  classDef power fill:#c8e6c9,stroke:#1b5e20,color:#1b5e20
   classDef apple fill:#eceff1,stroke:#546e7a,color:#263238
   classDef optional fill:#ede7f6,stroke:#7e57c2,color:#4527a0,stroke-dasharray: 5 5
 ```
@@ -147,20 +154,24 @@ Two separate paths. **Tailscale** is for you: your phone and laptop reach both h
 
 ```mermaid
 flowchart LR
-  you["You, anywhere"] -->|Tailscale| r1["Weekend subnet router<br/>(Proxmox host; Mac mini failover)"]
-  you -->|Tailscale| r2["Main subnet router<br/>(HA add-on + Proxmox host)"]
+  you["You, anywhere"] -->|Tailscale| r1["Weekend subnet router<br/>Proxmox host<br/>Mac mini failover"]
+  you -->|Tailscale| r2["Main subnet router<br/>HA add-on + Proxmox host"]
   r1 --> lan1["Weekend LAN"]
   r2 --> lan2["Main LAN"]
   r2 -. "only InfluxDB + NAS SMB" .-> lan1
+```
+
+```mermaid
+flowchart TB
   visitor["Browser"] --> cf["Cloudflare DNS + TLS"]
+  cf -->|"public pages"| tun["Tunnel"]
   cf --> acc{"Cloudflare Access<br/>email code"}
-  cf -->|"public pages"| tun
-  acc -->|"grafana · entity · ha"| tun["Tunnel"]
+  acc -->|"grafana · entity · ha"| tun
   tun -. "outbound connection" .- ct["web container<br/>firewalled"]
   ct --> site["Personal site"]
   ct --> g["Grafana :3000"]
   ct --> e["Entity service"]
-  ct --> h["Home Assistant<br/>(+ its own login)"]
+  ct --> h["Home Assistant<br/>+ its own login"]
 ```
 
 The web container's Proxmox firewall allows outbound internet, the router's DNS, InfluxDB, and exactly the three ports above. Nothing else on the LAN or the tailnet, so a compromised app can't reach the NAS, Proxmox or the rest of Home Assistant.
@@ -229,7 +240,7 @@ flowchart TD
 ## Data
 
 ```mermaid
-flowchart LR
+flowchart TB
   wha["Weekend HA"] -->|"every state change"| b1[("homeassistant bucket")]
   mha["Main HA"] -->|"over Tailscale"| b3[("main-house bucket")]
   pve["Proxmox metric server"] --> b2[("proxmox bucket")]

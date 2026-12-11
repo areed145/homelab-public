@@ -14,14 +14,19 @@ Both houses use the same pattern, and it's the first thing to get right.
 ## Weekend house
 
 ```mermaid
-flowchart LR
-  isp["ISP fiber"] --> fr["Fiber router<br/>bridge mode"] --> eero["eero Max 7<br/>router · DHCP · Wi-Fi · Thread"]
+flowchart TB
+  fr["Fiber router<br/>bridge mode"] --> eero["eero Max 7<br/>router · DHCP · Wi-Fi · Thread"]
   eero -. mesh .- e2["eero Pro 6"]
   eero --> sw["24-port switch"]
   sw --> pve["Proxmox NUC<br/>vmbr0 bridge"]
-  pve --> ha["HA VM"] & c110["InfluxDB CT"] & c111["Grafana CT"] & c112["web CT<br/>(firewalled)"]
-  sw --> nas["NAS"] & mac["Mac mini"] & kvm["JetKVM ×2"] & pis["Pis"] & hue["Hue Bridge"] & eufy["eufy HomeBase"]
-  c112 -. "outbound tunnel" .-> cf["Cloudflare"]
+  sw --> nas["NAS"]
+  sw --> mac["Mac mini"]
+  sw --> kvm["JetKVM ×2"]
+  sw --> pis["Pis"]
+  sw --> hue["Hue Bridge"]
+  sw --> eufy["eufy HomeBase"]
+  pve --> guests["HA VM · InfluxDB CT<br/>Grafana CT · web CT"]
+  guests -. "web CT: outbound tunnel" .-> cf["Cloudflare"]
   pve -. "subnet router" .-> ts["Tailscale"]
   mac -. "failover router" .-> ts
 ```
@@ -29,8 +34,8 @@ flowchart LR
 ## Main house
 
 ```mermaid
-flowchart LR
-  isp["ISP fiber"] --> gw["ISP gateway<br/>bridge mode"] --> eero["eero Pro<br/>router"]
+flowchart TB
+  gw["ISP gateway<br/>bridge mode"] --> eero["eero Pro<br/>router"]
   eero -. mesh .- b["eero Beacon"]
   eero --> sw["rack switch"] --> nuc["NUC 7 · Proxmox"] --> ha["HA VM<br/>+ Tailscale add-on"]
   ha -. "subnet router" .-> ts["Tailscale"]
