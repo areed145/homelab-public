@@ -42,25 +42,29 @@ The daily digest, the weekly digest and the weather report share one template, i
 
 Rendered by the real report code with **made-up data**.
 
-=== "Daily email"
+=== "Daily digest"
 
-    <figure markdown>
-    ![An example daily digest email](../assets/examples/email-daily-light.png){ loading=lazy width="420" }
-    </figure>
+    A weekday at the weekend home: the house was empty 9 to 5, the heat ran a normal amount for the cold, and a door was left unlocked overnight.
 
-=== "Daily, full report"
+    ![An example daily digest, full report](../assets/examples/report-daily.png){ loading=lazy }
 
-    ![An example daily digest on the website](../assets/examples/report-daily-dark.png){ loading=lazy }
+=== "Weekly digest"
 
-=== "Weather email"
+    A Sunday-to-Saturday roundup against the four weeks before, with what the dailies raised and whether each was settled.
 
-    <figure markdown>
-    ![An example weather report email](../assets/examples/email-weather-dark.png){ loading=lazy width="420" }
-    </figure>
+    ![An example weekly digest, full report](../assets/examples/report-weekly.png){ loading=lazy }
 
-=== "Weather, full report"
+=== "Weather report"
 
-    ![An example weather report on the website](../assets/examples/report-weather-dark.png){ loading=lazy }
+    A cold front coming through mid-morning, with rain, lightning and a wind shift to the northwest. More on the [Weather](weather.md#the-weather-report) page.
+
+    ![An example weather report, full report](../assets/examples/report-weather.png){ loading=lazy }
+
+=== "Emails"
+
+    The short emails for the same three reports: daily, weekly and weather.
+
+    ![The three example emails side by side](../assets/examples/emails.png){ loading=lazy }
 
 ## Setup
 

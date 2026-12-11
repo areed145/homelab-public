@@ -23,13 +23,13 @@ An example, with made-up data: a cold front coming through mid-morning, with rai
 
 === "Full report"
 
-    ![Example weather report on the website](../assets/examples/report-weather-light.png){ loading=lazy }
+    ![Example weather report on the website](../assets/examples/report-weather.png){ loading=lazy }
 
-=== "Email"
+=== "Emails"
 
-    <figure markdown>
-    ![Example weather report email](../assets/examples/email-weather-dark.png){ loading=lazy width="420" }
-    </figure>
+    The short emails for the daily digest, weekly digest and weather report.
+
+    ![Example report emails](../assets/examples/emails.png){ loading=lazy }
 
 ## Tips
 
