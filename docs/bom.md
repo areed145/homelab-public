@@ -2,12 +2,24 @@
 
 Everything at both homes: what's installed, what's bought and waiting, and what's still to buy. Prices were checked in late November and early December 2026 and move often. Phones, laptops and tablets aren't listed. Individual bulbs, sensors and sprinkler zones are counted, not named.
 
+Pictures come from the makers' and retailers' sites and are there to show what each thing looks like. The rack itself, with everything in place, is on the [weekend home](houses/weekend-house.md#rack) page.
+
 !!! tip "If you're starting from scratch"
     You don't need all of this. The [minimum viable version](#minimum-viable-version) at the bottom lists the core pieces.
 
 ## Weekend home (the hub)
 
 ### Network and rack
+
+<div class="bom-gallery">
+<figure class="bom-pic"><img src="https://dlcdnwebimgs.asus.com/gain/be4f450f-0080-45d6-bad6-81171ebff654//w184" alt="ASUS NUC 15 Pro Slim" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>ASUS NUC 15 Pro Slim</strong><br>Proxmox host</figcaption></figure>
+<figure class="bom-pic"><img src="https://www.bhphotovideo.com/images/fb/samsung_mz_v9p1t0b_am_1tb_990_pro_pcie_1726547.jpg" alt="Samsung 990 Pro" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Samsung 990 Pro</strong><br>Boot and VM disk</figcaption></figure>
+<figure class="bom-pic"><img src="https://www.apple.com/v/mac-mini/specs/a/images/meta/mac-mini__dvce2jrm11w2_og.jpg?202406250225" alt="Mac mini" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Mac mini</strong><br>Admin station</figcaption></figure>
+<figure class="bom-pic"><img src="https://jetkvm.com/assets/jetkvm-DxPWUPOO.jpeg" alt="JetKVM" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>JetKVM</strong><br>Remote screen and BIOS</figcaption></figure>
+<figure class="bom-pic"><img src="https://c1.neweggimages.com/ProductImage/BR2DD25110715IJZ25B.jpg" alt="CyberPower CP1500PFCRM2U" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>CyberPower CP1500PFCRM2U</strong><br>2U UPS</figcaption></figure>
+<figure class="bom-pic"><img src="https://contentful.prod.eero.com/contentful/o8zdilputr65/3zHZUw4QGUNo71Mn0BSgDc/32ea429492ea535ed9695f4b90c6703f/Hero_Small_Fallback.webp" alt="eero Max 7" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>eero Max 7</strong><br>Router, Thread</figcaption></figure>
+<figure class="bom-pic"><img src="https://static.tp-link.com/TL-SG1024S(UN)1_large_1506507697035r.jpg" alt="TP-Link TL-SG1024S" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>TP-Link TL-SG1024S</strong><br>24-port switch</figcaption></figure>
+</div>
 
 | Qty | Item | Role | Price |
 | --- | --- | --- | --- |
@@ -41,6 +53,13 @@ Everything at both homes: what's installed, what's bought and waiting, and what'
 
 ### Hubs and devices
 
+<div class="bom-gallery">
+<figure class="bom-pic"><img src="https://www.assets.signify.com/is/image/Signify/046677458478-929001180603-Hue-Bridge-v2-NAM-RTP-Award" alt="Philips Hue Bridge" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Philips Hue Bridge</strong><br>Lights</figcaption></figure>
+<figure class="bom-pic"><img src="https://cdn.sanity.io/images/1d0v1es1/production/72ba868ae16160209b615321abd91ae32069e405-2400x1670.png" alt="Rachio 3" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Rachio 3</strong><br>Sprinklers</figcaption></figure>
+<figure class="bom-pic"><img src="https://images.ctfassets.net/a3qyhfznts9y/tAhx9GbLSgvREJlzikx3U/67ac2db737af000f102a095ba0c3544c/Smart_Thermostat_Premium_-_US.png" alt="ecobee" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>ecobee</strong><br>Thermostats</figcaption></figure>
+<figure class="bom-pic"><img src="https://www.evehome.com/sites/default/files/social_media/sm-eve-water-guard.jpg" alt="Eve Water Guard" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Eve Water Guard</strong><br>Leak sensor</figcaption></figure>
+</div>
+
 | Qty | Item | Notes |
 | --- | --- | --- |
 | 1 | Philips Hue Bridge + ~25 innr and Hue bulbs | Paired straight to Apple Home and to HA (local) |
@@ -58,6 +77,14 @@ Everything at both homes: what's installed, what's bought and waiting, and what'
 | 1 | Nest Protect | Stays on Google Home (no supported integration) |
 
 ### Bought, waiting to install
+
+<div class="bom-gallery">
+<figure class="bom-pic"><img src="https://www.evehome.com/sites/default/files/social_media/sm-eve-energy-family.png" alt="Eve Energy" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Eve Energy</strong><br>Matter plugs</figcaption></figure>
+<figure class="bom-pic"><img src="https://static.tp-link.com/upload/image-line/Tapo-S500_normal_20221228061503u.jpg" alt="Tapo S505" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Tapo S505</strong><br>Matter wall switch (S500 shown)</figcaption></figure>
+<figure class="bom-pic"><img src="https://www.wiimhome.com/assets/mini-hero-pc-XfbrneOd.webp" alt="WiiM Mini" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>WiiM Mini</strong><br>AirPlay audio</figcaption></figure>
+<figure class="bom-pic"><img src="https://www.emporiaenergy.com/assets/images/home/Monitor_90_001-e1750099281248.webp" alt="Emporia Vue" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Emporia Vue</strong><br>Energy monitor</figcaption></figure>
+<figure class="bom-pic"><img src="https://www.nooelec.com/store/media/wysiwyg/100700-small.png" alt="Nooelec NESDR SMArt" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Nooelec NESDR SMArt</strong><br>SDR for radio2</figcaption></figure>
+</div>
 
 | Qty | Item | Replaces | Price |
 | --- | --- | --- | --- |

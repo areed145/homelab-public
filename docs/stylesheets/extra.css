@@ -73,3 +73,12 @@
   --md-default-bg-color: #f6f5f3; --md-typeset-color: #1c1917;
 }
 [data-md-color-scheme="slate"] .md-typeset .mermaid { background: #f6f5f3; border-radius: 12px; padding: 12px; }
+
+/* Bill of materials picture strip */
+.md-typeset .bom-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin:1em 0 1.5em}
+.md-typeset .bom-gallery .bom-pic{width:auto;max-width:none;margin:0;background:var(--cb-card);border:1px solid var(--cb-line);border-radius:12px;padding:.6rem;text-align:center;display:flex;flex-direction:column}
+.md-typeset .bom-pic img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:8px}
+.md-typeset .bom-pic figcaption{font-style:normal;font-size:.68rem;line-height:1.35;margin:.5rem 0 0;color:var(--cb-muted);max-width:none}
+.md-typeset .bom-pic figcaption strong{color:var(--cb-ink)}
+.md-typeset .bom-pic.no-img img{display:none}
+.md-typeset .bom-pic.no-img::before{content:"";display:block;height:110px;border-radius:8px;background:var(--cb-chip)}
