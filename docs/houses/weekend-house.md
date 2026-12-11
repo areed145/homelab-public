@@ -1,6 +1,6 @@
-# Weekend house (the hub)
+# Weekend home (the hub)
 
-The weekend house has the bigger rack and runs everything that's shared: Home Assistant for this house, InfluxDB and Grafana for both houses, a NAS for backups, DNS, radio receivers and a small web stack.
+The weekend home has the bigger rack and runs everything that's shared: Home Assistant for this house, InfluxDB and Grafana for both homes, a NAS for backups, DNS, radio receivers and a small web stack.
 
 ## Rack, top to bottom
 
@@ -33,7 +33,7 @@ A 20U open-frame rack in a small room. On top of the rack sit the eero router, t
 | **Mac mini (M4, 16 GB)** | Admin station, backup Tailscale subnet router, Time Machine client, and a candidate for local AI (Ollama). |
 | **Raspberry Pis ×5** | Two become `dns1`/`dns2` (AdGuard Home); the rest are for [radio](../extras/radio.md); one is kept as a spare. |
 
-The NUC 7 (i5-7260U, 16 GB) turned out to be the bottleneck once the web apps moved in, so it's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe on ZFS) and the NUC 7 moves to the main house. See [Moving to a new Proxmox host](../runbooks/host-swap.md).
+The NUC 7 (i5-7260U, 16 GB) turned out to be the bottleneck once the web apps moved in, so it's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe on ZFS) and the NUC 7 moves to the main home. See [Moving to a new Proxmox host](../runbooks/host-swap.md).
 
 ## Hubs and devices
 
@@ -49,7 +49,7 @@ The NUC 7 (i5-7260U, 16 GB) turned out to be the bottleneck once the web apps mo
 
 ## What's done and what's left
 
-The full checklist is the [weekend house runbook](../runbooks/weekend-house.md).
+The full checklist is the [weekend home runbook](../runbooks/weekend-house.md).
 
 - [x] 1 Prep and backups
 - [x] 2 Proxmox on the NUC

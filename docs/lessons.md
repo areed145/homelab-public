@@ -21,7 +21,7 @@ The things that cost time, so they don't cost you any.
 - HA auto-discovers **the wrong NUT server** if the NAS also runs one.
 - **The InfluxDB integration moved to the UI.** HA imports the YAML connection and asks you to delete it; keep only the filters in YAML.
 - **ecobee** no longer needs a developer key (2026.3+): sign in with the account and a code.
-- The ecobee and eufy accounts each span **both houses**. Disable the other house's devices in each HA.
+- The ecobee and eufy accounts each span **both homes**. Disable the other house's devices in each HA.
 
 ## Apple Home
 
@@ -32,7 +32,7 @@ The things that cost time, so they don't cost you any.
 
 ## Network
 
-- **Two houses on the same eero default range can't both be routed by Tailscale.** Change one early. When you do, don't save eero's pre-filled `/16` mask: it covers the other range too.
+- **Two homes on the same eero default range can't both be routed by Tailscale.** Change one early. When you do, don't save eero's pre-filled `/16` mask: it covers the other range too.
 - **ISP gateways refuse bridge mode** while their "security" add-on or extenders are active.
 - **`.local` names don't cross Tailscale.**
 

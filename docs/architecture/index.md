@@ -6,32 +6,32 @@ hide:
 
 # Architecture
 
-Every diagram on this page is drawn with Mermaid, so you can copy the source into your own docs and edit it. Addresses are left out on purpose; where a subnet matters it's written as `<weekend-lan>` or `<main-lan>`.
+Every diagram on this page is drawn with Mermaid, so you can copy the source into your own docs and edit it. Where a subnet matters it's written as `<weekend-lan>` or `<main-lan>`.
 
 **Colour key:** orange with a thick border is Home Assistant, purple is compute, teal is storage, blue is network and cloud, light orange is hubs, green is power, grey is Apple Home and GitHub. Dashed boxes are planned.
 
-## Both houses
+## Both homes
 
 ```mermaid
 flowchart TB
-  subgraph main["Main house · 12U rack"]
+  subgraph main["Main home · 12U rack"]
     mapple["Apple Home<br/>HomeView · Apple TV · HomePod mini"]:::apple
     mha["Proxmox on the NUC 7<br/>Home Assistant VM<br/>subnet router"]:::core
     mapple --- mha
   end
   subgraph shared["Shared"]
     phone["Your phone · laptop"]:::cloud
-    ts["Tailscale<br/>one tailnet, both houses"]:::cloud
-    gh["GitHub<br/>alert issues, labelled per house<br/>repos: homelab · one HA config per house"]:::gh
+    ts["Tailscale<br/>one tailnet, both homes"]:::cloud
+    gh["GitHub<br/>alert issues, labelled per home<br/>repos: homelab · one HA config per home"]:::gh
     b2["Backblaze B2"]:::cloud
     phone --- ts
   end
-  subgraph wk["Weekend house · 20U rack"]
+  subgraph wk["Weekend home · 20U rack"]
     pve["Proxmox on the NUC 15<br/>subnet router"]:::compute
     wha["Home Assistant VM"]:::core
     wapple["Apple Home<br/>HomePods · Apple TVs"]:::apple
-    influx["InfluxDB<br/>one bucket per house"]:::compute
-    graf["Grafana<br/>one set of dashboards, both houses"]:::compute
+    influx["InfluxDB<br/>one bucket per home"]:::compute
+    graf["Grafana<br/>one set of dashboards, both homes"]:::compute
     web["Web container<br/>personal site · digest"]:::compute
     nas["NAS · Backrest"]:::storage
     pve --- wha
@@ -49,7 +49,7 @@ flowchart TB
   mha ==>|"VM backups · SMB only"| nas
   nas -->|encrypted| b2
   mha ==>|"history · InfluxDB port only"| influx
-  mha -.->|"watches the weekend house"| influx
+  mha -.->|"watches the weekend home"| influx
   cf -->|"outbound only"| web
   cf -->|"behind Access"| graf
 
@@ -61,7 +61,7 @@ flowchart TB
   classDef gh fill:#e0e0e0,stroke:#24292f,color:#24292f,stroke-width:2px
 ```
 
-## Weekend house: today and planned
+## Weekend home: today and planned
 
 ```mermaid
 flowchart LR
@@ -113,9 +113,9 @@ flowchart LR
   classDef apple fill:#eceff1,stroke:#546e7a,color:#263238
 ```
 
-**Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7 is replaced by a NUC 15 and moves to the main house; Homebridge is retired; two Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ; the leftover Pis become radio receivers.
+**Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7 is replaced by a NUC 15 and moves to the main home; Homebridge is retired; two Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ; the leftover Pis become radio receivers.
 
-## Main house: planned
+## Main home: planned
 
 ```mermaid
 flowchart LR
@@ -150,7 +150,7 @@ flowchart LR
 
 ## Remote and public access
 
-Two separate paths. **Tailscale** is for you: your phone and laptop reach both houses' LANs through subnet routers. **Cloudflare** is for the web: one outbound tunnel from a firewalled container publishes a personal site and, behind Cloudflare Access, Grafana, the entity service and Home Assistant. Nothing listens on a public port.
+Two separate paths. **Tailscale** is for you: your phone and laptop reach both homes' LANs through subnet routers. **Cloudflare** is for the web: one outbound tunnel from a firewalled container publishes a personal site and, behind Cloudflare Access, Grafana, the entity service and Home Assistant. Nothing listens on a public port.
 
 ```mermaid
 flowchart LR
@@ -183,8 +183,8 @@ flowchart LR
   ha["Home Assistant<br/>daily, keep 7"] --> nas
   ha --> nc["Home Assistant Cloud<br/>(latest only)"]
   pve["Proxmox<br/>nightly, all guests<br/>7 daily + 4 weekly"] --> nas["NAS shares"]
-  mpve["Main house Proxmox<br/>(over Tailscale)"] --> nas
-  mha["Main house HA"] --> b2
+  mpve["Main home Proxmox<br/>(over Tailscale)"] --> nas
+  mha["Main home HA"] --> b2
   mac["Mac mini"] -->|Time Machine| nas
   nas -->|"Backrest (restic)<br/>encrypted, daily"| b2[("Backblaze B2")]
   b2 -. "failure hook" .-> gh["GitHub issue"]
@@ -201,10 +201,10 @@ flowchart LR
   bk["Backrest failure hook"] -->|webhook| ha
   scr["Scrutiny (planned)<br/>failing drive"] -->|webhook| ha
   graf["Grafana alert rules<br/>rack hot, room cold, slow internet,<br/>UPS load, NAS full"] -->|webhook| ha
-  ha{"Home Assistant<br/>alert relay"} --> issue["GitHub issue<br/>labelled per house"]
+  ha{"Home Assistant<br/>alert relay"} --> issue["GitHub issue<br/>labelled per home"]
   hachecks["HA's own checks<br/>UPS on battery, no backup in 26 h"] --> ha
   graf2["Grafana: an HA stopped sending data"] -->|"GitHub direct<br/>(so HA can't hide its own outage)"| issue
-  watch["Main house HA:<br/>weekend house unreachable 10 min"] -->|direct| issue
+  watch["Main home HA:<br/>weekend home unreachable 10 min"] -->|direct| issue
 ```
 
 ## The daily digest

@@ -1,6 +1,6 @@
 # Public names (Cloudflare)
 
-A couple of personal web apps used to run on a paid host. They now run at the weekend house, in one firewalled container, published through a **Cloudflare Tunnel**. The same tunnel carries Grafana, the entity service and Home Assistant on their own names, all behind **Cloudflare Access**.
+A couple of personal web apps used to run on a paid host. They now run at the weekend home, in one firewalled container, published through a **Cloudflare Tunnel**. The same tunnel carries Grafana, the entity service and Home Assistant on their own names, all behind **Cloudflare Access**.
 
 ```mermaid
 flowchart TB

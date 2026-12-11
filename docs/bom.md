@@ -1,11 +1,11 @@
 # Bill of materials
 
-Everything at both houses: what's installed, what's bought and waiting, and what's still to buy. Prices were checked in late November and early December 2026 and move often. Phones, laptops and tablets aren't listed. Individual bulbs, sensors and sprinkler zones are counted, not named.
+Everything at both homes: what's installed, what's bought and waiting, and what's still to buy. Prices were checked in late November and early December 2026 and move often. Phones, laptops and tablets aren't listed. Individual bulbs, sensors and sprinkler zones are counted, not named.
 
 !!! tip "If you're starting from scratch"
     You don't need all of this. The [minimum viable version](#minimum-viable-version) at the bottom lists the core pieces.
 
-## Weekend house (the hub)
+## Weekend home (the hub)
 
 ### Network and rack
 
@@ -31,7 +31,7 @@ Everything at both houses: what's installed, what's bought and waiting, and what
 | 1 | Crucial 32 GB DDR5-5600 SO-DIMM (CT32G56C46S5) | NUC 15 memory; second slot free for 64 GB | $585 (RAM prices were high) |
 | 1 | Samsung 990 Pro 1 TB M.2 2280 (MZ-V9P1T0B/AM) | NUC 15 boot and VM disk (ZFS) | $248 |
 | 1 | UCTRONICS 19" 1U NUC rack mount | Test-fit; not listed for the NUC 15 | $40 |
-| 1 | Intel NUC 7 (NUC7i5BNK: i5-7260U, 16 GB DDR4, 500 GB M.2 SATA) | Old Proxmox host; moves to the main house | owned |
+| 1 | Intel NUC 7 (NUC7i5BNK: i5-7260U, 16 GB DDR4, 500 GB M.2 SATA) | Old Proxmox host; moves to the main home | owned |
 | 1 | Mac mini (M4, 16 GB, 256 GB) | Admin station, backup Tailscale route, Time Machine, local AI | owned |
 | 2 | JetKVM | Remote screen, keyboard and BIOS for the NUC and the Mac mini | owned |
 | 1 | UGREEN DXP2800 NAS + Toshiba N300 8 TB | Backups, Time Machine; bay 2 free for a mirror | owned |
@@ -92,7 +92,7 @@ Everything at both houses: what's installed, what's bought and waiting, and what
 - MyQ hub
 - An unused Pi-hole Pi (reflashed as DNS)
 
-## Main house
+## Main home
 
 ### Have
 
@@ -110,7 +110,7 @@ Everything at both houses: what's installed, what's bought and waiting, and what
 | 1 | Tempest weather station + hub | Hub moves into the rack |
 | 2 | Pura diffusers | Stay in their own app |
 | 1 | Govee Permanent Outdoor Lights Pro, 200 ft (Matter) | Eaves |
-| 1 | Intel NUC 7 | Arrives from the weekend house after the swap |
+| 1 | Intel NUC 7 | Arrives from the weekend home after the swap |
 
 ### To buy
 
@@ -123,11 +123,11 @@ Everything at both houses: what's installed, what's bought and waiting, and what
 | 1 | 2U rack UPS **with USB** (check the rack's depth) | model to pick |
 | — | Patch cables and labels | |
 
-The original plan was a Home Assistant Green here (~$130). Reusing the NUC 7 instead gives the same Proxmox setup as the weekend house, so the same scripts and habits work, and Proxmox can back the whole VM up.
+The original plan was a Home Assistant Green here (~$130). Reusing the NUC 7 instead gives the same Proxmox setup as the weekend home, so the same scripts and habits work, and Proxmox can back the whole VM up.
 
 ## Minimum viable version
 
-If you want the core of this at one house:
+If you want the core of this at one home:
 
 | Item | Why | Price |
 | --- | --- | --- |

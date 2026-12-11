@@ -1,14 +1,14 @@
-# Main house
+# Main home
 
-The main house stays an **Apple Home** house. The Apple TV and HomePod mini already run it, and nothing replaces them. What it adds is a small rack with a Proxmox box running Home Assistant, so the house gets the same alerts, history and backups as the weekend house without duplicating the heavy services.
+The main home stays an **Apple Home** house. The Apple TV and HomePod mini already run it, and nothing replaces them. What it adds is a small rack with a Proxmox box running Home Assistant, so the house gets the same alerts, history and backups as the weekend home without duplicating the heavy services.
 
 ## End state
 
 - Apple Home works as before, rebuilt as a home you own, with a **HomeView** in the kitchen as a third home hub.
 - The ISP's fiber gateway is in **bridge mode** with its Wi-Fi off, so the eero is the only router and Wi-Fi (no double NAT).
-- A **12U rack** in the office holds the network gear, a small UPS, and the **NUC 7** from the weekend house running Proxmox with a Home Assistant VM.
+- A **12U rack** in the office holds the network gear, a small UPS, and the **NUC 7** from the weekend home running Proxmox with a Home Assistant VM.
 - Home Assistant adds **leak sensors**, the **weather station**, the **shed camera** and the **TVs**, sends phone alerts for leaks, freezing and the shed at night, and opens a GitHub issue (labelled for this site) when something breaks.
-- It joins the tailnet as this house's subnet router, sends history to InfluxDB at the weekend house, backs up to B2, and Proxmox backs the whole VM up to the weekend house's NAS.
+- It joins the tailnet as this house's subnet router, sends history to InfluxDB at the weekend home, backs up to B2, and Proxmox backs the whole VM up to the weekend home's NAS.
 - The UPS's USB goes to the NUC for a "power out" alert and a clean shutdown.
 - **No Nabu Casa needed:** Apple Home already works remotely through the home hubs, and Tailscale reaches Home Assistant.
 
@@ -41,17 +41,17 @@ The weather hub is Wi-Fi only, so in the rack it just needs power and a good sig
 
 ## Phases
 
-The full checklist is the [main house runbook](../runbooks/main-house.md).
+The full checklist is the [main home runbook](../runbooks/main-house.md).
 
 
 - [x] 1 Prep and Apple Home rebuild (see [Rebuilding a home you don't own](../automation/apple-home.md#rebuilding-a-home-you-dont-own))
 - [ ] 2 Rack and network: bridge mode is done and the LAN has moved to its own range; the rack parts are on order
-- [ ] 3 Proxmox and Home Assistant on the NUC 7 (once it arrives from the weekend house)
-- [ ] 4 Tailscale, B2 backups, Proxmox backups to the weekend house's NAS, the UPS
+- [ ] 3 Proxmox and Home Assistant on the NUC 7 (once it arrives from the weekend home)
+- [ ] 4 Tailscale, B2 backups, Proxmox backups to the weekend home's NAS, the UPS
 - [ ] 5 Integrations
 - [ ] 6 Leak sensors
-- [ ] 7 Alerts, including one that watches the weekend house
+- [ ] 7 Alerts, including one that watches the weekend home
 - [ ] 8 History in Grafana
 
 !!! tip "The other house watches this one, and this one watches the other"
-    The weekend house's Grafana alerts when this house's Home Assistant stops sending data. This house's Home Assistant opens a GitHub issue *directly* if the weekend house is unreachable for 10 minutes, because that's the one alert that can't depend on the weekend house being up.
+    The weekend home's Grafana alerts when this house's Home Assistant stops sending data. This house's Home Assistant opens a GitHub issue *directly* if the weekend home is unreachable for 10 minutes, because that's the one alert that can't depend on the weekend home being up.

@@ -4,10 +4,10 @@
 
 | What | Where | When | Kept |
 | --- | --- | --- | --- |
-| Every Proxmox guest (weekend house) | NAS `proxmox` share | 02:30 nightly, snapshot mode, zstd | 7 daily + 4 weekly |
-| Every Proxmox guest (main house) | Same NAS, its own folder, over Tailscale | 03:30 nightly | 7 daily + 4 weekly |
-| Home Assistant (weekend house) | Local, NAS `homeassistant` share, Home Assistant Cloud | Daily | 7 (Cloud: latest only) |
-| Home Assistant (main house) | Local and B2 (HA's Backblaze integration) | Daily | 7 |
+| Every Proxmox guest (weekend home) | NAS `proxmox` share | 02:30 nightly, snapshot mode, zstd | 7 daily + 4 weekly |
+| Every Proxmox guest (main home) | Same NAS, its own folder, over Tailscale | 03:30 nightly | 7 daily + 4 weekly |
+| Home Assistant (weekend home) | Local, NAS `homeassistant` share, Home Assistant Cloud | Daily | 7 (Cloud: latest only) |
+| Home Assistant (main home) | Local and B2 (HA's Backblaze integration) | Daily | 7 |
 | The NAS's backup shares | B2 via Backrest (restic, encrypted) | 06:30 daily, after HA's backup window | 7 daily + 4 weekly; weekly prune, monthly check |
 | Mac mini | NAS `timemachine` share (500 GB cap) | Hourly | Time Machine |
 | Proxmox host config | The Git repo, via a nightly cron that copies guest configs, storage, jobs and firewall rules | 04:15 | Git history |
@@ -34,8 +34,8 @@ qm stop 900 && qm destroy 900 --purge 1
 
 ## Power
 
-- **Weekend house:** wall → Anker SOLIX power station → CyberPower CP1500PFCRM2U → rack. The UPS's USB goes to the Proxmox host, which runs **NUT** in netserver mode: it shuts itself down at low battery, Home Assistant reads charge, load and runtime, and the NAS shuts down 10 minutes after the host reports on-battery. Measured: ~9% load, about 80 minutes of runtime.
-- **Main house:** the same, with a smaller 2U UPS.
+- **Weekend home:** wall → Anker SOLIX power station → CyberPower CP1500PFCRM2U → rack. The UPS's USB goes to the Proxmox host, which runs **NUT** in netserver mode: it shuts itself down at low battery, Home Assistant reads charge, load and runtime, and the NAS shuts down 10 minutes after the host reports on-battery. Measured: ~9% load, about 80 minutes of runtime.
+- **Main home:** the same, with a smaller 2U UPS.
 - **BIOS:** *After Power Failure* → **Power On** on every box. The Mac mini has *Start up after a power failure* on (but FileVault makes it wait for a password, typed through JetKVM).
 - **Alerts:** UPS on battery is a GitHub issue and a phone push.
 

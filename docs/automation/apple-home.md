@@ -1,6 +1,6 @@
 # Apple Home and HomeKit Bridge
 
-Apple Home stays the everyday interface at both houses: the Home app, Siri, the HomeView, automations everyone in the house already knows. Home Assistant sits beside it.
+Apple Home stays the everyday interface at both homes: the Home app, Siri, the HomeView, automations everyone in the house already knows. Home Assistant sits beside it.
 
 **The rule for each device:**
 
@@ -11,7 +11,7 @@ Apple Home stays the everyday interface at both houses: the Home app, Siri, the 
 
 ## Retiring Homebridge
 
-Homebridge carried 37 accessories at the weekend house: every Hue light (as one plugin), the weather station, and a duplicate of the sprinkler controller.
+Homebridge carried 37 accessories at the weekend home: every Hue light (as one plugin), the weather station, and a duplicate of the sprinkler controller.
 
 | Was in Homebridge | Now |
 | --- | --- |
@@ -42,7 +42,7 @@ The HomeKit Bridge config is one package with an explicit include list, so nothi
 
 ## Rebuilding a home you don't own
 
-The main house's Apple Home belonged to someone else's Apple ID (you were only an admin), and Apple has no way to transfer ownership. The fix is to rebuild:
+The main home's Apple Home belonged to someone else's Apple ID (you were only an admin), and Apple has no way to transfer ownership. The fix is to rebuild:
 
 1. Controller backup of the old home, and scan every accessory's **setup code** into Controller while everything still works.
 2. Add a new home with you as owner. Check the Apple TV and HomePod list as hubs for it.

@@ -1,15 +1,15 @@
 # Roadmap
 
-What's next, in order, across both houses. The runbooks keep their phase numbers; this page is the order to do them in.
+What's next, in order, across both homes. The runbooks keep their phase numbers; this page is the order to do them in.
 
 ## 1. From anywhere, now
 
-- Order the main house's rack parts (switch, patch panel, power strip, **2U UPS with USB**) and three Eve Water Guards.
+- Order the main home's rack parts (switch, patch panel, power strip, **2U UPS with USB**) and three Eve Water Guards.
 - Host-swap prep: every password and token into the password manager; JetKVM Cloud 2FA.
 - Switch HA's VM to a portable CPU type, with its next update.
 - **A restore test:** last night's HA backup from B2, and a VM backup from the NAS to a spare ID.
 
-## 2. At the main house
+## 2. At the main home
 
 - Build the NUC 15 and install Proxmox.
 - Rack and network: mount the rack, reserve addresses, move the weather hub, wire the UPS.
@@ -32,10 +32,10 @@ If time runs short, 1 and 2 matter most.
 - Dashboard placeholders filled with real entities.
 - Write down the host-failure plan; a quarterly restore reminder.
 
-## 5. At the main house, once the NUC 7 is there
+## 5. At the main home, once the NUC 7 is there
 
 1. Wipe it; Proxmox and the HA VM; onboard.
-2. Tailscale, B2 backups, Proxmox backups to the weekend house's NAS, the UPS.
+2. Tailscale, B2 backups, Proxmox backups to the weekend home's NAS, the UPS.
 3. Integrations.
 4. History in Grafana (before alerts: the "watch each other" alerts need it).
 5. Alerts and monitoring.

@@ -1,6 +1,6 @@
 # Home Assistant
 
-Home Assistant OS runs as a **VM on Proxmox** at both houses (not on a Pi, not as a container). That gives whole-VM backups, snapshots before upgrades, live migration between hosts, and room for other services on the same box.
+Home Assistant OS runs as a **VM on Proxmox** at both homes (not on a Pi, not as a container). That gives whole-VM backups, snapshots before upgrades, live migration between hosts, and room for other services on the same box.
 
 ## The VM
 
@@ -48,7 +48,7 @@ echo "MAC: $(qm config "$vmid" | sed -n 's/^net0: virtio=\([^,]*\).*/\1/p')"
 
 ## Config in Git
 
-- `/config` is its own Git repo per house (`ha-config-<house>`), pushed from the **Studio Code Server** add-on with a deploy key that can write to that repo only.
+- `/config` is its own Git repo per home (`ha-config-<house>`), pushed from the **Studio Code Server** add-on with a deploy key that can write to that repo only.
 - `.gitignore`: `secrets.yaml`, `.storage/`, `.cloud/`, the database, logs.
 - **Packages:** `homeassistant: packages: !include_dir_named packages`, one file per feature (`homelab_alerts.yaml`, `network_status.yaml`, `influxdb.yaml`, `homekit_bridge.yaml`, `camera_snapshots.yaml`…). Files that need hardware not yet installed wait in `packages_available/` and are moved in when it arrives.
 - **Push-to-deploy:** a GitHub Actions runner on the Proxmox host calls an HA webhook that starts the Git pull add-on, so a push to the config repo is live in seconds.
@@ -78,4 +78,4 @@ echo "MAC: $(qm config "$vmid" | sed -n 's/^net0: virtio=\([^,]*\).*/\1/p')"
 
 ## Remote access
 
-Nabu Casa (renamed Home Assistant Link in Dec 2026) at the weekend house, for the iPhone app and Rachio's webhooks; Tailscale everywhere else. A planned phase drops Nabu Casa: the iPhone app's internal and external URL both point at HA's LAN address, reached through Tailscale with VPN On Demand, and push notifications still go through the app's own free relay.
+Nabu Casa (renamed Home Assistant Link in Dec 2026) at the weekend home, for the iPhone app and Rachio's webhooks; Tailscale everywhere else. A planned phase drops Nabu Casa: the iPhone app's internal and external URL both point at HA's LAN address, reached through Tailscale with VPN On Demand, and push notifications still go through the app's own free relay.

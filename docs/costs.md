@@ -18,4 +18,4 @@ What the finished setup costs to run each month, beyond what was already being p
 
 **Saved:** moving the web apps home from a paid host saved more than the whole list above (~$70/month).
 
-**No subscriptions needed** for eufy (local storage on the HomeBase), Rachio, Tempest, ecobee or eero (AdGuard does the blocking). The main house adds almost nothing: its B2 usage fits in the free tier and its rack adds ~15 W.
+**No subscriptions needed** for eufy (local storage on the HomeBase), Rachio, Tempest, ecobee or eero (AdGuard does the blocking). The main home adds almost nothing: its B2 usage fits in the free tier and its rack adds ~15 W.

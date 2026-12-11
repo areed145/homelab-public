@@ -16,7 +16,7 @@ Home Assistant is the relay for almost everything: one webhook, one token, one p
 | Backrest | Failed B2 backup, prune or check | Backrest hook (Shoutrrr `generic://`) → HA → issue |
 | Grafana | Rack above 85°F, a room below 55°F, internet slow (on the router's own speed test), UPS load above 70%, NAS over 85% | Grafana contact point → HA → issue |
 | Grafana | A house's HA stopped sending data | **GitHub direct**, so an HA outage can't hide itself |
-| Main house HA | Weekend house unreachable 10 minutes | Straight to GitHub, labelled for the weekend house |
+| Main home HA | Weekend home unreachable 10 minutes | Straight to GitHub, labelled for the weekend home |
 | Scrutiny (planned) | Failing drive | Webhook → HA → issue |
 | NAS | Disk and system warnings | Email |
 
@@ -57,8 +57,8 @@ automation:
 
 ## Watching each other
 
-- The weekend house's Grafana alerts when the main house's data stops arriving.
-- The main house's HA checks the weekend house's InfluxDB health endpoint and opens an issue itself if it's unreachable for 10 minutes. That's the one alert that can't depend on the weekend house being up.
+- The weekend home's Grafana alerts when the main home's data stops arriving.
+- The main home's HA checks the weekend home's InfluxDB health endpoint and opens an issue itself if it's unreachable for 10 minutes. That's the one alert that can't depend on the weekend home being up.
 
 ## Avoiding noise
 

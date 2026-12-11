@@ -1,6 +1,6 @@
 # Cameras
 
-**eufy** cameras on a HomeBase 3 at the weekend house (a solar SoloCam, three indoor cameras) and one at the main house. Local storage on the HomeBase, **no subscription**.
+**eufy** cameras on a HomeBase 3 at the weekend home (a solar SoloCam, three indoor cameras) and one at the main home. Local storage on the HomeBase, **no subscription**.
 
 - **Into Home Assistant:** the Eufy Mega Security integration from the Marketplace, signed in with a **separate eufy account** that the main account shares devices with. eufy asks for an emailed code the first time.
 - **Into Apple Home:** through HA's HomeKit Bridge, one accessory per camera.

@@ -1,6 +1,6 @@
 # Moving to a new Proxmox host
 
-The weekend house's NUC 7 (i5-7260U, 2 cores / 4 threads, 16 GB) became the bottleneck once the web apps moved in. It's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe), and the NUC 7 moves to the main house.
+The weekend home's NUC 7 (i5-7260U, 2 cores / 4 threads, 16 GB) became the bottleneck once the web apps moved in. It's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe), and the NUC 7 moves to the main home.
 
 **Goal: no lost telemetry.** Home Assistant moves **live** and never stops, InfluxDB is down for about a minute, and what HA recorded in that minute is written back afterwards from HA's own history. The old host keeps running everything until each guest moves, and stays intact for a week as the way back.
 
@@ -100,7 +100,7 @@ If a container won't come up: stop it on the new host and start it on the old on
 
 - [ ] **Next morning:** the backup and config record ran; the digest doesn't mention a gap; no new alerts.
 - [ ] **Update the repo:** inventory, hosts, rack.
-- [ ] **After a quiet week:** take the old host to the main house. It starts with a full wipe, since its disk still holds the old guests, tokens and keys.
+- [ ] **After a quiet week:** take the old host to the main home. It starts with a full wipe, since its disk still holds the old guests, tokens and keys.
 
 ## Rollback
 

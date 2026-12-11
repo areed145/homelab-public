@@ -1,13 +1,13 @@
-# Start here: one home
+# One home: what you need
 
-Everything else on this site describes two houses. This page is the version for **one home**: what you actually need, what's worth adding, and what you can skip. Follow it top to bottom.
+This is the guide for **one home**: what you actually need, what's worth adding, and what you can skip. Follow it top to bottom.
 
 Each piece is marked:
 
 - :material-check-circle:{ title="Needed" } **Needed:** the core. Without it, the rest doesn't hang together.
 - :material-thumb-up:{ title="Recommended" } **Recommended:** cheap or free, and you'll be glad you did it.
 - :material-plus-circle-outline:{ title="Optional" } **Optional:** nice to have. Add it when you want it, in any order.
-- :material-close-circle-outline:{ title="Skip" } **Skip with one home:** only exists because there are two houses.
+- :material-close-circle-outline:{ title="Skip" } **Skip with one home:** only needed when there are two homes.
 
 ## The one-home picture
 
@@ -50,7 +50,7 @@ flowchart TB
 | **A restore test** | Needed | Untested backups are a guess | [Backups](platform/backups.md#restore-test) |
 | **A password manager** and a credentials checklist | Needed | Every rebuild becomes a lookup | [Credentials checklist](platform/backups.md#credentials-checklist) |
 | **HA config in Git** | Recommended | Undo any change; a record of what you did | [Home Assistant](automation/home-assistant.md#config-in-git) |
-| **A runbook** in a private repo | Recommended | The only documentation you'll trust later | [Runbooks](runbooks/index.md) |
+| **A runbook** in a private repo | Recommended | The only documentation you'll trust later | [Runbooks](runbooks/weekend-house.md) |
 | **Failures as GitHub issues** | Recommended | Free, persistent, push to your phone | [Alerts](platform/alerts.md) |
 | **Ping checks** on every box, with phone pushes | Recommended | Know when something drops off | [Alerts](platform/alerts.md) |
 | **Apple Home backups** with Controller for HomeKit | Recommended (if you use Apple Home) | Restores names, rooms, scenes and automations | [Apple Home](automation/apple-home.md) |
@@ -67,8 +67,8 @@ flowchart TB
 | Entity service | Optional | Only once you have ~100 devices and dashboards fighting over names | [Entity service](data/entities.md) |
 | Radio (ADS-B, APRS) | Optional | A hobby on top | [Radio](extras/radio.md) |
 | Energy monitoring, Scrutiny, Loki, Homepage, local AI | Optional | | [Optional projects](extras/optional.md) |
-| Tailscale rules for a second site | Skip | Two houses only | |
-| Separate InfluxDB bucket and "watch each other" alerts | Skip | Two houses only | |
+| Tailscale rules for a second site | Skip | Two homes only | |
+| Separate InfluxDB bucket and "watch each other" alerts | Skip | Two homes only | |
 | Moving the LAN to a non-default range | Skip, unless you'll ever connect a second place | Tailscale can't route two sites on the same range | [Network](platform/network.md) |
 
 ## Shopping list
@@ -93,11 +93,11 @@ flowchart TB
 
 ### Optional
 
-See the [bill of materials](bom.md) for everything in the two-house setup, with models and prices.
+See the [bill of materials](bom.md) for everything in the two-home setup, with models and prices.
 
 ## Build order
 
-The full commands and gotchas for each phase are in the [weekend house runbook](runbooks/weekend-house.md). This is the order, with the tier of each step.
+The full commands and gotchas for each phase are in the [weekend home runbook](runbooks/weekend-house.md). This is the order, with the tier of each step.
 
 ### Phase 1: Prep (from your phone) · Needed
 

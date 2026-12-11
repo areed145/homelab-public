@@ -1,15 +1,15 @@
 # InfluxDB and Grafana
 
-Both run as **Proxmox containers**, not Home Assistant add-ons, so history never bloats HA's backups and survives an HA rebuild. One InfluxDB and one Grafana serve both houses.
+Both run as **Proxmox containers**, not Home Assistant add-ons, so history never bloats HA's backups and survives an HA rebuild. One InfluxDB and one Grafana serve both homes.
 
 ## InfluxDB 2
 
 | Bucket | Written by | Notes |
 | --- | --- | --- |
-| `homeassistant` | Weekend house HA | Every state change, filtered by an include/exclude list |
+| `homeassistant` | Weekend home HA | Every state change, filtered by an include/exclude list |
 | `homeassistant_1h` | An hourly downsampling task | Long-range charts stay fast |
 | `proxmox` | Proxmox's built-in metric server | Per-guest CPU, memory, disk, network |
-| `main` | Main house HA, over Tailscale | |
+| `main` | Main home HA, over Tailscale | |
 | `adsb`, `aprs` | Telegraf and a small Python logger on the radio Pis | Planned |
 
 **Tokens:** one write token per writer, one read token for Grafana, and a separate **read-only** token for the digest. A setup script creates all of them and writes each straight into the service that uses it, without printing it.
@@ -24,15 +24,15 @@ Both run as **Proxmox containers**, not Home Assistant add-ons, so history never
 
 ## Dashboards
 
-Each shows both houses where both have the data.
+Each shows both homes where both have the data.
 
 | Dashboard | What |
 | --- | --- |
-| **Home** | Headline numbers for both houses and a link to every dashboard |
+| **Home** | Headline numbers for both homes and a link to every dashboard |
 | **Weather** | Every Tempest sensor: temperature and humidity, pressure, wind, rain and lightning, sun and sky, day-by-day views, sunrise, sunset and the moon |
 | **Climate** | Thermostats and room sensors, outdoor temperature, feels-like, dew point and wet bulb, HVAC runtime, camera battery temperatures |
 | **Power** | The UPS, solar-charged batteries, every device battery with a replace-soon list and forecast; plugs and whole-house energy when installed |
-| **Water** | Sprinkler zones, hose timer, rain at both houses; leak sensors when installed |
+| **Water** | Sprinkler zones, hose timer, rain at both homes; leak sensors when installed |
 | **Timeline** | The alarm, camera detections and every motion, occupancy, door and lock sensor over 24 hours; who's home; motion by hour |
 | **Live** | Every sensor's current state and when it changed, by room |
 | **Device** | Everything about one thing (from the [entity service](entities.md)): maker, model, room, status, neighbours, every entity's history |
@@ -41,7 +41,7 @@ Each shows both houses where both have the data.
 | **Homelab** | Proxmox, HA and backups; the NAS (space, CPU, memory, temperature); the web apps |
 | **Internet** | The router's own speed test every 6 hours, ping and outages |
 | **Home Assistant** | HA's own health: load, database, automations, unavailable devices |
-| **Media** | What's playing in each house |
+| **Media** | What's playing in each home |
 
 !!! tip "Pace yourself"
     Turn on data collection right away so history builds. Build three or four dashboards you'll actually look at a couple of weeks later; leave the rest until you miss them.

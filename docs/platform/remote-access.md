@@ -1,13 +1,13 @@
 # Remote access (Tailscale)
 
-Tailscale connects outward only, so no ports are opened on either router. Each house has a **subnet router** that advertises its LAN, so your phone and laptop reach every device by its LAN address from anywhere.
+Tailscale connects outward only, so no ports are opened on either router. Each home has a **subnet router** that advertises its LAN, so your phone and laptop reach every device by its LAN address from anywhere.
 
 | House | Subnet routers |
 | --- | --- |
 | Weekend | The Proxmox host, with the Mac mini as automatic failover |
 | Main | Home Assistant's Tailscale add-on, plus the Proxmox host |
 
-Tagged devices don't expire, and the policy auto-approves each house's route, so a rebuilt router comes back without clicking anything.
+Tagged devices don't expire, and the policy auto-approves each home's route, so a rebuilt router comes back without clicking anything.
 
 **Things to know:**
 
@@ -18,7 +18,7 @@ Tagged devices don't expire, and the policy auto-approves each house's route, so
 
 ## The policy
 
-A trimmed version of the real policy. The main house's machines can reach only InfluxDB and the NAS's SMB share at the weekend house; your own devices reach everything; nothing can use Funnel.
+A trimmed version of the real policy. The main home's machines can reach only InfluxDB and the NAS's SMB share at the weekend home; your own devices reach everything; nothing can use Funnel.
 
 ```jsonc
 {
@@ -28,8 +28,8 @@ A trimmed version of the real policy. The main house's machines can reach only I
     "weekend-nas": "<nas-ip>/32",
   },
   "tagOwners": {
-    "tag:router": ["autogroup:admin"],   // weekend house routers
-    "tag:main":   ["autogroup:admin"],   // main house routers
+    "tag:router": ["autogroup:admin"],   // weekend home routers
+    "tag:main":   ["autogroup:admin"],   // main home routers
   },
   "autoApprovers": {
     "routes": {
@@ -38,13 +38,13 @@ A trimmed version of the real policy. The main house's machines can reach only I
     },
   },
   "acls": [
-    // You and your devices: everything, including both houses.
+    // You and your devices: everything, including both homes.
     {
       "action": "accept",
       "src":    ["autogroup:member"],
       "dst":    ["autogroup:self:*", "tag:router:*", "tag:main:*", "weekend-lan:*", "main-lan:*"],
     },
-    // The main house writes history to InfluxDB and backs up to the NAS. Nothing else.
+    // The main home writes history to InfluxDB and backs up to the NAS. Nothing else.
     {
       "action": "accept",
       "src":    ["tag:main"],

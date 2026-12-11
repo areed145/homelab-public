@@ -1,6 +1,6 @@
 # Weather station
 
-A **Tempest** station at each house. Its hub broadcasts on the LAN, and Home Assistant's WeatherFlow integration reads it locally.
+A **Tempest** station at each home. Its hub broadcasts on the LAN, and Home Assistant's WeatherFlow integration reads it locally.
 
 ## The fake-rain problem
 

@@ -1,4 +1,4 @@
-# Weekend house runbook
+# Weekend home runbook
 
 **End state:** Home Assistant runs as a VM on Proxmox on a small NUC. The Hue Bridge and Matter devices pair straight to Apple Home, and Homebridge is retired. Remote access is Tailscale plus Nabu Casa, with JetKVM Cloud as the break-glass path to the NUC and Mac screens, and no open ports. Public names leave through one Cloudflare Tunnel, all but a personal site's public pages behind one Cloudflare Access sign-in. The NAS holds nightly HA and Proxmox backups, which also go encrypted to Backblaze B2. Every failure opens a GitHub issue, and all config lives in Git.
 
@@ -57,7 +57,7 @@
 
 *Outbound only: no ports opened on the router. From here on you can reach the house from anywhere.*
 
-- [x] **Policy** in the admin console ([example](../platform/remote-access.md#the-policy)): tags for each house's routers, auto-approved routes, a narrow rule for the second house.
+- [x] **Policy** in the admin console ([example](../platform/remote-access.md#the-policy)): tags for each home's routers, auto-approved routes, a narrow rule for the second home.
 - [x] **NUC as subnet router:** install Tailscale from its signed apt repo, `tailscale up --advertise-routes=<weekend-lan> --advertise-tags=tag:router`, sign in from the printed link. Tagged devices don't expire.
 - [x] **Mac mini as backup router:** the same `--advertise-routes` and tag. If the NUC is down, Tailscale fails over to the Mac. *(The route showed "Awaiting approval" because it was advertised before the tag took effect: approve it by hand and disable key expiry on the machine page.)*
 - [x] **Phone and laptop:** install and sign in. Check from cellular that Proxmox (`:8006`), both JetKVMs and the NAS open.
@@ -187,7 +187,7 @@
 *Both run as containers on Proxmox, not HA add-ons, so history never bloats HA backups.* Details: [InfluxDB and Grafana](../data/grafana.md).
 
 - [x] **Containers:** one script makes two Debian 13 LXCs (InfluxDB 2, Grafana) from the vendors' signed apt repos, sets up InfluxDB, and wires every token into Proxmox and Grafana without printing them.
-- [x] **InfluxDB:** org `home`; buckets `homeassistant`, `homeassistant_1h`, `proxmox` and one for the main house; an hourly downsample task; tokens for each writer and a Grafana read token.
+- [x] **InfluxDB:** org `home`; buckets `homeassistant`, `homeassistant_1h`, `proxmox` and one for the main home; an hourly downsample task; tokens for each writer and a Grafana read token.
 - [x] **HA → InfluxDB.** *(HA 2026.x imported the YAML connection into a UI config entry and Repairs asked to drop the YAML keys; the package now only holds the include/exclude filters.)*
 - [x] **Proxmox → InfluxDB:** Datacenter → Metric Server → InfluxDB, bucket `proxmox`.
 - [x] **Grafana:** change the admin password; provisioned data sources, alert rules and dashboards from the repo, synced by a timer on the host.

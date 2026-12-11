@@ -1,10 +1,10 @@
-# Two-house homelab
+# Homelab
 
-An MkDocs site describing a two-house smart home and homelab (Proxmox, Home Assistant, Apple Home, InfluxDB and Grafana, Tailscale, Cloudflare Tunnel, Backblaze B2, GitHub-issue alerts and an AI-written daily digest): what's running, what's planned, and how to build something similar. Identifying details are left out or replaced with placeholders.
+An MkDocs site for a smart home and homelab (Proxmox, Home Assistant, Apple Home, InfluxDB and Grafana, Tailscale, Cloudflare Tunnel, Backblaze B2, GitHub-issue alerts and an AI-written daily digest), with a guide for one home and the full setup across two.
 
-## Read it
+Published with GitHub Pages: https://areed145.github.io/homelab-public/
 
-The site is published with GitHub Pages from the `gh-pages` branch. To preview locally:
+## Preview locally
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
@@ -12,8 +12,4 @@ pip install -r requirements.txt
 mkdocs serve
 ```
 
-Then open http://127.0.0.1:8000.
-
-## Contributing
-
-Edit the Markdown under `docs/`. Diagrams are Mermaid, inline in the pages. Run `mkdocs build --strict` before pushing; the workflow deploys `main` to Pages.
+Then open http://127.0.0.1:8000. Edit the Markdown under `docs/`; diagrams are Mermaid, inline in the pages. Run `mkdocs build --strict` before pushing; the workflow deploys `main` to Pages.

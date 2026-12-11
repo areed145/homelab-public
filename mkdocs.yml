@@ -1,5 +1,5 @@
-site_name: Two-house homelab
-site_description: How a two-house smart home and homelab is built, what's planned next, and how to build something similar.
+site_name: Homelab
+site_description: "A smart home and homelab for one home or two: what is running, what is planned, and how to build it."
 repo_name: homelab-public
 docs_dir: docs
 
@@ -11,16 +11,14 @@ theme:
     text: DM Sans
     code: JetBrains Mono
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: custom
-      accent: custom
-      toggle: { icon: material/weather-night, name: Dark mode }
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
+    - scheme: slate
       primary: custom
       accent: custom
       toggle: { icon: material/weather-sunny, name: Light mode }
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Dark mode }
   features:
     - navigation.tabs
     - navigation.sections
@@ -53,38 +51,35 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - "Start here: one home": build-your-own.md
-  - Architecture: architecture/index.md
-  - Bill of materials: bom.md
-  - Runbooks:
-      - runbooks/index.md
-      - Weekend house: runbooks/weekend-house.md
-      - Main house: runbooks/main-house.md
-      - Moving to a new Proxmox host: runbooks/host-swap.md
-  - The houses:
-      - houses/index.md
-      - Weekend house (the hub): houses/weekend-house.md
-      - Main house: houses/main-house.md
-  - Platform:
+  - One home: one-home.md
+  - Two homes:
+      - Overview: houses/index.md
+      - Architecture: architecture/index.md
+      - Weekend home (the hub): houses/weekend-house.md
+      - Main home: houses/main-house.md
+      - "Runbook: weekend home": runbooks/weekend-house.md
+      - "Runbook: main home": runbooks/main-house.md
+      - "Runbook: new Proxmox host": runbooks/host-swap.md
+      - Roadmap: roadmap.md
+  - Components:
       - Network: platform/network.md
       - Remote access (Tailscale): platform/remote-access.md
-      - Public names (Cloudflare): platform/public-access.md
       - Backups and power: platform/backups.md
       - Alerts: platform/alerts.md
-  - Home automation:
       - Home Assistant: automation/home-assistant.md
       - Apple Home and HomeKit Bridge: automation/apple-home.md
-  - Data:
       - InfluxDB and Grafana: data/grafana.md
       - Weather station: data/weather.md
       - Cameras: data/cameras.md
       - Daily and weekly digests: data/digests.md
       - Entity service: data/entities.md
-  - Extras:
+      - Public names (Cloudflare): platform/public-access.md
       - Radio (ADS-B and APRS): extras/radio.md
       - Optional projects: extras/optional.md
-  - Running costs: costs.md
-  - Roadmap: roadmap.md
+  - Parts and costs:
+      - Bill of materials: bom.md
+      - Running costs: costs.md
   - Lessons learned: lessons.md
+
 validation:
   anchors: warn
