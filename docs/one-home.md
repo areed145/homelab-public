@@ -1,6 +1,6 @@
-# One home: what you need
+# One-home variant
 
-This is the guide for **one home**: what you actually need, what's worth adding, and what you can skip. Follow it top to bottom.
+The main setup spans [two homes](houses/index.md). This page is the variant for **one home**: the same design with the second home and the links between them taken out. It covers what you actually need, what's worth adding, and what you can skip. Follow it top to bottom.
 
 Each piece is marked:
 

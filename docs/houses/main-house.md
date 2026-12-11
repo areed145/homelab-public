@@ -14,6 +14,34 @@ The main home stays an **Apple Home** house. The Apple TV and HomePod mini alrea
 
 ## Rack (planned)
 
+A 12U Tecmojo open-frame rack in the office, front view, top to bottom. Nothing is mounted yet.
+
+```mermaid
+block-beta
+  columns 4
+  u1["1U · 12-port patch panel"]:4
+  u2["1U · 8–16-port unmanaged switch"]:4
+  s1["Shelf · ISP gateway<br/>bridge mode, if moved here"]:2 s2["eero Pro<br/>if moved here"]:2
+  s3["Shelf · NUC 7<br/>Proxmox · Home Assistant VM"]:2 s4["Tempest hub<br/>Wi-Fi only"]:2
+  u3["1U · Power strip"]:4
+  free["Free · room to grow (~3–5U)"]:4
+  u4["2U · Small UPS with USB"]:4
+
+  class u1,u2,s1,s2 net
+  class s3 compute
+  class s4 hub
+  class u3,u4 power
+  class free blank
+  classDef top fill:#ffb74d,stroke:#e65100,color:#263238
+  classDef net fill:#90caf9,stroke:#0d47a1,color:#263238
+  classDef storage fill:#80cbc4,stroke:#004d40,color:#263238
+  classDef power fill:#a5d6a7,stroke:#1b5e20,color:#263238
+  classDef blank fill:#cfd8dc,stroke:#455a64,color:#263238
+  classDef cool fill:#b2ebf2,stroke:#00838f,color:#263238
+  classDef compute fill:#d1c4e9,stroke:#4527a0,color:#263238
+  classDef hub fill:#ffe082,stroke:#e65100,color:#263238
+```
+
 | Position | Device |
 | --- | --- |
 | 1U | 12-port patch panel |

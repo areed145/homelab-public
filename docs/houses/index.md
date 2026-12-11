@@ -1,6 +1,6 @@
 # Two homes
 
-The full setup spans two homes: a **weekend home** that is the hub, and a **main home** that stays simple. If you're building for one home, start with [One home](../one-home.md) instead; everything here builds on it.
+The full setup spans two homes: a **weekend home** that is the hub, and a **main home** that stays simple. This is the main setup. If you only have one home, the [one-home variant](../one-home.md) shows which parts to keep and which to drop.
 
 **In this section:**
 

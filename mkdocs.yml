@@ -51,7 +51,6 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - One home: one-home.md
   - Two homes:
       - Overview: houses/index.md
       - Architecture: architecture/index.md
@@ -61,6 +60,7 @@ nav:
       - "Runbook: main home": runbooks/main-house.md
       - "Runbook: new Proxmox host": runbooks/host-swap.md
       - Roadmap: roadmap.md
+  - One-home variant: one-home.md
   - Components:
       - Network: platform/network.md
       - Remote access (Tailscale): platform/remote-access.md

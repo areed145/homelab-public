@@ -2,9 +2,53 @@
 
 The weekend home has the bigger rack and runs everything that's shared: Home Assistant for this house, InfluxDB and Grafana for both homes, a NAS for backups, DNS, radio receivers and a small web stack.
 
-## Rack, top to bottom
+## Rack
 
-A 20U open-frame rack in a small room. On top of the rack sit the eero router, the camera base station, the alarm hub and the NAS.
+A 20U Tecmojo open-frame rack, front view, top to bottom.
+
+<div class="grid" markdown>
+
+```mermaid
+block-beta
+  columns 4
+  t1["eero Max 7<br/>router"] t2["eufy HomeBase 3"] t3["Abode hub"] t4["UGREEN DXP2800<br/>NAS"]
+  space:4
+  u1["1U · Vent panel"]:4
+  u2["2U · CyberPower CP1500PFCRM2U UPS"]:4
+  u3["1U · 24-port patch panel (in-rack only)"]:4
+  u4["1U · TP-Link TL-SG1024S 24-port switch"]:4
+  u5["Shelf · Fiber router (bridge mode)"]:4
+  u6["1U · AC Infinity fan · temperature display"]:4
+  u7["1U · 5× Raspberry Pi mount<br/>dns1 · dns2 · radio1 · radio2 · spare"]:4
+  u8["1U · Brush panel"]:4
+  s1["JetKVM"] s2["NUC<br/>Proxmox"] s3["Mac mini"] s4["JetKVM"]
+  h1["Tempest hub"] h2["Rachio<br/>hose timer hub"] h3["Hue Bridge"]:2
+  f1["Floor · Anker SOLIX power station<br/>wall → SOLIX → UPS → rack"]:4
+
+  class t1,u3,u4,u5 net
+  class t2 top
+  class t3 top
+  class t4 storage
+  class u2,f1 power
+  class u1,u8 blank
+  class u6 cool
+  class u7,s1,s2,s3,s4 compute
+  class h1,h2,h3 hub
+  classDef top fill:#ffb74d,stroke:#e65100,color:#263238
+  classDef net fill:#90caf9,stroke:#0d47a1,color:#263238
+  classDef storage fill:#80cbc4,stroke:#004d40,color:#263238
+  classDef power fill:#a5d6a7,stroke:#1b5e20,color:#263238
+  classDef blank fill:#cfd8dc,stroke:#455a64,color:#263238
+  classDef cool fill:#b2ebf2,stroke:#00838f,color:#263238
+  classDef compute fill:#d1c4e9,stroke:#4527a0,color:#263238
+  classDef hub fill:#ffe082,stroke:#e65100,color:#263238
+```
+
+![The weekend home's rack](../assets/rack-front.jpg){ loading=lazy }
+
+</div>
+
+The same, as a table. On top of the rack sit the eero router, the camera base station, the alarm hub and the NAS.
 
 | Position | Device |
 | --- | --- |

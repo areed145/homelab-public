@@ -1,3 +1,7 @@
+<p align="center" markdown>
+![Homelab logo](assets/logo.png){ width="160" }
+</p>
+
 # Homelab
 
 A smart home and homelab built on Proxmox, Home Assistant and Apple Home, with InfluxDB and Grafana for history, Tailscale for remote access, Backblaze B2 for off-site backups, GitHub issues for alerts, and a daily digest written by Claude. These docs cover what's running, what's planned, and how to build it yourself.
@@ -6,21 +10,21 @@ A smart home and homelab built on Proxmox, Home Assistant and Apple Home, with I
 
 <div class="grid cards" markdown>
 
--   :material-home-outline:{ .lg } **One home**
+-   :material-home-group:{ .lg } **Two homes: the main setup**
 
     ---
 
-    The version most people want: what's needed, what's recommended, what's optional, with a shopping list and a build order.
-
-    [:octicons-arrow-right-24: One home](one-home.md)
-
--   :material-home-group:{ .lg } **Two homes**
-
-    ---
-
-    The full setup across a main home and a weekend home: architecture, both homes, their runbooks and the roadmap.
+    The full build across a main home and a weekend home: architecture, both homes, their racks, runbooks and the roadmap. Start here.
 
     [:octicons-arrow-right-24: Two homes](houses/index.md)
+
+-   :material-home-outline:{ .lg } **One home: the variant**
+
+    ---
+
+    The same design cut down to a single home: what's needed, what's recommended, what's optional, with a shopping list and a build order.
+
+    [:octicons-arrow-right-24: One-home variant](one-home.md)
 
 </div>
 
@@ -70,8 +74,8 @@ These rules drove almost every decision. They're worth copying even if nothing e
 
 | Section | What's in it |
 | --- | --- |
-| [One home](one-home.md) | Needed vs optional, shopping list, build order, costs |
-| [Two homes](houses/index.md) | Overview, architecture diagrams, each home, the runbooks, the roadmap |
-| Components | One page per building block (network, remote access, backups, alerts, Home Assistant, Apple Home, Grafana, weather, cameras, digests…), shared by both paths |
+| [Two homes](houses/index.md) | The main setup: overview, architecture diagrams, each home, the runbooks, the roadmap |
+| [One-home variant](one-home.md) | The same design for a single home: needed vs optional, shopping list, build order, costs |
+| Components | One page per building block (network, remote access, backups, alerts, Home Assistant, Apple Home, Grafana, weather, cameras, digests…), shared by both |
 | [Parts and costs](bom.md) | The bill of materials and the monthly running costs |
 | [Lessons learned](lessons.md) | The things that cost time, so they don't cost you any |
