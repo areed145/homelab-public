@@ -128,6 +128,30 @@ These use **sample data**: the layouts are the real dashboards, the numbers are 
 
     ![House timeline](../assets/grafana/timeline.png){ loading=lazy }
 
+=== "Topology"
+
+    A live map of every system, colored by up, pending or down. The boxes and links come from the [entity service](entities.md); each box's color comes from a Home Assistant status sensor.
+
+    ![Topology dashboard](../assets/grafana/topology.png){ loading=lazy }
+
+=== "Activity"
+
+    The alarm, motion by hour, and hours away from home per day, from the Timeline dashboard.
+
+    ![Activity panels](../assets/grafana/activity.png){ loading=lazy }
+
+=== "Water"
+
+    Rain, sprinkler runtime per zone and week, and when each zone ran.
+
+    ![Water dashboard](../assets/grafana/water.png){ loading=lazy }
+
+=== "Media"
+
+    What's playing where, and listening hours per day.
+
+    ![Media dashboard](../assets/grafana/media.png){ loading=lazy }
+
 === "Internet"
 
     The router's own speed test, an HA speed test for comparison, ping and outages.

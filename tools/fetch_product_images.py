@@ -12,7 +12,8 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 OUT = Path("docs/assets/products"); OUT.mkdir(parents=True, exist_ok=True)
 
 def get(url, accept="*/*"):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept, "Accept-Language": "en-US,en"})
+    ua = "homelab-docs-product-images/1.0 (GitHub Actions; one request per product)" if "wikimedia.org" in url else UA
+    req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": accept, "Accept-Language": "en-US,en"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read(), r.headers.get("Content-Type", ""), r.geturl()
 

@@ -6,10 +6,10 @@ eero-beacon      commons:eero beacon
 tl-sg1024s       https://www.tp-link.com/us/products/details/tl-sg1024s.html
 ac-infinity-fan  https://acinfinity.com/component-cooling/rack-fan-systems/cloudplate-t1-quiet-rack-cooling-fan-system-1u-exhaust/
 cyberpower-ups   https://www.cyberpowersystems.com/product/ups/pfc-sinewave/cp1500pfcrm2u/
-anker-solix      https://www.anker.com/products/c1000-gen2
+anker-solix      https://www.ankersolix.com/products/a1761
 nuc-15-pro       https://www.asus.com/us/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/
 crucial-ddr5     commons:DDR5 SO-DIMM
-samsung-990-pro  https://www.samsung.com/ca/memory-storage/nvme-ssd/990-pro-1tb-nvme-pcie-gen-4-mz-v9p1t0b-am
+samsung-990-pro  https://news.samsung.com/global/samsung-electronics-unveils-high-performance-990-pro-ssd-optimized-for-gaming-and-creative-applications
 uctronics-mount  https://welectron.com/UCTRONICS-U6186-NUC-Rack-Mount
 nuc-7            commons:Intel NUC7i5BNK
 mac-mini         https://www.apple.com/mac-mini/
