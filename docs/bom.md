@@ -103,7 +103,6 @@ Pictures come from the makers' and retailers' sites and are there to show what e
 | Qty | Item | Why | Price |
 | --- | --- | --- | --- |
 | 1 | [ratgdo32](https://paulwieland.github.io/ratgdo) (ESPHome) | Replaces MyQ; check the opener isn't Security+ 3.0 first | ~$68 |
-| 1 | Controller for HomeKit Pro (iPhone app) | Apple Home backup and restore | ~$9 |
 | 1 | Yale lock batteries | | ~$10 |
 | 1 | Tapo P400M outdoor plug (optional) | Replaces a Meross outdoor plug | ~$29 |
 | 1 | 1 TB M.2 **2242** NVMe (optional) | Mirror the NUC 15's ZFS disk | ~$230 |
@@ -165,4 +164,4 @@ If you want the core of this at one home:
 | [Backblaze B2](platform/backups.md) | Off-site backups | under $1/month |
 | Tailscale (free) | Remote access with no open ports | $0 |
 | A JetKVM (optional, if the house isn't where you live) | Remote screen and BIOS | $70 |
-| Controller for HomeKit Pro | Apple Home backups | $9 |
+| Screenshots and setup-code photos of Apple Home | Enough to rebuild Apple Home by hand | $0 |

@@ -26,7 +26,18 @@ The HomeKit Bridge config is one package with an explicit include list, so nothi
 
 ## Moving without losing names, rooms, scenes or automations
 
-[Controller for HomeKit](https://controllerforhomekit.com/) (Pro, one-time) is the key tool:
+Apple Home has no export of its own, so start with the free version of a backup:
+
+- **Screenshots** of every room, scene and automation in the Home app.
+- **A photo of every accessory's setup code** (on the device, its box or its manual), kept somewhere you'll find it.
+- **Make every automation act through a scene,** so there are fewer things to recreate.
+
+That's enough to rebuild by hand. For a big move, such as replacing a bridge that carries dozens of accessories, or rebuilding a whole home, [Controller for HomeKit](https://controllerforhomekit.com/) can do the re-assigning for you. It's now a subscription: Essentials is $4.99 a month or $39.99 a year, Plus is $8.99 a month, $79.99 a year or $179.99 for life (App Store prices, December 2026). Backup and restore are in both tiers, so one month of Essentials covers a move; cancel it afterwards.
+
+!!! note "Worth it?"
+    It was used for the moves on this site and worked, but it's expensive for what it does, and beyond the moves it wasn't much use. Most of its value is in the restore step below.
+
+With Controller:
 
 1. **Back up** the home in Controller before touching anything.
 2. Pair the replacement (new device, or the same device through a new path).
@@ -35,7 +46,7 @@ The HomeKit Bridge config is one package with an explicit include list, so nothi
 5. **Restore Home.** The new accessory takes the old one's name, room, scenes and automations.
 6. Take a fresh backup.
 
-**Make every automation act through a scene,** not on devices directly. Controller can't restore device-level automations, but it can restore scenes.
+Controller can't restore automations that act on devices directly, only ones that act through scenes; another reason to use scenes.
 
 !!! warning "Adding accessories needs you on site"
     Apple Home only adds accessories from an iPhone or iPad on the same network. Not from the Mac's Home app, and not over [Tailscale](../platform/remote-access.md). Batch these for a visit.
@@ -44,10 +55,10 @@ The HomeKit Bridge config is one package with an explicit include list, so nothi
 
 The [main home](../houses/main-house.md)'s Apple Home belonged to someone else's Apple ID (you were only an admin), and Apple has no way to transfer ownership. The fix is to rebuild:
 
-1. Controller backup of the old home, and scan every accessory's **setup code** into Controller while everything still works.
+1. Screenshots of the old home, and a photo of every accessory's **setup code**, while everything still works (or a Controller backup, with the codes scanned into it).
 2. Add a new home with you as owner. Check the Apple TV and HomePod list as hubs for it.
 3. Move each accessory: reset its HomeKit pairing (in its own app or on the device), add it to the new home.
-4. Restore rooms, scenes and automations from the old home's backup with **Assign Accessories**.
+4. Recreate rooms, scenes and automations from the screenshots, or restore them from Controller's backup with **Assign Accessories**.
 5. Invite the household; the old owner deletes the old home.
 
 ## Thread

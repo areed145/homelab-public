@@ -17,7 +17,7 @@ What's next, in order, across both homes. The runbooks ([weekend home](runbooks/
 ## 3. Next weekend-house visit
 
 1. **[The host swap](runbooks/host-swap.md).**
-2. [Apple Home](automation/apple-home.md) cleanup: Hue directly into Apple Home, the HomeKit Bridge codes, restore from Controller, then **retire Homebridge**.
+2. [Apple Home](automation/apple-home.md) cleanup: Hue directly into Apple Home, the HomeKit Bridge codes, re-assign scenes and automations, then **retire Homebridge**.
 3. Flash the two DNS Pis.
 4. Device swaps for parts already there: Eve plugs, Tapo switches, WiiMs, Govee path lights, lock batteries.
 5. Cable labels.

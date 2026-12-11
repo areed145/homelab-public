@@ -23,7 +23,7 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 
 - [x] **Homebridge backup:** Homebridge UI (`http://<homebridge-ip>:8581`) → menu → Backup/Restore → Download Backup.
 - [x] **Homebridge inventory:** screenshot the Plugins and Accessories pages and write them down in the repo.
-- [x] **Apple Home backup:** install Controller for HomeKit, buy the one-time Pro upgrade (free backups expire after 10 minutes) and make a full backup to iCloud Drive. It saves rooms, names, scenes, automations and setup codes.
+- [x] **Apple Home backup:** install Controller for HomeKit, buy a subscription (free backups expire after 10 minutes; Essentials is $4.99 a month, so one month covers this move) and make a full backup to iCloud Drive. It saves rooms, names, scenes, automations and setup codes.
 - [x] **Apple Home screenshots** of any automation that acts on devices directly instead of through a scene; Controller can't restore those. *(There were none: every device automation went through a scene. Worth doing that on purpose.)*
 - [ ] **Accounts and keys,** each into the password manager:
     - Tailscale: create the account; admin console → Access controls → replace the policy with yours ([example](../platform/remote-access.md#the-policy)).
@@ -174,7 +174,7 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 
 ## Phase 9: Device swaps
 
-*Any time parts arrive. Pair each device to Apple Home right away and share it to HA. One device type at a time: back up in Controller, pair the new device, remove the old one, then use Assign Accessories to give the new one the old one's name, room, scenes and automations, and Restore Home.*
+*Any time parts arrive. Pair each device to Apple Home right away and share it to HA. One device type at a time: back up in Controller, pair the new device, remove the old one, then use Assign Accessories to give the new one the old one's name, room, scenes and automations, and Restore Home. Without Controller, screenshot the old device's scenes and automations first and set the new one up by hand; for a plug or a switch that's a couple of minutes.*
 
 - [ ] **A. Wemo → Eve Energy (3 plugs).** + → Add Accessory → scan the Matter code; name it as the Wemo was. Photograph the code card. Share to HA: Home app → the plug → Turn On Pairing Mode → copy the code; HA → Add device → Matter → paste.
 - [ ] **B. Meross → Tapo S505 (6 wall switches).** Breaker off, check with a tester, one box at a time; label line, load, neutral and ground. A traveler wire means a 3-way circuit: stop, the S505 is single-pole. Apple Home shows every S505 as a light, even on a fan, so name fan switches clearly.
@@ -225,7 +225,7 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 - [x] HA reachable at its reserved IP and from away
 - [x] Tailscale: Proxmox, NAS and JetKVMs open from a phone on cellular
 - [ ] Every integration's entities update in HA
-- [ ] HomeKit Bridge accessories respond in Apple Home; Homebridge removed; fresh Controller backup
+- [ ] HomeKit Bridge accessories respond in Apple Home; Homebridge removed; fresh screenshots of Apple Home (or a Controller backup, if you still have the subscription)
 - [x] Nightly Proxmox and HA backups on the NAS; B2 upload succeeding
 - [ ] Router DNS points at dns1/dns2; the dns2 unplug test buzzed your phone
 
@@ -244,7 +244,7 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 
 - [ ] Renew the GitHub Issues token (HA `secrets.yaml` and Grafana's environment).
 - [ ] Restore test: an HA backup from B2 and a VM backup from the NAS.
-- [ ] A fresh Controller backup of Apple Home.
+- [ ] Fresh screenshots of Apple Home's rooms, scenes and automations (or a Controller backup, if you still have the subscription).
 - [ ] UPS self-test; replace the battery every 3–5 years.
 - [ ] Updates: Proxmox, Pis, NAS, JetKVM firmware, router.
 - [ ] NAS drive SMART results.

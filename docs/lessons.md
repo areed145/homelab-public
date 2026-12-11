@@ -27,7 +27,8 @@ The things that cost time, so they don't cost you any.
 
 - **You can't transfer ownership** of an [Apple Home](automation/apple-home.md). If you're only an admin, rebuild it as your own.
 - **Adding accessories needs an iPhone on the same Wi-Fi.** Not over [Tailscale](platform/remote-access.md), not from a Mac.
-- **Make automations act through scenes,** so Controller can restore them.
+- **Make automations act through scenes.** There's less to recreate after a move, and backup apps can only restore scene-based automations.
+- **Controller for HomeKit is expensive for what it does.** It's now a subscription (from $4.99 a month or $39.99 a year), and beyond restoring scenes and automations during a big move it wasn't that useful. Screenshots and setup-code photos cover most rebuilds; if you need the restore, take one month and cancel.
 - Apple Home shows a Matter wall switch as a light even when it runs a fan. Name it clearly.
 
 ## Network

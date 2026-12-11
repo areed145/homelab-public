@@ -53,9 +53,10 @@ flowchart TB
 | **A runbook** in a private repo | Recommended | The only documentation you'll trust later | [Runbooks](runbooks/weekend-house.md) |
 | **Failures as GitHub issues** | Recommended | Free, persistent, push to your phone | [Alerts](platform/alerts.md) |
 | **Ping checks** on every box, with phone pushes | Recommended | Know when something drops off | [Alerts](platform/alerts.md) |
-| **Apple Home backups** with Controller for HomeKit | Recommended (if you use Apple Home) | Restores names, rooms, scenes and automations | [Apple Home](automation/apple-home.md) |
 | **InfluxDB + Grafana** | Recommended | Long-term history that doesn't bloat HA's backups; dashboards | [InfluxDB and Grafana](data/grafana.md) |
 | **Matter devices** paired to Apple Home, shared to HA | Recommended when buying new | Local, multi-admin, no cloud | [Apple Home](automation/apple-home.md) |
+| **Apple Home notes:** screenshots of rooms, scenes and automations, and a photo of every setup code | Recommended (if you use Apple Home) | Free, and enough to rebuild by hand | [Apple Home](automation/apple-home.md#moving-without-losing-names-rooms-scenes-or-automations) |
+| Controller for HomeKit, for one month | Optional | Only for a big move (replacing a bridge, rebuilding a home): it re-assigns scenes and automations to new accessories | [Apple Home](automation/apple-home.md#moving-without-losing-names-rooms-scenes-or-automations) |
 | JetKVM (remote screen and BIOS) | Optional | Only if the house isn't where you live | [Runbook, Phase 2](runbooks/weekend-house.md#phase-2-proxmox-on-the-nuc) |
 | A second Tailscale subnet router (e.g. a Mac mini) | Optional | Remote access survives the Proxmox box being down | [Remote access](platform/remote-access.md) |
 | Two DNS Pis with AdGuard Home | Optional | Ad blocking and local DNS | [Runbook, Phase 7](runbooks/weekend-house.md#phase-7-dns-monitoring-and-alerts) |
@@ -87,7 +88,6 @@ flowchart TB
 
 | Item | Notes |
 | --- | --- |
-| Controller for HomeKit Pro | ~$9, if you use Apple Home |
 | A router with built-in Thread (recent eero) or Apple home hubs | For Matter over Thread |
 | A small rack or shelf, patch cables, labels | Tidy is easier to fix |
 
@@ -101,7 +101,7 @@ The full commands and gotchas for each phase are in the [weekend home runbook](r
 
 ### Phase 1: Prep (from your phone) · Needed
 
-- [ ] Back up Apple Home with Controller for HomeKit, and anything you're replacing (Homebridge, etc).
+- [ ] Screenshot Apple Home's rooms, scenes and automations, photograph every accessory's setup code, and back up anything you're replacing (Homebridge, etc).
 - [ ] Make the accounts and put every key in the password manager: Tailscale, Backblaze B2 (a private bucket and a key limited to it), GitHub (a token with Issues read/write on your homelab repo only).
 - [ ] Make a private Git repo for your runbook (the [weekend home runbook](runbooks/weekend-house.md) is a good template).
 
