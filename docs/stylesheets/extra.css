@@ -1,3 +1,75 @@
+/* Colours from the Coconut Barometer site (its app.css light and dark tokens). */
+:root, [data-md-color-scheme="default"] {
+  --cb-bg: #f6f5f3; --cb-card: #ffffff; --cb-ink: #1c1917; --cb-muted: #6f6a65;
+  --cb-line: #e4e1dc; --cb-chip: #efede9; --cb-accent: #0063dc; --cb-accent-soft: #e6effc;
+}
+[data-md-color-scheme="slate"] {
+  --cb-bg: #111217; --cb-card: #181b1f; --cb-ink: #f3f1ee; --cb-muted: #9fa1ab;
+  --cb-line: #2c2f35; --cb-chip: #22252b; --cb-accent: #36E8FF; --cb-accent-soft: #163237;
+  --md-hue: 225;
+}
+[data-md-color-scheme="default"], [data-md-color-scheme="slate"] {
+  --md-default-bg-color: var(--cb-bg);
+  --md-default-fg-color: var(--cb-ink);
+  --md-default-fg-color--light: var(--cb-muted);
+  --md-default-fg-color--lighter: var(--cb-line);
+  --md-default-fg-color--lightest: var(--cb-chip);
+  --md-typeset-color: var(--cb-ink);
+  --md-primary-fg-color: var(--cb-bg);
+  --md-primary-fg-color--light: var(--cb-card);
+  --md-primary-fg-color--dark: var(--cb-bg);
+  --md-primary-bg-color: var(--cb-ink);
+  --md-primary-bg-color--light: var(--cb-muted);
+  --md-accent-fg-color: var(--cb-accent);
+  --md-accent-fg-color--transparent: var(--cb-accent-soft);
+  --md-typeset-a-color: var(--cb-accent);
+  --md-code-bg-color: var(--cb-chip);
+  --md-footer-bg-color: var(--cb-card);
+  --md-footer-bg-color--dark: var(--cb-bg);
+  --md-footer-fg-color: var(--cb-ink);
+  --md-footer-fg-color--light: var(--cb-muted);
+  --md-footer-fg-color--lighter: var(--cb-muted);
+}
+
+/* Header and tabs like the site's header: page background, a hairline, pill tabs */
+.md-header { background: var(--cb-bg); color: var(--cb-ink); border-bottom: 1px solid var(--cb-line); box-shadow: none; }
+.md-header--shadow { box-shadow: none; }
+.md-tabs { background: var(--cb-bg); color: var(--cb-muted); border-bottom: 1px solid var(--cb-line); }
+.md-tabs__link { opacity: 1; color: var(--cb-muted); }
+.md-tabs__item { padding: 0 .3rem; }
+.md-tabs__link--active, .md-tabs__item--active .md-tabs__link {
+  color: var(--cb-accent); background: var(--cb-accent-soft); border-radius: 999px; padding: .15rem .6rem;
+}
+.md-tabs__link:hover { color: var(--cb-ink); }
+.md-header__title { font-weight: 700; }
+.md-search__form { background: var(--cb-chip); border-radius: 999px; }
+.md-search__input { color: var(--cb-ink); }
+.md-search__input::placeholder, .md-search__icon { color: var(--cb-muted); }
+.md-nav__link--active, .md-nav__item .md-nav__link--active { color: var(--cb-accent); }
+.md-typeset table:not([class]) { background: var(--cb-card); border-color: var(--cb-line); }
+.md-typeset h1 { color: var(--cb-ink); font-weight: 700; }
+
+/* The logo: bigger, with the site's cyan glow, and shown on phones too */
+.md-header__button.md-logo img, .md-nav__button.md-logo img { height: 2.2rem; width: auto; }
+.md-header__button.md-logo img {
+  filter: drop-shadow(0 0 1px rgba(54, 232, 255, .95)) drop-shadow(0 0 4px rgba(54, 232, 255, .55));
+}
+@media screen and (max-width: 76.234375em) {
+  .md-header__button.md-logo { display: inline-block !important; margin: .2rem 0; padding: .2rem; }
+  .md-header__button.md-logo img { height: 1.8rem; }
+}
+
 /* Wider pages so diagrams render at a readable size */
 .md-grid { max-width: 1440px; }
 .md-typeset .mermaid { margin: 1em 0; text-align: center; }
+
+/* Diagrams: always drawn light (light boxes, dark text), on a light card in dark mode, so the
+   colour-coded boxes and the subgraph titles stay readable in both schemes */
+.md-typeset .mermaid {
+  --md-mermaid-node-bg-color: #e6effc; --md-mermaid-node-fg-color: #0063dc;
+  --md-mermaid-label-fg-color: #1c1917; --md-mermaid-label-bg-color: #f6f5f3; --md-mermaid-edge-color: #6f6a65;
+  --md-default-fg-color: #1c1917; --md-default-fg-color--light: #6f6a65;
+  --md-default-fg-color--lighter: #c9c5bf; --md-default-fg-color--lightest: #ebe8e3;
+  --md-default-bg-color: #f6f5f3; --md-typeset-color: #1c1917;
+}
+[data-md-color-scheme="slate"] .md-typeset .mermaid { background: #f6f5f3; border-radius: 12px; padding: 12px; }
