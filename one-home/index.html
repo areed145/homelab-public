@@ -1,0 +1,2511 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A smart home and homelab for one home or two: what is running, what is planned, and how to build it.">
+      
+      
+      
+      
+        <link rel="prev" href="../roadmap/">
+      
+      
+        <link rel="next" href="../platform/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>One-home variant - Homelab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#one-home-variant" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Homelab" class="md-header__button md-logo" aria-label="Homelab" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Homelab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              One-home variant
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../houses/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Two homes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  One-home variant
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../platform/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Infrastructure
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../automation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Smart home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../data/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Data and reports
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../bom/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Parts and costs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../lessons/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lessons learned
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Homelab" class="md-nav__button md-logo" aria-label="Homelab" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    Homelab
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../houses/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two homes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Two homes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../houses/weekend-house/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weekend home (the hub)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../houses/main-house/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Main home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/weekend-house/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbook: weekend home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/main-house/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbook: main home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbooks/host-swap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbook: new Proxmox host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-home variant
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-home variant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-one-home-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The one-home picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-needed-vs-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's needed vs optional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shopping-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shopping list
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shopping list">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build order
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Build order">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-prep-from-your-phone-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: Prep (from your phone) · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-proxmox-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: Proxmox · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-tailscale-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: Tailscale · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-home-assistant-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: Home Assistant · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-backups-and-power-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: Backups and power · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-integrations-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: Integrations · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-monitoring-and-alerts-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: Monitoring and alerts · Recommended
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-8-off-site-backup-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8: Off-site backup · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-9-history-and-dashboards-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9: History and dashboards · Recommended
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-that-optional-any-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After that · Optional, any order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-costs-for-one-home" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running costs for one home
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../platform/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infrastructure
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Infrastructure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/remote-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote access (Tailscale)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/public-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public names (Cloudflare)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backups and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/alerts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alerts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../automation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smart home
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Smart home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automation/home-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automation/apple-home/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apple Home and HomeKit Bridge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/cameras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cameras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/weather/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weather station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extras/radio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radio (ADS-B and APRS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extras/optional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optional projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../data/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and reports
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data and reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/grafana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InfluxDB and Grafana
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/entities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/digests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Daily and weekly digests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parts and costs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Parts and costs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bill of materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../costs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running costs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lessons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons learned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-one-home-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The one-home picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-needed-vs-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's needed vs optional
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shopping-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shopping list
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shopping list">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build order
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Build order">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-prep-from-your-phone-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: Prep (from your phone) · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-proxmox-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: Proxmox · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-tailscale-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: Tailscale · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-home-assistant-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: Home Assistant · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-backups-and-power-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: Backups and power · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-integrations-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: Integrations · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-monitoring-and-alerts-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: Monitoring and alerts · Recommended
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-8-off-site-backup-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8: Off-site backup · Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-9-history-and-dashboards-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9: History and dashboards · Recommended
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-that-optional-any-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After that · Optional, any order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-costs-for-one-home" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running costs for one home
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="one-home-variant">One-home variant<a class="headerlink" href="#one-home-variant" title="Permanent link">&para;</a></h1>
+<p>The main setup spans <a href="../houses/">two homes</a>. This page is the variant for <strong>one home</strong>: the same design with the second home and the links between them taken out. It covers what you actually need, what's worth adding, and what you can skip. Follow it top to bottom.</p>
+<p>Each piece is marked:</p>
+<ul>
+<li><span class="twemoji" title="Needed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></svg></span> <strong>Needed:</strong> the core. Without it, the rest doesn't hang together.</li>
+<li><span class="twemoji" title="Recommended"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23 10a2 2 0 0 0-2-2h-6.32l.96-4.57c.02-.1.03-.21.03-.32 0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.58C7.22 7.95 7 8.45 7 9v10a2 2 0 0 0 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73zM1 21h4V9H1z"/></svg></span> <strong>Recommended:</strong> cheap or free, and you'll be glad you did it.</li>
+<li><span class="twemoji" title="Optional"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m1 5h-2v4H7v2h4v4h2v-4h4v-2h-4z"/></svg></span> <strong>Optional:</strong> nice to have. Add it when you want it, in any order.</li>
+<li><span class="twemoji" title="Skip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2m2.59 6L12 10.59 9.41 8 8 9.41 10.59 12 8 14.59 9.41 16 12 13.41 14.59 16 16 14.59 13.41 12 16 9.41z"/></svg></span> <strong>Skip with one home:</strong> only needed when there are two homes.</li>
+</ul>
+<h2 id="the-one-home-picture">The one-home picture<a class="headerlink" href="#the-one-home-picture" title="Permanent link">&para;</a></h2>
+<pre class="diagram"><code>flowchart TB
+  isp["ISP box&lt;br/&gt;bridge mode"] --&gt; rt["Router / mesh&lt;br/&gt;(eero or similar)"]
+  rt --&gt; sw["Switch"]
+  sw --&gt; pc["Small PC · Proxmox"]:::need
+  ups["UPS with USB"]:::need -. "USB · NUT" .-&gt; pc
+  pc --&gt; ha["Home Assistant VM"]:::need
+  pc --&gt; db["InfluxDB + Grafana&lt;br/&gt;containers"]:::rec
+  pc -. optional .-&gt; web["Web container&lt;br/&gt;Cloudflare Tunnel"]:::opt
+  ha --&gt; db
+  sw --&gt; nas["NAS or backup disk"]:::need
+  pc -- "nightly backups" --&gt; nas
+  ha -- "daily backups" --&gt; nas
+  nas -- encrypted --&gt; b2[("Backblaze B2")]:::need
+  you["Your phone"] -- Tailscale --&gt; pc
+  ha -- failures --&gt; gh["GitHub issues"]:::rec
+  ha &lt;--&gt; apple["Apple Home&lt;br/&gt;(or HA's own app)"]
+  classDef need fill:#c8e6c9,stroke:#1b5e20,color:#1b5e20,stroke-width:2px
+  classDef rec fill:#bbdefb,stroke:#0d47a1,color:#0d47a1
+  classDef opt fill:#eeeeee,stroke:#757575,color:#424242,stroke-dasharray: 5 5</code></pre>
+<p><small>Green is needed, blue is recommended, dashed gray is optional.</small></p>
+<h2 id="whats-needed-vs-optional">What's needed vs optional<a class="headerlink" href="#whats-needed-vs-optional" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Tier</th>
+<th>Why</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One router</strong> (ISP box in bridge mode)</td>
+<td>Needed</td>
+<td>No double NAT, one place for DHCP reservations</td>
+<td><a href="../platform/network/">Network</a></td>
+</tr>
+<tr>
+<td><strong>Reserved IPs</strong> for every box with a job, written down</td>
+<td>Needed</td>
+<td>Everything else points at them</td>
+<td><a href="../platform/network/">Network</a></td>
+</tr>
+<tr>
+<td><strong>A small PC running Proxmox</strong></td>
+<td>Needed</td>
+<td>One box for HA and everything after it; whole-VM backups and snapshots</td>
+<td><a href="../runbooks/weekend-house/#phase-2-proxmox-on-the-nuc">Runbook, Phase 2</a></td>
+</tr>
+<tr>
+<td><strong>Home Assistant OS as a VM</strong></td>
+<td>Needed</td>
+<td>The brains: integrations, automations, alerts</td>
+<td><a href="../automation/home-assistant/">Home Assistant</a></td>
+</tr>
+<tr>
+<td><strong>Tailscale</strong> with the Proxmox host as subnet router</td>
+<td>Needed</td>
+<td>Reach everything from anywhere with <strong>no open ports</strong></td>
+<td><a href="../platform/remote-access/">Remote access</a></td>
+</tr>
+<tr>
+<td><strong>A UPS with USB</strong>, wired to the Proxmox host (NUT)</td>
+<td>Needed</td>
+<td>Clean shutdowns and a "power out" alert</td>
+<td><a href="../platform/backups/#power">Backups and power</a></td>
+</tr>
+<tr>
+<td><strong>Local backups</strong> (a NAS, or at least a USB disk)</td>
+<td>Needed</td>
+<td>Nightly Proxmox and daily HA backups</td>
+<td><a href="../platform/backups/">Backups</a></td>
+</tr>
+<tr>
+<td><strong>Off-site backups</strong> (Backblaze B2)</td>
+<td>Needed</td>
+<td>A house fire or a dead NAS doesn't take everything</td>
+<td><a href="../platform/backups/">Backups</a></td>
+</tr>
+<tr>
+<td><strong>A restore test</strong></td>
+<td>Needed</td>
+<td>Untested backups are a guess</td>
+<td><a href="../platform/backups/#restore-test">Backups</a></td>
+</tr>
+<tr>
+<td><strong>A password manager</strong> and a credentials checklist</td>
+<td>Needed</td>
+<td>Every rebuild becomes a lookup</td>
+<td><a href="../platform/backups/#credentials-checklist">Credentials checklist</a></td>
+</tr>
+<tr>
+<td><strong>HA config in Git</strong></td>
+<td>Recommended</td>
+<td>Undo any change; a record of what you did</td>
+<td><a href="../automation/home-assistant/#config-in-git">Home Assistant</a></td>
+</tr>
+<tr>
+<td><strong>A runbook</strong> in a private repo</td>
+<td>Recommended</td>
+<td>The only documentation you'll trust later</td>
+<td><a href="../runbooks/weekend-house/">Runbooks</a></td>
+</tr>
+<tr>
+<td><strong>Failures as GitHub issues</strong></td>
+<td>Recommended</td>
+<td>Free, persistent, push to your phone</td>
+<td><a href="../platform/alerts/">Alerts</a></td>
+</tr>
+<tr>
+<td><strong>Ping checks</strong> on every box, with phone pushes</td>
+<td>Recommended</td>
+<td>Know when something drops off</td>
+<td><a href="../platform/alerts/">Alerts</a></td>
+</tr>
+<tr>
+<td><strong>InfluxDB + Grafana</strong></td>
+<td>Recommended</td>
+<td>Long-term history that doesn't bloat HA's backups; dashboards</td>
+<td><a href="../data/grafana/">InfluxDB and Grafana</a></td>
+</tr>
+<tr>
+<td><strong>Matter devices</strong> paired to Apple Home, shared to HA</td>
+<td>Recommended when buying new</td>
+<td>Local, multi-admin, no cloud</td>
+<td><a href="../automation/apple-home/">Apple Home</a></td>
+</tr>
+<tr>
+<td><strong>Apple Home notes:</strong> screenshots of rooms, scenes and automations, and a photo of every setup code</td>
+<td>Recommended (if you use Apple Home)</td>
+<td>Free, and enough to rebuild by hand</td>
+<td><a href="../automation/apple-home/#moving-without-losing-names-rooms-scenes-or-automations">Apple Home</a></td>
+</tr>
+<tr>
+<td>Controller for HomeKit, for one month</td>
+<td>Optional</td>
+<td>Only for a big move (replacing a bridge, rebuilding a home): it re-assigns scenes and automations to new accessories</td>
+<td><a href="../automation/apple-home/#moving-without-losing-names-rooms-scenes-or-automations">Apple Home</a></td>
+</tr>
+<tr>
+<td>JetKVM (remote screen and BIOS)</td>
+<td>Optional</td>
+<td>Only if the house isn't where you live</td>
+<td><a href="../runbooks/weekend-house/#phase-2-proxmox-on-the-nuc">Runbook, Phase 2</a></td>
+</tr>
+<tr>
+<td>A second Tailscale subnet router (e.g. a Mac mini)</td>
+<td>Optional</td>
+<td>Remote access survives the Proxmox box being down</td>
+<td><a href="../platform/remote-access/">Remote access</a></td>
+</tr>
+<tr>
+<td>Two DNS Pis with AdGuard Home</td>
+<td>Optional</td>
+<td>Ad blocking and local DNS</td>
+<td><a href="../runbooks/weekend-house/#phase-7-dns-monitoring-and-alerts">Runbook, Phase 7</a></td>
+</tr>
+<tr>
+<td>Nabu Casa</td>
+<td>Optional</td>
+<td>Easiest remote access for the HA phone app; some integrations (Rachio webhooks) need it</td>
+<td><a href="../automation/home-assistant/#remote-access">Home Assistant</a></td>
+</tr>
+<tr>
+<td>Cloudflare Tunnel + Access</td>
+<td>Optional</td>
+<td>Only if you host a website or want browser access without Tailscale</td>
+<td><a href="../platform/public-access/">Public names</a></td>
+</tr>
+<tr>
+<td>Weather station</td>
+<td>Optional</td>
+<td>Great data, and the source of the weather report</td>
+<td><a href="../data/weather/">Weather</a></td>
+</tr>
+<tr>
+<td>Camera pictures saved and described</td>
+<td>Optional</td>
+<td></td>
+<td><a href="../data/cameras/">Cameras</a></td>
+</tr>
+<tr>
+<td>AI daily and weekly digests</td>
+<td>Optional</td>
+<td>The fun part, once history exists</td>
+<td><a href="../data/digests/">Digests</a></td>
+</tr>
+<tr>
+<td>Entity service</td>
+<td>Optional</td>
+<td>Only once you have ~100 devices and dashboards fighting over names</td>
+<td><a href="../data/entities/">Entity service</a></td>
+</tr>
+<tr>
+<td>Radio (ADS-B, APRS)</td>
+<td>Optional</td>
+<td>A hobby on top</td>
+<td><a href="../extras/radio/">Radio</a></td>
+</tr>
+<tr>
+<td>Energy monitoring, Scrutiny, Loki, Homepage, local AI</td>
+<td>Optional</td>
+<td></td>
+<td><a href="../extras/optional/">Optional projects</a></td>
+</tr>
+<tr>
+<td>Tailscale rules for a second site</td>
+<td>Skip</td>
+<td>Two homes only</td>
+<td></td>
+</tr>
+<tr>
+<td>Separate InfluxDB bucket and "watch each other" alerts</td>
+<td>Skip</td>
+<td>Two homes only</td>
+<td></td>
+</tr>
+<tr>
+<td>Moving the LAN to a non-default range</td>
+<td>Skip, unless you'll ever connect a second place</td>
+<td>Tailscale can't route two sites on the same range</td>
+<td><a href="../platform/network/">Network</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="shopping-list">Shopping list<a class="headerlink" href="#shopping-list" title="Permanent link">&para;</a></h2>
+<h3 id="needed">Needed<a class="headerlink" href="#needed" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A small PC: 4+ cores, 16–32 GB RAM, an NVMe SSD</td>
+<td>A used Intel NUC is fine. 16 GB runs HA, InfluxDB and Grafana easily; go 32 GB if you'll host web apps or databases. A Home Assistant Green works if you only want HA, but you lose Proxmox</td>
+</tr>
+<tr>
+<td>A UPS with a USB port</td>
+<td>Any CyberPower or APC that NUT supports</td>
+</tr>
+<tr>
+<td>A 2-bay NAS with one large CMR drive</td>
+<td>Or, at a minimum, a USB disk attached to the Proxmox host</td>
+</tr>
+<tr>
+<td>A Backblaze B2 account</td>
+<td>Under $1/month for a typical homelab's backups</td>
+</tr>
+<tr>
+<td>A password manager</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommended">Recommended<a class="headerlink" href="#recommended" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A router with built-in Thread (recent eero) or Apple home hubs</td>
+<td>For Matter over Thread</td>
+</tr>
+<tr>
+<td>A small rack or shelf, patch cables, labels</td>
+<td>Tidy is easier to fix</td>
+</tr>
+</tbody>
+</table>
+<h3 id="optional">Optional<a class="headerlink" href="#optional" title="Permanent link">&para;</a></h3>
+<p>See the <a href="../bom/">bill of materials</a> for everything in the two-home setup, with models and prices.</p>
+<h2 id="build-order">Build order<a class="headerlink" href="#build-order" title="Permanent link">&para;</a></h2>
+<p>The full commands and gotchas for each phase are in the <a href="../runbooks/weekend-house/">weekend home runbook</a>. This is the order, with the tier of each step.</p>
+<h3 id="phase-1-prep-from-your-phone-needed">Phase 1: Prep (from your phone) · Needed<a class="headerlink" href="#phase-1-prep-from-your-phone-needed" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Screenshot Apple Home's rooms, scenes and automations, photograph every accessory's setup code, and back up anything you're replacing (Homebridge, etc).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Make the accounts and put every key in the password manager: Tailscale, Backblaze B2 (a private bucket and a key limited to it), GitHub (a token with Issues read/write on your homelab repo only).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Make a private Git repo for your runbook (the <a href="../runbooks/weekend-house/">weekend home runbook</a> is a good template).</li>
+</ul>
+<h3 id="phase-2-proxmox-needed">Phase 2: Proxmox · Needed<a class="headerlink" href="#phase-2-proxmox-needed" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> BIOS: virtualization on, <em>After Power Failure → Power On</em>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Install Proxmox VE (ZFS, even on one disk, so you can add a mirror later). Static IP, reserved in the router.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Run the community post-install script (no-subscription repo, updates).</li>
+</ul>
+<h3 id="phase-3-tailscale-needed">Phase 3: Tailscale · Needed<a class="headerlink" href="#phase-3-tailscale-needed" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Subnet router on the Proxmox host; Tailscale on your phone and laptop.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Check from cellular that Proxmox opens. From now on you can do everything remotely.</li>
+</ul>
+<h3 id="phase-4-home-assistant-needed">Phase 4: Home Assistant · Needed<a class="headerlink" href="#phase-4-home-assistant-needed" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> HAOS VM (<a href="../automation/home-assistant/#the-vm">script</a>). Reserve its IP. Onboard, 2FA on.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recommended: <code>/config</code> into its own Git repo, with <code>packages/</code> for each feature.</li>
+</ul>
+<h3 id="phase-5-backups-and-power-needed">Phase 5: Backups and power · Needed<a class="headerlink" href="#phase-5-backups-and-power-needed" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> NAS shares for Proxmox and HA backups.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Nightly Proxmox backups of every guest; daily HA backups to the NAS.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> UPS USB to the Proxmox host, NUT, HA's NUT integration.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Restore test.</strong></li>
+</ul>
+<h3 id="phase-6-integrations-needed">Phase 6: Integrations · Needed<a class="headerlink" href="#phase-6-integrations-needed" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Add integrations one at a time, on purpose.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Recommended: Matter and native HomeKit devices pair straight to Apple Home, then share to HA. Everything else goes through HA's HomeKit Bridge.</li>
+</ul>
+<h3 id="phase-7-monitoring-and-alerts-recommended">Phase 7: Monitoring and alerts · Recommended<a class="headerlink" href="#phase-7-monitoring-and-alerts-recommended" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ping checks on every box with phone pushes after 5 minutes down.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Proxmox, backup and UPS alerts relayed through HA to GitHub issues.</li>
+</ul>
+<h3 id="phase-8-off-site-backup-needed">Phase 8: Off-site backup · Needed<a class="headerlink" href="#phase-8-off-site-backup-needed" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Backrest on the NAS copies the backup shares to B2, encrypted. <strong>Raise B2's daily storage cap</strong> above the free 10 GB.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Save the restic password. Without it the off-site backup is unreadable.</li>
+</ul>
+<h3 id="phase-9-history-and-dashboards-recommended">Phase 9: History and dashboards · Recommended<a class="headerlink" href="#phase-9-history-and-dashboards-recommended" title="Permanent link">&para;</a></h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> InfluxDB and Grafana as Proxmox containers; HA and Proxmox write to InfluxDB.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Turn data collection on now; build three or four dashboards in a few weeks.</li>
+</ul>
+<h3 id="after-that-optional-any-order">After that · Optional, any order<a class="headerlink" href="#after-that-optional-any-order" title="Permanent link">&para;</a></h3>
+<p>DNS Pis, device swaps to Matter, a weather station, the digests, camera pictures, a web container behind Cloudflare, radio, energy monitoring. Pick what you'll use.</p>
+<h2 id="running-costs-for-one-home">Running costs for one home<a class="headerlink" href="#running-costs-for-one-home" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Per month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electricity for a NUC, NAS, switch and UPS (~40–60 W)</td>
+<td>~$4–7 at 15¢/kWh</td>
+</tr>
+<tr>
+<td>Backblaze B2</td>
+<td>under $0.50</td>
+</tr>
+<tr>
+<td>Tailscale, GitHub, Proxmox, InfluxDB, Grafana</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>Nabu Casa (optional)</td>
+<td>~$5.42</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>~$5–13</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="common-questions">Common questions<a class="headerlink" href="#common-questions" title="Permanent link">&para;</a></h2>
+<p><strong>Do I need Proxmox, or can I just run HA Green / a Pi?</strong> If all you want is Home Assistant, a Green is simpler. Proxmox earns its place once you want InfluxDB and Grafana beside it, whole-VM backups and restores, or a second service later.</p>
+<p><strong>Do I need a NAS?</strong> You need <em>somewhere</em> for local backups that isn't the Proxmox box. A NAS also gives Time Machine and a place for camera pictures. A USB disk plus B2 is the minimum.</p>
+<p><strong>Apple Home or Home Assistant as the main app?</strong> This setup keeps Apple Home for everyday use because everyone in the house already knows it, and uses HA for what Apple Home can't do. If your household doesn't use Apple devices, HA's own app works fine as the front end.</p>
+<p><strong>Do I need Cloudflare?</strong> No. Tailscale covers remote access. Cloudflare only matters if you host a public website or want browser access from devices without Tailscale.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/vendor/svg-pan-zoom.min.js"></script>
+      
+        <script src="../javascripts/diagrams.js"></script>
+      
+    
+  </body>
+</html>
