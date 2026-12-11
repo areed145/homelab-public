@@ -1,8 +1,7 @@
 # slug  source  (a product page: the script takes its og:image; a Shopify product page: the first product image; or a direct image URL)
-tecmojo-20u      https://www.review-rating.com/en/product/tecmojo-20u-open-frame-network-79588
+tecmojo-20u      https://www.servethehome.com/tecmojo-12u-open-frame-network-rack-mini-review/
 eero-max-7       https://contentful.prod.eero.com/contentful/o8zdilputr65/3zHZUw4QGUNo71Mn0BSgDc/32ea429492ea535ed9695f4b90c6703f/Hero_Small_Fallback.webp
 eero-pro-6       https://assets.prod.eero.com/2026.12.10/_next/static/media/eee-768.35ca9yq7frvtm.jpg?dpl=2026-12-10
-eero-beacon      https://assets.prod.eero.com/2026.12.10/_next/static/media/piccino-sidetable.43bg6_308ccam.jpg?dpl=2026-12-10
 tl-sg1024s       https://www.tp-link.com/us/products/details/tl-sg1024s.html
 ac-infinity-fan  https://acinfinity.com/component-cooling/rack-fan-systems/cloudplate-t1-quiet-rack-cooling-fan-system-1u-exhaust/
 cyberpower-ups   https://www.cyberpowersystems.com/product/ups/pfc-sinewave/cp1500pfcrm2u/

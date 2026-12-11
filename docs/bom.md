@@ -100,7 +100,7 @@ Pictures come from the makers' sites and are there to show what each thing looks
 | Qty | Item | Notes |
 | --- | --- | --- |
 | 1 | :material-router-network:{ .bom-icon } ISP fiber gateway | Bridge mode, Wi-Fi off |
-| 1 + 1 | ![](assets/products/eero-pro-6.jpg){ .bom-thumb loading=lazy }![](assets/products/eero-beacon.jpg){ .bom-thumb loading=lazy } eero Pro + eero Beacon | Router and mesh |
+| 1 + 1 | ![](assets/products/eero-pro-6.jpg){ .bom-thumb loading=lazy } eero Pro + eero Beacon | Router and mesh |
 | 1 | ![](assets/products/tecmojo-20u.jpg){ .bom-thumb loading=lazy } Tecmojo 12U open-frame rack with 2 shelves | ~10U usable |
 | 1 | ![](assets/products/apple-homeview.jpg){ .bom-thumb loading=lazy } Apple HomeView | Kitchen; third home hub |
 | 1 + 1 | ![](assets/products/apple-tv.jpg){ .bom-thumb loading=lazy }![](assets/products/homepod-mini.jpg){ .bom-thumb loading=lazy } Apple TV, HomePod mini | Home hubs, Thread border routers |
