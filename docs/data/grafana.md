@@ -1,6 +1,63 @@
 # InfluxDB and Grafana
 
+**What it's for:** one place to look at everything both homes measure, over days, months and years. Home Assistant keeps only about ten days of history and is built for controlling things, not for long charts. InfluxDB keeps every reading for good, and Grafana turns it into dashboards you can open on a phone, a laptop or a wall tablet.
+
 Both run as **Proxmox containers**, not Home Assistant add-ons, so history never bloats HA's backups and survives an HA rebuild. One InfluxDB and one Grafana serve both homes.
+
+## How it works
+
+```mermaid
+flowchart LR
+  subgraph W["Weekend home"]
+    HA1["Home Assistant"]:::ha
+    PVE["Proxmox<br/>metric server"]:::compute
+    RADIO["Radio Pis<br/>(planned)"]:::opt
+    ENT["Entity service"]:::svc
+  end
+  subgraph M["Main home"]
+    HA2["Home Assistant"]:::ha
+  end
+  HA1 -- "every state change" --> DB[("InfluxDB 2")]:::store
+  PVE -- "CPU, memory, disk" --> DB
+  RADIO -. "ADS-B, APRS" .-> DB
+  ENT -- "things and connections" --> DB
+  HA2 -- "over Tailscale" --> DB
+  DB -- "hourly task" --> DS[("1-hour<br/>downsampled")]:::store
+  DB --> G["Grafana"]:::graf
+  DS --> G
+  G --> NG["nginx<br/>shared header, kiosk"]:::graf
+  NG --> LAN["LAN and Tailscale"]:::user
+  NG --> CF["Cloudflare Access<br/>sign-in"]:::cloud --> OUT["Phone, anywhere"]:::user
+  DB -- "read-only token" --> DIG["Daily digest"]:::svc
+  classDef ha fill:#bbdefb,stroke:#0d47a1,color:#0d47a1
+  classDef compute fill:#d1c4e9,stroke:#4527a0,color:#311b92
+  classDef store fill:#b2dfdb,stroke:#004d40,color:#004d40
+  classDef graf fill:#ffccbc,stroke:#bf360c,color:#4e1a00
+  classDef svc fill:#fff9c4,stroke:#f57f17,color:#5d4037
+  classDef cloud fill:#e1f5fe,stroke:#0277bd,color:#01579b
+  classDef user fill:#eceff1,stroke:#546e7a,color:#263238
+  classDef opt fill:#f5f5f5,stroke:#9e9e9e,color:#616161,stroke-dasharray:4 3
+```
+
+Nothing in Grafana is clicked together by hand. Dashboards, data sources and alert rules live in Git and are applied by a timer:
+
+```mermaid
+flowchart LR
+  ED["Edit the generator<br/>or a panel plugin"]:::user --> GIT["Git repo"]:::gh
+  GIT -- "push" --> SYNC["Sync timer on Proxmox<br/>every 10 min"]:::compute
+  SYNC --> GEN["Python script<br/>writes dashboard JSON"]:::svc
+  GEN --> PROV["Grafana provisioning<br/>folder"]:::graf
+  SYNC --> PLUG["Custom panel plugins<br/>built and copied"]:::graf
+  PROV --> G["Grafana reloads"]:::graf
+  PLUG --> G
+  classDef gh fill:#e0e0e0,stroke:#24292f,color:#24292f
+  classDef compute fill:#d1c4e9,stroke:#4527a0,color:#311b92
+  classDef svc fill:#fff9c4,stroke:#f57f17,color:#5d4037
+  classDef graf fill:#ffccbc,stroke:#bf360c,color:#4e1a00
+  classDef user fill:#eceff1,stroke:#546e7a,color:#263238
+```
+
+That means a broken dashboard is fixed with `git revert`, and a rebuilt Grafana container comes back with every dashboard after one sync.
 
 ## InfluxDB 2
 
@@ -42,6 +99,52 @@ Each shows both homes where both have the data.
 | **Internet** | The router's own speed test every 6 hours, ping and outages |
 | **Home Assistant** | HA's own health: load, database, automations, unavailable devices |
 | **Media** | What's playing in each home |
+
+## What it looks like
+
+These use **sample data**: the layouts are the real dashboards, the numbers are made up.
+
+=== "Homelab"
+
+    Proxmox, backups, response times and the NAS on one page. The tiles turn amber or red before anything breaks.
+
+    ![Homelab dashboard](../assets/grafana/homelab.png){ loading=lazy }
+
+=== "Weather"
+
+    Every sensor on the Tempest, with the wind rose plugin.
+
+    ![Weather dashboard](../assets/grafana/weather.png){ loading=lazy }
+
+=== "Climate"
+
+    Every room against outdoor temperature, dew point and wet bulb.
+
+    ![Climate dashboard](../assets/grafana/climate.png){ loading=lazy }
+
+=== "Timeline"
+
+    The house timeline plugin: alarm, motion, doors and locks as bars. Hovering a camera event shows the pictures it took (placeholders here).
+
+    ![House timeline](../assets/grafana/timeline.png){ loading=lazy }
+
+=== "Internet"
+
+    The router's own speed test, an HA speed test for comparison, ping and outages.
+
+    ![Internet dashboard](../assets/grafana/internet.png){ loading=lazy }
+
+=== "Power"
+
+    Rack draw, UPS load and runtime, and what the rack costs a month.
+
+    ![Power dashboard](../assets/grafana/power.png){ loading=lazy }
+
+=== "Home Assistant"
+
+    HA's own health: version, database size, automations run, unavailable entities.
+
+    ![Home Assistant dashboard](../assets/grafana/home-assistant.png){ loading=lazy }
 
 !!! tip "Pace yourself"
     Turn on data collection right away so history builds. Build three or four dashboards you'll actually look at a couple of weeks later; leave the rest until you miss them.
