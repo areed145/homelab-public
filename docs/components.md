@@ -24,7 +24,7 @@ One page per building block. Both the [two-home setup](houses/index.md) and the 
 | Page | What it covers |
 | --- | --- |
 | [InfluxDB and Grafana](data/grafana.md) | Long-term history and the dashboards, provisioned from Git |
-| [Weather station](data/weather.md) | The Tempest, read locally, and the evening weather sheet |
+| [Weather station](data/weather.md) | The Tempest, read locally, and the evening weather report |
 | [Cameras](data/cameras.md) | eufy on a HomeBase, no subscription, pictures in the timeline and digest |
 | [Daily and weekly digests](data/digests.md) | Claude writes up yesterday every morning, and the week on Sundays |
 | [Entity service](data/entities.md) | Which devices are the same thing, and how everything connects |

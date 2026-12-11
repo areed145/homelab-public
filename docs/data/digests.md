@@ -16,27 +16,51 @@ flowchart TD
   CL -->|add_chart| AC["Chart from its own query"]
   AC --> CL
   CL -->|done| B["HTML body with chart<br/>and picture slots"]
-  B --> P["Publish (deterministic)<br/>clean HTML, draw charts,<br/>place ≤8 pictures, style email"]
-  P --> M["Email"] & A["Archive by day (2 years)<br/>+ web page"]
+  B --> P["Publish (deterministic)<br/>clean HTML, draw charts,<br/>place ≤8 pictures, one template"]
+  P --> M["Short email<br/>numbers, summary, needs attention"] & A["Full report on the web page<br/>archived by day (2 years)"] & PDF["PDF printout"]
 ```
 
 **Context management:** the system prompt and tool definitions are cached; the facts and images are the first message; every query and result is kept, with a moving cache mark on the newest. Follow-ups ("check whether the garage sensor comes back") are saved and fed into the next day's run.
 
-## The three emails
+## The three reports
 
 | | When | What | AI? |
 | --- | --- | --- | --- |
 | **Daily digest** | Every morning | Yesterday, midnight to midnight | Yes |
 | **Weekly digest** | Sunday morning | The week against the four before: what the dailies raised and what got settled, activity by room, weekday and night, climate and HVAC against a weather model, energy, internet, outages, backups, batteries, the NAS, and **Proxmox guests' CPU and memory with anomaly detection** (busier all week, spikes beyond anything in the earlier weeks, memory creeping like a leak, frequent restarts). About 1,000 words | Yes |
-| **Weather sheet** | Every evening | [One-page PDF](weather.md#the-weather-sheet) of the last 24 hours | No |
+| **Weather report** | Every evening | [The last 24 hours of the weather station](weather.md#the-weather-report), with interactive charts and a wind rose | No |
+
+## One design for all three
+
+The daily digest, the weekly digest and the weather report share one template, in the same colors as the rest of the site, light or dark to match the reader's device.
+
+- **The email is short:** the day's numbers, a summary, a "Needs attention" box when something does, and an **Open the full report** button. No charts, no attachments.
+- **The full report** lives on the website's Digest page, with Daily, Weekly and Weather tabs and a calendar of past reports. Its charts are interactive.
+- **The PDF** is a light printout of the full report, for keeping or printing.
 
 ## An example
 
-A daily digest as it arrives by email. This one was rendered by the real digest code (the same layout, charts and styling), with made-up data and text written in the digest's style; real ones also carry camera pictures and links into Grafana.
+Rendered by the real report code with **made-up data**.
 
-<figure markdown>
-![An example daily digest](../assets/examples/daily-digest.png){ loading=lazy width="540" }
-</figure>
+=== "Daily email"
+
+    <figure markdown>
+    ![An example daily digest email](../assets/examples/email-daily-light.png){ loading=lazy width="420" }
+    </figure>
+
+=== "Daily, full report"
+
+    ![An example daily digest on the website](../assets/examples/report-daily-dark.png){ loading=lazy }
+
+=== "Weather email"
+
+    <figure markdown>
+    ![An example weather report email](../assets/examples/email-weather-dark.png){ loading=lazy width="420" }
+    </figure>
+
+=== "Weather, full report"
+
+    ![An example weather report on the website](../assets/examples/report-weather-dark.png){ loading=lazy }
 
 ## Setup
 

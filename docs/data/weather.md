@@ -9,19 +9,27 @@ The Tempest's haptic rain sensor reports rain when wind shakes the mount. Two fi
 1. **A cloud cross-check.** A small HA package polls the Tempest cloud API every 5 minutes with a personal access token (stored in `secrets.yaml`). "Raining" only turns on when the cloud agrees, and "rain today" uses the cloud's corrected total.
 2. **A rigid mount,** and nowhere for birds to perch.
 
-## The weather sheet
+## The weather report
 
-Every evening a **one-page PDF** of the last 24 hours is emailed and archived:
+Every evening a report of the last 24 hours goes out, in the same design as the [daily digest](digests.md#one-design-for-all-three): a short email with the numbers and a summary, and a full report on the website.
 
-- Six stat tiles: high and low, humidity, station pressure and its 3-hour trend, peak gust, rain and lightning, UV and sun.
-- Every time series stacked on one shared time axis: temperature with feels-like and dew point, humidity, pressure, hourly wind direction, wind, rain, lightning, solar, UV, with night shaded.
+- Stat tiles: high and low, rain, peak gust, station pressure and its trend.
+- A plain-English summary, including anything unusual against the last two weeks ("peak gust highest in two weeks").
+- Interactive charts on one time axis: temperature with feels-like and dew point, humidity, wind with gust and lull, pressure, rain and lightning, sun and UV.
 - A wind rose, and each measure against the 14 days before.
-- Styled like the [Grafana](grafana.md) Weather dashboard. No AI: fixed queries and a fixed layout, in Python with matplotlib.
-- The subject line carries the summary, e.g. "Weather · Mon · 62°/39°, 0.37 in, gust 31 mph".
+- No AI: fixed queries and a fixed layout. Archived by day like the digests, with a PDF printout.
 
-An example, with sample data in the real layout: a cold front coming through mid-morning, with rain, lightning and a wind shift to the northwest.
+An example, with made-up data: a cold front coming through mid-morning, with rain, lightning and a wind shift to the northwest.
 
-![Example weather sheet](../assets/examples/weather-sheet.png){ loading=lazy }
+=== "Full report"
+
+    ![Example weather report on the website](../assets/examples/report-weather-light.png){ loading=lazy }
+
+=== "Email"
+
+    <figure markdown>
+    ![Example weather report email](../assets/examples/email-weather-dark.png){ loading=lazy width="420" }
+    </figure>
 
 ## Tips
 

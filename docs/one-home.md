@@ -62,7 +62,7 @@ flowchart TB
 | Two DNS Pis with AdGuard Home | Optional | Ad blocking and local DNS | [Runbook, Phase 7](runbooks/weekend-house.md#phase-7-dns-monitoring-and-alerts) |
 | Nabu Casa | Optional | Easiest remote access for the HA phone app; some integrations (Rachio webhooks) need it | [Home Assistant](automation/home-assistant.md#remote-access) |
 | Cloudflare Tunnel + Access | Optional | Only if you host a website or want browser access without Tailscale | [Public names](platform/public-access.md) |
-| Weather station | Optional | Great data, and the source of the weather sheet | [Weather](data/weather.md) |
+| Weather station | Optional | Great data, and the source of the weather report | [Weather](data/weather.md) |
 | Camera pictures saved and described | Optional | | [Cameras](data/cameras.md) |
 | AI daily and weekly digests | Optional | The fun part, once history exists | [Digests](data/digests.md) |
 | Entity service | Optional | Only once you have ~100 devices and dashboards fighting over names | [Entity service](data/entities.md) |
