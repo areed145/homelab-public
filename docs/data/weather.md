@@ -19,6 +19,10 @@ Every evening a **one-page PDF** of the last 24 hours is emailed and archived:
 - Styled like the Grafana Weather dashboard. No AI: fixed queries and a fixed layout, in Python with matplotlib.
 - The subject line carries the summary, e.g. "Weather · Mon · 62°/39°, 0.37 in, gust 31 mph".
 
+An example, with sample data in the real layout: a cold front coming through mid-morning, with rain, lightning and a wind shift to the northwest.
+
+![Example weather sheet](../assets/examples/weather-sheet.png){ loading=lazy }
+
 ## Tips
 
 - Station pressure isn't sea-level pressure; label it.
