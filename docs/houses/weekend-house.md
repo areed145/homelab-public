@@ -1,6 +1,6 @@
 # Weekend home (the hub)
 
-The weekend home has the bigger rack and runs everything that's shared: Home Assistant for this house, InfluxDB and Grafana for both homes, a NAS for backups, DNS, radio receivers and a small web stack.
+The weekend home has the bigger rack and runs everything that's shared: [Home Assistant](../automation/home-assistant.md) for this house, [InfluxDB](../data/grafana.md) and Grafana for both homes, a NAS for backups, DNS, radio receivers and a small web stack.
 
 ## Rack
 
@@ -48,7 +48,7 @@ block-beta
 
 </div>
 
-The same, as a table. On top of the rack sit the eero router, the camera base station, the alarm hub and the NAS.
+The same, as a table. On top of the rack sit the [eero](../platform/network.md) router, the camera base station, the alarm hub and the NAS.
 
 | Position | Device |
 | --- | --- |
@@ -66,26 +66,26 @@ The same, as a table. On top of the rack sit the eero router, the camera base st
 
 **Power:** wall → Anker SOLIX power station → CyberPower UPS → rack. The UPS's USB cable goes to the Proxmox host, which runs NUT: it shuts itself down cleanly at low battery, Home Assistant reads load and runtime, and the NAS follows as a network UPS client.
 
-**Out-of-band access:** a JetKVM on the NUC (its only remote screen and BIOS) and another on the Mac mini (to type the FileVault password after a power cut). JetKVM Cloud, with 2FA, is the break-glass path if both Tailscale routes are down.
+**Out-of-band access:** a JetKVM on the NUC (its only remote screen and BIOS) and another on the Mac mini (to type the FileVault password after a power cut). JetKVM Cloud, with 2FA, is the break-glass path if both [Tailscale](../platform/remote-access.md) routes are down.
 
 ## Compute and storage
 
 | Box | What it does |
 | --- | --- |
-| **Proxmox NUC** | VM 100: Home Assistant OS. CT 110: InfluxDB 2. CT 111: Grafana (behind nginx) and the [entity service](../data/entities.md). CT 112: the web container (Docker Compose, Cloudflare Tunnel, the [digest](../data/digests.md)). Nightly backups of every guest to the NAS. |
-| **UGREEN DXP2800 NAS** | One 8 TB Toshiba N300 (bay 2 empty). Shares for Proxmox and HA backups and Time Machine; Backrest copies the backup shares to B2; Glances reports its stats to HA. |
+| **Proxmox NUC** | VM 100: Home Assistant OS. CT 110: InfluxDB 2. CT 111: Grafana (behind nginx) and the [entity service](../data/entities.md). CT 112: the web container (Docker Compose, [Cloudflare Tunnel](../platform/public-access.md), the [digest](../data/digests.md)). Nightly backups of every guest to the NAS. |
+| **UGREEN DXP2800 NAS** | One 8 TB Toshiba N300 (bay 2 empty). Shares for Proxmox and HA backups and Time Machine; [Backrest](../platform/backups.md) copies the backup shares to B2; Glances reports its stats to HA. |
 | **Mac mini (M4, 16 GB)** | Admin station, backup Tailscale subnet router, Time Machine client, and a candidate for local AI (Ollama). |
 | **Raspberry Pis ×5** | Two become `dns1`/`dns2` (AdGuard Home); the rest are for [radio](../extras/radio.md); one is kept as a spare. |
 
-The NUC 7 (i5-7260U, 16 GB) turned out to be the bottleneck once the web apps moved in, so it's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe on ZFS) and the NUC 7 moves to the main home. See [Moving to a new Proxmox host](../runbooks/host-swap.md).
+The NUC 7 (i5-7260U, 16 GB) turned out to be the bottleneck once the web apps moved in, so it's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe on ZFS) and the NUC 7 moves to the [main home](main-house.md). See [Moving to a new Proxmox host](../runbooks/host-swap.md).
 
 ## Hubs and devices
 
-- **Lighting:** Hue Bridge (Ethernet) with about 25 innr and Hue bulbs. Paired straight to Apple Home and to HA.
+- **Lighting:** Hue Bridge (Ethernet) with about 25 innr and Hue bulbs. Paired straight to [Apple Home](../automation/apple-home.md) and to HA.
 - **Climate:** two ecobee thermostats with five room sensors.
-- **Security:** Abode alarm hub with door and motion sensors; Yale lock (Apple Home direct); eufy HomeBase 3 with four cameras.
+- **Security:** Abode alarm hub with door and motion sensors; Yale lock (Apple Home direct); [eufy](../data/cameras.md) HomeBase 3 with four cameras.
 - **Water:** Rachio 3 (8 zones) plus a hose timer; an Eve Water Guard leak sensor in the garage.
-- **Weather:** Tempest station and hub.
+- **Weather:** [Tempest](../data/weather.md) station and hub.
 - **Media:** Sonos, Apple TVs, a TCL Roku TV with Roku Streambar Pro and four Roku wireless speakers; WiiM Minis replacing an AirPort Express and a Belkin Soundform.
 - **Home hubs and Thread:** five HomePods and three Apple TVs; three eeros are also Thread border routers.
 - **Power:** a UPS behind a power station; an Emporia Vue 3 energy monitor is bought but waiting on an electrician.

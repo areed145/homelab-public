@@ -2,9 +2,9 @@
 
 **What it's for:** answering one question, *"which of these are the same thing, and how do they connect?"*
 
-With about a hundred devices across many integrations, the same physical thing shows up two or three times. A Hue bulb appears once through the Hue integration, again through Matter, and again through HomeKit Bridge. A NAS appears through its own integration and through a monitoring tool. Proxmox knows the guests, Home Assistant knows the devices, and neither knows about the unmanaged switch or the ISP's fiber router. Every dashboard was growing its own rules to match these up.
+With about a hundred devices across many integrations, the same physical thing shows up two or three times. A Hue bulb appears once through the Hue integration, again through Matter, and again through [HomeKit Bridge](../automation/apple-home.md). A NAS appears through its own integration and through a monitoring tool. Proxmox knows the guests, [Home Assistant](../automation/home-assistant.md) knows the devices, and neither knows about the unmanaged switch or the ISP's fiber router. Every dashboard was growing its own rules to match these up.
 
-The entity service does that matching once. It reads Home Assistant's devices and entities, Proxmox's node, guests and storage, and a short hand-written model, and resolves them into **things** and **connections**. Grafana's Device page, Device map and Topology, and the daily digest, all read that one answer.
+The entity service does that matching once. It reads Home Assistant's devices and entities, Proxmox's node, guests and storage, and a short hand-written model, and resolves them into **things** and **connections**. [Grafana](grafana.md)'s Device page, Device map and Topology, and the [daily digest](digests.md), all read that one answer.
 
 ## How it works
 
@@ -101,7 +101,7 @@ These use **sample data**.
 
 | | |
 | --- | --- |
-| **Runs** | In the Grafana container, as a systemd unit; behind Cloudflare Access from outside, open on the LAN and Tailscale |
+| **Runs** | In the Grafana container, as a systemd unit; behind [Cloudflare Access](../platform/public-access.md) from outside, open on the LAN and [Tailscale](../platform/remote-access.md) |
 | **Written in** | Python (Starlette), about 1,200 lines, with tests for the resolver |
 | **UI tabs** | Map, Suggestions, Things, Issues (unresolved and renamed entities), Model |
 | **API** | `/api/state` (everything the UI shows), `/api/graph` (things and edges, for the digest), `/api/model.yaml`, `/healthz` |

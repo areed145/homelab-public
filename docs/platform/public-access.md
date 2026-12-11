@@ -1,6 +1,6 @@
 # Public names (Cloudflare)
 
-A couple of personal web apps used to run on a paid host. They now run at the weekend home, in one firewalled container, published through a **Cloudflare Tunnel**. The same tunnel carries Grafana, the entity service and Home Assistant on their own names, all behind **Cloudflare Access**.
+A couple of personal web apps used to run on a paid host. They now run at the [weekend home](../houses/weekend-house.md), in one firewalled container, published through a **Cloudflare Tunnel**. The same tunnel carries [Grafana](../data/grafana.md), the [entity service](../data/entities.md) and [Home Assistant](../automation/home-assistant.md) on their own names, all behind **Cloudflare Access**.
 
 ```mermaid
 flowchart TB
@@ -30,7 +30,7 @@ flowchart TB
 - **Zero Trust Free** (up to 50 users), login by **one-time email code**.
 - One reusable policy (allow, one email address) and two apps: **Homelab admin** (grafana., entity., ha.) and **Site sign-in** (only the site's sign-in path; the rest of the site is public).
 - **Grafana** signs in the user from Access's email header (`auth.proxy`). **Home Assistant** trusts `X-Forwarded-For` from the container (Settings → System → Network → HTTP server) and keeps its own login behind Access.
-- The site checks Access's signed token itself and starts its own session; inside the house (LAN or Tailscale) no sign-in is needed.
+- The site checks Access's signed token itself and starts its own session; inside the house (LAN or [Tailscale](remote-access.md)) no sign-in is needed.
 - **The HA iPhone app can't get through Access,** so it stays on Nabu Casa (or Tailscale).
 
 ## Setting up the tunnel

@@ -9,7 +9,7 @@ The Raspberry Pis left over after DNS become radio receivers. Status: the receiv
 - Flash the [adsb.im](https://adsb.im) image, plug in an **ADSBexchange Blue** stick (amplifier and 1090 MHz filter built in), set the location and antenna height, and turn on the feeders you want (FlightAware, Flightradar24, ADSBExchange, airplanes.live). Feeders get upgraded FlightAware accounts.
 - A dual-band **1090/978** antenna, mounted high with a clear sky view.
 - **Later:** an **ADSBexchange Orange** stick on a short USB extension for **978 MHz UAT**, where many small private planes are, fed from the same antenna through a splitter.
-- **Into Grafana:** Telegraf on the Pi reads the decoder's aircraft JSON into an `adsb` bucket. The Radio dashboard shows live aircraft with 15-minute trails, a week of coverage, and an airports layer (a GeoJSON file in Grafana's maps folder). Center the map deliberately approximately; give adsb.im the exact location instead.
+- **Into [Grafana](../data/grafana.md):** Telegraf on the Pi reads the decoder's aircraft JSON into an `adsb` bucket. The Radio dashboard shows live aircraft with 15-minute trails, a week of coverage, and an airports layer (a GeoJSON file in Grafana's maps folder). Center the map deliberately approximately; give adsb.im the exact location instead.
 
 ## radio2: APRS iGate and 433 MHz sensors
 
@@ -26,5 +26,5 @@ The Raspberry Pis left over after DNS become radio receivers. Status: the receiv
   PBEACON sendto=IG delay=1 every=30 symbol="igate" lat=<lat> long=<long> comment="RX-only iGate"
   ```
 - **APRS into InfluxDB:** a small Python service reads Direwolf's packet log and writes every decoded packet to an `aprs` bucket. The dashboard maps stations, compares direct against digipeated packets per hour, and tracks the farthest direct station per day. The iGate's exact coordinates stay on the Pi.
-- **433 MHz sensors:** `rtl_433 -d :ism -F mqtt://<ha-ip>:1883,user=<u>,pass=<p> -M newmodel` into HA's Mosquitto broker. Neighbours' weather stations and tyre sensors show up too.
+- **433 MHz sensors:** `rtl_433 -d :ism -F mqtt://<ha-ip>:1883,user=<u>,pass=<p> -M newmodel` into HA's Mosquitto broker. Neighbors' weather stations and tire sensors show up too.
 - **Later:** HF WSPR/FT8 receive-only spotting, or a digital voice hotspot.

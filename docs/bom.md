@@ -25,7 +25,7 @@ Pictures come from the makers' and retailers' sites and are there to show what e
 | --- | --- | --- | --- |
 | 1 | Tecmojo 20U open-frame network rack | Holds everything | owned |
 | 1 | Fiber router from the ISP | Bridge mode, Wi-Fi off | ISP |
-| 1 | eero Max 7 | Router, Wi-Fi 7, Thread border router | owned |
+| 1 | [eero](platform/network.md) Max 7 | Router, Wi-Fi 7, Thread border router | owned |
 | 1 | eero Pro 6 | Mesh node, Thread border router | owned |
 | 1 | TP-Link TL-SG1024S | 24-port unmanaged gigabit switch | owned |
 | 1 | 24-port patch panel | In-rack devices only | owned |
@@ -43,8 +43,8 @@ Pictures come from the makers' and retailers' sites and are there to show what e
 | 1 | Crucial 32 GB DDR5-5600 SO-DIMM (CT32G56C46S5) | NUC 15 memory; second slot free for 64 GB | $585 (RAM prices were high) |
 | 1 | Samsung 990 Pro 1 TB M.2 2280 (MZ-V9P1T0B/AM) | NUC 15 boot and VM disk (ZFS) | $248 |
 | 1 | UCTRONICS 19" 1U NUC rack mount | Test-fit; not listed for the NUC 15 | $40 |
-| 1 | Intel NUC 7 (NUC7i5BNK: i5-7260U, 16 GB DDR4, 500 GB M.2 SATA) | Old Proxmox host; moves to the main home | owned |
-| 1 | Mac mini (M4, 16 GB, 256 GB) | Admin station, backup Tailscale route, Time Machine, local AI | owned |
+| 1 | Intel NUC 7 (NUC7i5BNK: i5-7260U, 16 GB DDR4, 500 GB M.2 SATA) | Old Proxmox host; moves to the [main home](houses/main-house.md) | owned |
+| 1 | Mac mini (M4, 16 GB, 256 GB) | Admin station, backup [Tailscale](platform/remote-access.md) route, Time Machine, local AI | owned |
 | 2 | JetKVM | Remote screen, keyboard and BIOS for the NUC and the Mac mini | owned |
 | 1 | UGREEN DXP2800 NAS + Toshiba N300 8 TB | Backups, Time Machine; bay 2 free for a mirror | owned |
 | 5 | Raspberry Pi (4) | DNS ×2, radio ×2, one spare | owned |
@@ -63,10 +63,10 @@ Pictures come from the makers' and retailers' sites and are there to show what e
 
 | Qty | Item | Notes |
 | --- | --- | --- |
-| 1 | Philips Hue Bridge + ~25 innr and Hue bulbs | Paired straight to Apple Home and to HA (local) |
-| 1 | Tempest weather station + hub | Local UDP into HA, plus a cloud cross-check |
+| 1 | Philips Hue Bridge + ~25 innr and Hue bulbs | Paired straight to [Apple Home](automation/apple-home.md) and to HA (local) |
+| 1 | [Tempest](data/weather.md) weather station + hub | Local UDP into HA, plus a cloud cross-check |
 | 1 | Abode alarm hub, door and motion sensors, key fob | HA integration |
-| 1 | eufy HomeBase 3 + SoloCam E42, Indoor Cam S350, E30, C120 | Local storage, no subscription |
+| 1 | [eufy](data/cameras.md) HomeBase 3 + SoloCam E42, Indoor Cam S350, E30, C120 | Local storage, no subscription |
 | 1 | Rachio 3 (8 zones) + hose timer and its Wi-Fi hub | |
 | 2 | ecobee thermostats + 5 room sensors | |
 | 1 | Yale lock | Apple Home direct |
@@ -94,7 +94,7 @@ Pictures come from the makers' and retailers' sites and are there to show what e
 | 2 | [WiiM Mini](https://www.wiimhome.com/wiimmini/overview) | AirPort Express, Belkin Soundform | ~$89 each |
 | 1 | Govee Outdoor Cylinder Pathway Lights, 8-pack (Matter) | New | |
 | 1 | [Emporia Vue 3](https://www.emporiaenergy.com/), 16 sensors | New: whole-house and per-circuit energy (needs an electrician) | ~$199 |
-| 1 | [ADSBexchange Blue SDR](https://store.adsbexchange.com/) (1090 MHz, amp + filter) | New: ADS-B on radio1 | $49.99 |
+| 1 | [ADSBexchange Blue SDR](https://store.adsbexchange.com/) (1090 MHz, amp + filter) | New: [ADS-B](extras/radio.md) on radio1 | $49.99 |
 | 1 | ADSBexchange 5.5 dBi 1090/978 antenna (N female) | New | $44.95 |
 | 2 | [Nooelec NESDR SMArt v5](https://www.nooelec.com/store/sdr/sdr-receivers/smart.html) | New: APRS and 433 MHz on radio2 | ~$38–44 each |
 
@@ -151,7 +151,7 @@ Pictures come from the makers' and retailers' sites and are there to show what e
 | 1 | 2U rack UPS **with USB** (check the rack's depth) | model to pick |
 | — | Patch cables and labels | |
 
-The original plan was a Home Assistant Green here (~$130). Reusing the NUC 7 instead gives the same Proxmox setup as the weekend home, so the same scripts and habits work, and Proxmox can back the whole VM up.
+The original plan was a [Home Assistant](automation/home-assistant.md) Green here (~$130). Reusing the NUC 7 instead gives the same Proxmox setup as the weekend home, so the same scripts and habits work, and Proxmox can back the whole VM up.
 
 ## Minimum viable version
 
@@ -159,10 +159,10 @@ If you want the core of this at one home:
 
 | Item | Why | Price |
 | --- | --- | --- |
-| A small PC with 16–32 GB RAM and an NVMe SSD (a used NUC is fine) | Proxmox: Home Assistant + InfluxDB + Grafana | varies |
+| A small PC with 16–32 GB RAM and an NVMe SSD (a used NUC is fine) | Proxmox: Home Assistant + [InfluxDB](data/grafana.md) + Grafana | varies |
 | A UPS with USB | Clean shutdowns, power-out alerts | varies |
 | A 2-bay NAS + one large CMR drive | Local backups | varies |
-| Backblaze B2 | Off-site backups | under $1/month |
+| [Backblaze B2](platform/backups.md) | Off-site backups | under $1/month |
 | Tailscale (free) | Remote access with no open ports | $0 |
 | A JetKVM (optional, if the house isn't where you live) | Remote screen and BIOS | $70 |
 | Controller for HomeKit Pro | Apple Home backups | $9 |

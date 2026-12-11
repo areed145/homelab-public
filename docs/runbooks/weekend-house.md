@@ -1,5 +1,7 @@
 # Weekend home runbook
 
+What's in this home is on the [weekend home](../houses/weekend-house.md) page; how the runbooks work is under [runbook conventions](../houses/index.md#runbook-conventions).
+
 **End state:** Home Assistant runs as a VM on Proxmox on a small NUC. The Hue Bridge and Matter devices pair straight to Apple Home, and Homebridge is retired. Remote access is Tailscale plus Nabu Casa, with JetKVM Cloud as the break-glass path to the NUC and Mac screens, and no open ports. Public names leave through one Cloudflare Tunnel, all but a personal site's public pages behind one Cloudflare Access sign-in. The NAS holds nightly HA and Proxmox backups, which also go encrypted to Backblaze B2. Every failure opens a GitHub issue, and all config lives in Git.
 
 | Part | Phases | When |
@@ -48,7 +50,7 @@
 - [x] **Network bridge:** pve → System → Network → Create → Linux Bridge `vmbr0`, bridge port the wired NIC, a static address and gateway; remove the address from the NIC itself; Apply. Fix the host's address in `/etc/hosts` too. Reboot once to prove it comes back.
     !!! warning "Check resolv.conf after the reboot"
         Debian's DHCP client emptied `/etc/resolv.conf` when it let go of the old lease, so nothing resolved. Rewrite it: `printf 'search home.arpa\nnameserver <router-ip>\n' > /etc/resolv.conf`.
-- [x] **Reserve the IP** in the eero app and record it in `hosts.yaml`.
+- [x] **Reserve the IP** in the [eero](../platform/network.md) app and record it in `hosts.yaml`.
 - [x] **Tune:** the community [post-install script](https://community-scripts.github.io/ProxmoxVE/) in the web Shell: no-subscription repository, updates, no nag, Corosync and HA off for a single node. Reboot.
 - [x] **Repo on the host:** a read-only **deploy key** (no expiry, this repo only): `ssh-keygen -t ed25519 -N '' -f /root/.ssh/homelab_deploy`, point `github.com` at it in `/root/.ssh/config`, add the `.pub` as a deploy key with write access **off**, then clone to `/root/homelab`.
 - [x] **How Claude runs later steps:** through Chrome, in the Proxmox web UI's Shell. You still type every password.
@@ -180,14 +182,14 @@
 - [ ] **D. Outdoor plug (optional).** Tapo P400M, paired like A.
 - [ ] **E. Garage: ratgdo replaces MyQ.** Check the opener's *Learn* button first: yellow is Security+ 2.0, purple/red/orange is 1.0 (both fine); "3.0" isn't supported. Flash ESPHome from the ratgdo web installer, wire it per its guide, adopt it in HA. The HomeKit Bridge already lists the cover, so it appears in Apple Home after a restart. Unplug MyQ.
 - [ ] **F. Small fixes:** lock batteries, re-pair a sensor reading N/A, clear a hose timer warning.
-- [ ] **G. Govee pathway lights.** Govee app first (firmware), then Apple Home with the Matter code; sunset on, set time off. Colour scenes stay in the Govee app.
+- [ ] **G. Govee pathway lights.** Govee app first (firmware), then Apple Home with the Matter code; sunset on, set time off. Color scenes stay in the Govee app.
 
 ## Phase 10: InfluxDB and Grafana
 
 *Both run as containers on Proxmox, not HA add-ons, so history never bloats HA backups.* Details: [InfluxDB and Grafana](../data/grafana.md).
 
 - [x] **Containers:** one script makes two Debian 13 LXCs (InfluxDB 2, Grafana) from the vendors' signed apt repos, sets up InfluxDB, and wires every token into Proxmox and Grafana without printing them.
-- [x] **InfluxDB:** org `home`; buckets `homeassistant`, `homeassistant_1h`, `proxmox` and one for the main home; an hourly downsample task; tokens for each writer and a Grafana read token.
+- [x] **InfluxDB:** org `home`; buckets `homeassistant`, `homeassistant_1h`, `proxmox` and one for the [main home](../houses/main-house.md); an hourly downsample task; tokens for each writer and a Grafana read token.
 - [x] **HA → InfluxDB.** *(HA 2026.x imported the YAML connection into a UI config entry and Repairs asked to drop the YAML keys; the package now only holds the include/exclude filters.)*
 - [x] **Proxmox → InfluxDB:** Datacenter → Metric Server → InfluxDB, bucket `proxmox`.
 - [x] **Grafana:** change the admin password; provisioned data sources, alert rules and dashboards from the repo, synced by a timer on the host.
@@ -214,7 +216,7 @@
 | 24 | [Entity service](../data/entities.md) | Done |
 | 25 | The NUC's own disk and temperatures | Done |
 | 26 | [Subdomains behind Cloudflare Access](../platform/public-access.md) | Done |
-| 27 | One look across the site, Grafana, the entity service and HA; digest by calendar day | Done |
+| 27 | One look across the site, Grafana, the entity service and HA; [digest](../data/digests.md) by calendar day | Done |
 | 28 | [Camera pictures in the digest](../data/cameras.md) | Done |
 | 29 | [Move to the NUC 15](host-swap.md) | Next visit |
 

@@ -33,7 +33,7 @@ flowchart TB
   classDef opt fill:#eeeeee,stroke:#757575,color:#424242,stroke-dasharray: 5 5
 ```
 
-<small>Green is needed, blue is recommended, dashed grey is optional.</small>
+<small>Green is needed, blue is recommended, dashed gray is optional.</small>
 
 ## What's needed vs optional
 
@@ -103,7 +103,7 @@ The full commands and gotchas for each phase are in the [weekend home runbook](r
 
 - [ ] Back up Apple Home with Controller for HomeKit, and anything you're replacing (Homebridge, etc).
 - [ ] Make the accounts and put every key in the password manager: Tailscale, Backblaze B2 (a private bucket and a key limited to it), GitHub (a token with Issues read/write on your homelab repo only).
-- [ ] Make a private Git repo for your runbook.
+- [ ] Make a private Git repo for your runbook (the [weekend home runbook](runbooks/weekend-house.md) is a good template).
 
 ### Phase 2: Proxmox · Needed
 

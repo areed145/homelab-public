@@ -4,7 +4,7 @@
 
 # Homelab
 
-A smart home and homelab built on Proxmox, Home Assistant and Apple Home, with InfluxDB and Grafana for history, Tailscale for remote access, Backblaze B2 for off-site backups, GitHub issues for alerts, and a daily digest written by Claude. These docs cover what's running, what's planned, and how to build it yourself.
+A smart home and homelab built on Proxmox, [Home Assistant](automation/home-assistant.md) and [Apple Home](automation/apple-home.md), with [InfluxDB](data/grafana.md) and Grafana for history, [Tailscale](platform/remote-access.md) for remote access, [Backblaze B2](platform/backups.md) for off-site backups, [GitHub issues](platform/alerts.md) for alerts, and a [daily digest](data/digests.md) written by Claude. These docs cover what's running, what's planned, and how to build it yourself.
 
 ## Pick your path
 
@@ -30,7 +30,7 @@ A smart home and homelab built on Proxmox, Home Assistant and Apple Home, with I
 
 ## How it fits together
 
-There are two homes. The **weekend home** is the hub: a 20U rack with a small Intel NUC running **Proxmox**, a NAS, a UPS, a few Raspberry Pis and a Mac mini. It runs **Home Assistant**, **InfluxDB** and **Grafana** for both homes, plus a firewalled container that serves a personal website through a **Cloudflare Tunnel**. The **main home** stays an **Apple Home** house, with a small 12U rack and its own Proxmox box running Home Assistant for alerts and history. The two are joined by **Tailscale**. Every failure opens a **GitHub issue**, every config lives in **Git**, and every morning **Claude** writes a digest of the day before.
+There are two homes. The **weekend home** is the hub: a 20U rack with a small Intel NUC running **Proxmox**, a NAS, a UPS, a few Raspberry Pis and a Mac mini. It runs **Home Assistant**, **InfluxDB** and **Grafana** for both homes, plus a firewalled container that serves a personal website through a **[Cloudflare Tunnel](platform/public-access.md)**. The **main home** stays an **Apple Home** house, with a small 12U rack and its own Proxmox box running Home Assistant for alerts and history. The two are joined by **Tailscale**. Every failure opens a **GitHub issue**, every config lives in **Git**, and every morning **Claude** writes a digest of the day before.
 
 ```mermaid
 flowchart TB
@@ -67,15 +67,15 @@ These rules drove almost every decision. They're worth copying even if nothing e
 3. **Apple Home stays the everyday interface.** Devices pair straight to Apple Home where they can (Matter, native HomeKit). Home Assistant adds history, alerts and the things Apple Home can't do, and shares the rest back through its HomeKit Bridge.
 4. **No secrets in Git.** Passwords, tokens and keys live in a password manager, in git-ignored `secrets.yaml`, or in mode-600 `.env` files on the host.
 5. **Every failure becomes a GitHub issue.** Closed issues are the incident log.
-6. **Everything is written down.** Each home has a runbook in phases with checkboxes; tick them as you go and fix the instructions when reality differs.
+6. **Everything is written down.** Each home has a runbook ([weekend](runbooks/weekend-house.md), [main](runbooks/main-house.md)) in phases with checkboxes; tick them as you go and fix the instructions when reality differs.
 7. **Remote access comes before anything risky,** so every later step can be done from anywhere and there's always a way back in.
 
-## How these docs are organised
+## How these docs are organized
 
 | Section | What's in it |
 | --- | --- |
-| [Two homes](houses/index.md) | The main setup: overview, architecture diagrams, each home, the runbooks, the roadmap |
+| [Two homes](houses/index.md) | The main setup: overview, [architecture diagrams](architecture/index.md), each home, the runbooks, the [roadmap](roadmap.md) |
 | [One-home variant](one-home.md) | The same design for a single home: needed vs optional, shopping list, build order, costs |
-| Components | One page per building block (network, remote access, backups, alerts, Home Assistant, Apple Home, Grafana, weather, cameras, digests…), shared by both |
-| [Parts and costs](bom.md) | The bill of materials and the monthly running costs |
+| [Components](components.md) | One page per building block (network, remote access, backups, alerts, Home Assistant, Apple Home, Grafana, weather, cameras, digests…), shared by both |
+| [Parts and costs](bom.md) | The bill of materials and the monthly [running costs](costs.md) |
 | [Lessons learned](lessons.md) | The things that cost time, so they don't cost you any |

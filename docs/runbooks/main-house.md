@@ -1,6 +1,8 @@
 # Main home runbook
 
-**End state:** Apple Home works as before, rebuilt as a home you own, with a HomeView in the kitchen. The ISP gateway is in bridge mode, so the eero is the only router and Wi-Fi. Home Assistant, in a VM on Proxmox on the NUC 7 in a 12U rack, adds leak sensors, the weather station, the shed camera and the TVs, sends phone alerts for leaks, freezing and the shed at night, and opens a GitHub issue when something breaks. It backs up nightly to B2, and Proxmox backs the whole VM up to the weekend home's NAS over Tailscale. It sends history to InfluxDB at the weekend home. The UPS's USB goes to the NUC.
+What's in this home is on the [main home](../houses/main-house.md) page; how the runbooks work is under [runbook conventions](../houses/index.md#runbook-conventions).
+
+**End state:** [Apple Home](../automation/apple-home.md) works as before, rebuilt as a home you own, with a HomeView in the kitchen. The ISP gateway is in bridge mode, so the [eero](../platform/network.md) is the only router and Wi-Fi. [Home Assistant](../automation/home-assistant.md), in a VM on Proxmox on the NUC 7 in a 12U rack, adds leak sensors, the weather station, the shed camera and the TVs, sends phone alerts for leaks, freezing and the shed at night, and opens a [GitHub issue](../platform/alerts.md) when something breaks. It backs up nightly to B2, and Proxmox backs the whole VM up to the [weekend home](../houses/weekend-house.md)'s NAS over [Tailscale](../platform/remote-access.md). It sends history to [InfluxDB](../data/grafana.md) at the weekend home. The UPS's USB goes to the NUC.
 
 | Phases | When |
 | --- | --- |
@@ -28,7 +30,7 @@
     - eero: eero app → Settings → Apple HomeKit → remove, then add.
     - Rachio: Rachio app → Settings → Apple Home → reset, then add (zones come with it).
     - Roku TV, Streambar, Soundbar: Roku Settings → Apple AirPlay and HomeKit → reset pairing.
-    - eufy camera: camera settings → HomeKit → remove, then add.
+    - [eufy](../data/cameras.md) camera: camera settings → HomeKit → remove, then add.
 - [x] **Restore rooms, scenes and automations:** Controller → the backup → Restore into the new home, with *Assign Accessories* matching each old accessory to its re-added one.
 - [x] **Tidy up:** sensors into their real rooms, sprinkler zones into Outside, unused zones renamed or hidden.
 - [x] **Invite the household** (admin if they should manage it). **Retire the old home** once everything works.
@@ -61,7 +63,7 @@
 - [ ] **Tailscale add-on in HA:** `advertise_routes` = `<main-lan>`, `tags` = `tag:main`, `accept_routes` on, `userspace_networking` off. The policy approves the route automatically.
 - [ ] **Tailscale on the Proxmox host too** (paste the updated policy first): a second way in if HA is down, and lets the host reach the weekend home's NAS.
 - [ ] **Check from cellular:** HA and Proxmox open.
-- [ ] **B2:** a separate private bucket and app key; add HA's Backblaze B2 integration; automatic daily backups to B2 and local disk, keep 7. Save the encryption key. Run one now and check it appears.
+- [ ] **B2:** a separate private bucket and app key; add HA's [Backblaze B2](../platform/backups.md) integration; automatic daily backups to B2 and local disk, keep 7. Save the encryption key. Run one now and check it appears.
 - [ ] **Proxmox backups to the other house's NAS:** a `main` folder inside the `proxmox` share; nightly at 03:30 (not 02:30, so it doesn't collide), 7 daily + 4 weekly, over Tailscale. The policy only allows SMB to the NAS.
 - [ ] **Proxmox alerts:** the same webhook as the weekend home, pointed at this HA.
 - [ ] **UPS** (USB): NUT on the NUC, HA's NUT integration, a "UPS on battery" alert.
@@ -72,7 +74,7 @@
 
 | Device | Into Home Assistant | Apple Home |
 | --- | --- | --- |
-| Tempest | WeatherFlow (local) | Optional via HomeKit Bridge |
+| [Tempest](../data/weather.md) | WeatherFlow (local) | Optional via HomeKit Bridge |
 | eufy shed camera | Eufy Mega Security, with a separate eufy guest account | Unchanged |
 | Govee eave lights | Matter, shared from Apple Home | Direct |
 | Roku TV, Streambar, Soundbar | Roku (local) | Unchanged |
@@ -108,6 +110,6 @@
 
 - [ ] **InfluxDB:** this house's bucket already exists at the weekend home; make a write token for it.
 - [ ] **HA → InfluxDB** over Tailscale (the policy only allows the InfluxDB port).
-- [ ] **Dashboards:** this house appears inside the same dashboards, labelled: weather, outdoor temperature, leaks and rain, the camera, the TV, its HA, internet and backups.
+- [ ] **Dashboards:** this house appears inside the same dashboards, labeled: weather, outdoor temperature, leaks and rain, the camera, the TV, its HA, internet and backups.
 - [ ] **This house watches the other:** an HA package checks the weekend home's InfluxDB health endpoint. If it's unreachable for 10 minutes (internet or power out, host down), it opens an issue for the weekend home, which can't do that for itself.
 - [ ] **Test:** stop InfluxDB at the weekend home for 11 minutes; an issue should appear.

@@ -1,16 +1,16 @@
 # Main home
 
-The main home stays an **Apple Home** house. The Apple TV and HomePod mini already run it, and nothing replaces them. What it adds is a small rack with a Proxmox box running Home Assistant, so the house gets the same alerts, history and backups as the weekend home without duplicating the heavy services.
+The main home stays an **Apple Home** house. The Apple TV and HomePod mini already run it, and nothing replaces them. What it adds is a small rack with a Proxmox box running [Home Assistant](../automation/home-assistant.md), so the house gets the same alerts, history and backups as the [weekend home](weekend-house.md) without duplicating the heavy services.
 
 ## End state
 
 - Apple Home works as before, rebuilt as a home you own, with a **HomeView** in the kitchen as a third home hub.
-- The ISP's fiber gateway is in **bridge mode** with its Wi-Fi off, so the eero is the only router and Wi-Fi (no double NAT).
-- A **12U rack** in the office holds the network gear, a small UPS, and the **NUC 7** from the weekend home running Proxmox with a Home Assistant VM.
-- Home Assistant adds **leak sensors**, the **weather station**, the **shed camera** and the **TVs**, sends phone alerts for leaks, freezing and the shed at night, and opens a GitHub issue (labelled for this site) when something breaks.
-- It joins the tailnet as this house's subnet router, sends history to InfluxDB at the weekend home, backs up to B2, and Proxmox backs the whole VM up to the weekend home's NAS.
+- The ISP's fiber gateway is in **bridge mode** with its Wi-Fi off, so the [eero](../platform/network.md) is the only router and Wi-Fi (no double NAT).
+- A **12U rack** in the office holds the network gear, a small UPS, and the **NUC 7** from the weekend home (moved by the [new Proxmox host runbook](../runbooks/host-swap.md)) running Proxmox with a Home Assistant VM.
+- Home Assistant adds **leak sensors**, the **weather station**, the **shed camera** and the **TVs**, sends phone alerts for leaks, freezing and the shed at night, and opens a [GitHub issue](../platform/alerts.md) (labeled for this site) when something breaks.
+- It joins the tailnet as this house's subnet router, sends history to [InfluxDB](../data/grafana.md) at the weekend home, backs up to B2, and Proxmox backs the whole VM up to the weekend home's NAS.
 - The UPS's USB goes to the NUC for a "power out" alert and a clean shutdown.
-- **No Nabu Casa needed:** Apple Home already works remotely through the home hubs, and Tailscale reaches Home Assistant.
+- **No Nabu Casa needed:** Apple Home already works remotely through the home hubs, and [Tailscale](../platform/remote-access.md) reaches Home Assistant.
 
 ## Rack (planned)
 
@@ -62,8 +62,8 @@ The weather hub is Wi-Fi only, so in the rack it just needs power and a good sig
 | Climate | ecobee thermostat + 3 room sensors |
 | Water | Rachio 3 (8 zones); 3 Eve Water Guards planned (attic water heater, washer, kitchen sink) |
 | Media | TCL Roku TV, Roku Streambar Pro, outdoor TV with a Roku Soundbar |
-| Cameras | One eufy camera in the shed |
-| Weather | Tempest station and hub |
+| Cameras | One [eufy](../data/cameras.md) camera in the shed |
+| Weather | [Tempest](../data/weather.md) station and hub |
 | Lighting | Govee Permanent Outdoor Lights Pro along the eaves (Matter) |
 | Hubs | Apple TV and HomePod mini (Thread border routers), HomeView |
 

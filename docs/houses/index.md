@@ -1,6 +1,6 @@
 # Two homes
 
-The full setup spans two homes: a **weekend home** that is the hub, and a **main home** that stays simple. This is the main setup. If you only have one home, the [one-home variant](../one-home.md) shows which parts to keep and which to drop.
+The full setup spans two homes: a **[weekend home](weekend-house.md)** that is the hub, and a **[main home](main-house.md)** that stays simple. This is the main setup. If you only have one home, the [one-home variant](../one-home.md) shows which parts to keep and which to drop.
 
 **In this section:**
 
@@ -16,11 +16,11 @@ The full setup spans two homes: a **weekend home** that is the hub, and a **main
 | **Role** | Runs the shared services for both homes | Stays simple: alerts and history only |
 | **Rack** | 20U open frame | 12U open frame (being built) |
 | **Proxmox host** | ASUS NUC 15 Pro Slim (replacing an Intel NUC 7) | The old NUC 7, once it's freed up |
-| **Home Assistant** | VM on Proxmox; the main integration hub | VM on Proxmox; watches the house, sends alerts and history |
-| **Everyday control** | Apple Home (Hue direct, HA's HomeKit Bridge for the rest) | Apple Home, unchanged |
-| **Storage** | 2-bay NAS, nightly backups, copied to B2 | Backs up to B2, and to the weekend home's NAS over Tailscale |
-| **Data** | InfluxDB and Grafana for both homes | Sends history to the weekend home |
-| **Network** | Fiber in bridge mode, eero Max 7 + eero Pro 6 mesh | Fiber gateway in bridge mode, eero Pro + Beacon |
+| **[Home Assistant](../automation/home-assistant.md)** | VM on Proxmox; the main integration hub | VM on Proxmox; watches the house, sends alerts and history |
+| **Everyday control** | [Apple Home](../automation/apple-home.md) (Hue direct, HA's HomeKit Bridge for the rest) | Apple Home, unchanged |
+| **Storage** | 2-bay NAS, nightly backups, copied to B2 | Backs up to B2, and to the weekend home's NAS over [Tailscale](../platform/remote-access.md) |
+| **Data** | [InfluxDB](../data/grafana.md) and Grafana for both homes | Sends history to the weekend home |
+| **Network** | Fiber in bridge mode, [eero](../platform/network.md) Max 7 + eero Pro 6 mesh | Fiber gateway in bridge mode, eero Pro + Beacon |
 | **Accessories** | ~86 in Apple Home | ~19 in Apple Home |
 
 **Why one hub:** InfluxDB, Grafana, the NAS and the web apps need a real box and storage; running them twice is twice the work. The main home only needs enough local brains to keep alerting and recording when the internet between the houses is down, so its Home Assistant buffers and catches up.

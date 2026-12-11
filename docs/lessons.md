@@ -9,10 +9,10 @@ The things that cost time, so they don't cost you any.
 - **After moving Proxmox to a static bridge, check `/etc/resolv.conf`.** Debian's DHCP client emptied it when it released the old lease.
 - `systemctl reboot --firmware-setup` boots straight into the BIOS: no F2 timing over a remote KVM.
 - Set **After Power Failure → Power On** in every BIOS.
-- **A container's cores are a cap, not a reservation.** On a 4-thread host, cap each container at 3 so a runaway one always leaves a thread for Home Assistant.
+- **A container's cores are a cap, not a reservation.** On a 4-thread host, cap each container at 3 so a runaway one always leaves a thread for [Home Assistant](automation/home-assistant.md).
 - **Live migration across CPU generations needs a common CPU type** (`x86-64-v3`), set while you can still afford a restart.
 - **Install the new host on ZFS** even with one disk: a mirror can be attached later without reinstalling.
-- A small old NUC (2 cores, 16 GB) is plenty for Home Assistant + InfluxDB + Grafana. It stops being plenty when you add web apps with databases.
+- A small old NUC (2 cores, 16 GB) is plenty for Home Assistant + [InfluxDB](data/grafana.md) + Grafana. It stops being plenty when you add web apps with databases.
 
 ## Home Assistant
 
@@ -21,18 +21,18 @@ The things that cost time, so they don't cost you any.
 - HA auto-discovers **the wrong NUT server** if the NAS also runs one.
 - **The InfluxDB integration moved to the UI.** HA imports the YAML connection and asks you to delete it; keep only the filters in YAML.
 - **ecobee** no longer needs a developer key (2026.3+): sign in with the account and a code.
-- The ecobee and eufy accounts each span **both homes**. Disable the other house's devices in each HA.
+- The ecobee and [eufy](data/cameras.md) accounts each span **both homes**. Disable the other house's devices in each HA.
 
 ## Apple Home
 
-- **You can't transfer ownership** of an Apple Home. If you're only an admin, rebuild it as your own.
-- **Adding accessories needs an iPhone on the same Wi-Fi.** Not over Tailscale, not from a Mac.
+- **You can't transfer ownership** of an [Apple Home](automation/apple-home.md). If you're only an admin, rebuild it as your own.
+- **Adding accessories needs an iPhone on the same Wi-Fi.** Not over [Tailscale](platform/remote-access.md), not from a Mac.
 - **Make automations act through scenes,** so Controller can restore them.
 - Apple Home shows a Matter wall switch as a light even when it runs a fan. Name it clearly.
 
 ## Network
 
-- **Two homes on the same eero default range can't both be routed by Tailscale.** Change one early. When you do, don't save eero's pre-filled `/16` mask: it covers the other range too.
+- **Two homes on the same [eero](platform/network.md) default range can't both be routed by Tailscale.** Change one early. When you do, don't save eero's pre-filled `/16` mask: it covers the other range too.
 - **ISP gateways refuse bridge mode** while their "security" add-on or extenders are active.
 - **`.local` names don't cross Tailscale.**
 
@@ -49,13 +49,13 @@ The things that cost time, so they don't cost you any.
 
 - **Cloudflare won't route a hostname that still has an old record.** Delete the old A/CNAME first.
 - **The tunnel setup page waits for cloudflared to connect,** so put the token in first.
-- **The HA iPhone app can't get through Cloudflare Access.** Keep Nabu Casa or Tailscale for it.
+- **The HA iPhone app can't get through [Cloudflare Access](platform/public-access.md).** Keep Nabu Casa or Tailscale for it.
 
 ## Weather
 
-- **The Tempest reports rain when wind shakes the mount.** Cross-check against its cloud API.
+- **The [Tempest](data/weather.md) reports rain when wind shakes the mount.** Cross-check against its cloud API.
 
 ## Working with Claude
 
 - Claude can drive most of this through a browser (JetKVM, BIOS, installers, web UIs) while you type every password. It can't reach the house network from its own shell, so the Proxmox web Shell is how it runs commands.
-- Keep the runbook as the source of truth and have Claude tick boxes and add what-happened notes as you go.
+- Keep the runbook as the source of truth (see [runbook conventions](houses/index.md#runbook-conventions)) and have Claude tick boxes and add what-happened notes as you go.

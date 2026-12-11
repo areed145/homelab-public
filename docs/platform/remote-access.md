@@ -5,7 +5,7 @@ Tailscale connects outward only, so no ports are opened on either router. Each h
 | House | Subnet routers |
 | --- | --- |
 | Weekend | The Proxmox host, with the Mac mini as automatic failover |
-| Main | Home Assistant's Tailscale add-on, plus the Proxmox host |
+| Main | [Home Assistant](../automation/home-assistant.md)'s Tailscale add-on, plus the Proxmox host |
 
 Tagged devices don't expire, and the policy auto-approves each home's route, so a rebuilt router comes back without clicking anything.
 
@@ -18,7 +18,7 @@ Tagged devices don't expire, and the policy auto-approves each home's route, so 
 
 ## The policy
 
-A trimmed version of the real policy. The main home's machines can reach only InfluxDB and the NAS's SMB share at the weekend home; your own devices reach everything; nothing can use Funnel.
+A trimmed version of the real policy. The [main home](../houses/main-house.md)'s machines can reach only [InfluxDB](../data/grafana.md) and the NAS's SMB share at the [weekend home](../houses/weekend-house.md); your own devices reach everything; nothing can use Funnel.
 
 ```jsonc
 {

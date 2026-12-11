@@ -1,6 +1,6 @@
 # Daily and weekly digests
 
-Every morning **Claude** writes up yesterday at the house, midnight to midnight, from InfluxDB: the alarm, who moved through which rooms, doors and camera detections, outages, internet, the UPS, temperatures and humidity, HVAC runtime, weather and lightning, energy, batteries, and what changed. It looks into anything odd with its own **read-only** queries, writes links into Grafana, and describes the cameras' pictures of the day.
+Every morning **Claude** writes up yesterday at the house, midnight to midnight, from [InfluxDB](grafana.md): the alarm, who moved through which rooms, doors and camera detections, outages, internet, the UPS, temperatures and humidity, HVAC runtime, weather and lightning, energy, batteries, and what changed. It looks into anything odd with its own **read-only** queries, writes links into [Grafana](grafana.md), and describes the cameras' pictures of the day.
 
 ## Deterministic vs agentic
 
@@ -9,7 +9,7 @@ Claude decides only inside the loop: which extra queries to run, whether to add 
 ```mermaid
 flowchart TD
   T["Morning cron"] --> G["Gather (deterministic)<br/>Flux queries, baselines, z-scores,<br/>weather forecast, backups, presence,<br/>notes, yesterday's follow-ups"]
-  G --> F["facts JSON + labelled pictures"]
+  G --> F["facts JSON + labeled pictures"]
   F --> CL{"Claude loop<br/>(capped turns)"}
   CL -->|run_flux| Q["Read-only Flux<br/>≤200 rows, ≤20k chars,<br/>must stop at the day's midnight"]
   Q --> CL

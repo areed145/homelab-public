@@ -1,4 +1,4 @@
-/* Colours from the Coconut Barometer site (its app.css light and dark tokens). */
+/* Colors from the Coconut Barometer site (its app.css light and dark tokens). */
 :root, [data-md-color-scheme="default"] {
   --cb-bg: #f6f5f3; --cb-card: #ffffff; --cb-ink: #1c1917; --cb-muted: #6f6a65;
   --cb-line: #e4e1dc; --cb-chip: #efede9; --cb-accent: #0063dc; --cb-accent-soft: #e6effc;
@@ -64,7 +64,7 @@
 .md-typeset .mermaid { margin: 1em 0; text-align: center; }
 
 /* Diagrams: always drawn light (light boxes, dark text), on a light card in dark mode, so the
-   colour-coded boxes and the subgraph titles stay readable in both schemes */
+   color-coded boxes and the subgraph titles stay readable in both schemes */
 .md-typeset .mermaid {
   --md-mermaid-node-bg-color: #e6effc; --md-mermaid-node-fg-color: #0063dc;
   --md-mermaid-label-fg-color: #1c1917; --md-mermaid-label-bg-color: #f6f5f3; --md-mermaid-edge-color: #6f6a65;

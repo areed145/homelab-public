@@ -3,7 +3,7 @@
 
 Every diagram on this page is drawn with Mermaid, so you can copy the source into your own docs and edit it. Where a subnet matters it's written as `<weekend-lan>` or `<main-lan>`.
 
-**Colour key:** orange with a thick border is Home Assistant, purple is compute, teal is storage, blue is network and cloud, light orange is hubs, green is power, grey is Apple Home and GitHub. Dashed boxes are planned.
+**Color key:** orange with a thick border is [Home Assistant](../automation/home-assistant.md), purple is compute, teal is storage, blue is network and cloud, light orange is hubs, green is power, gray is [Apple Home](../automation/apple-home.md) and GitHub. Dashed boxes are planned.
 
 ## Both homes
 
@@ -17,7 +17,7 @@ flowchart TB
   subgraph shared["Shared"]
     phone["Your phone · laptop"]:::cloud
     ts["Tailscale<br/>one tailnet, both homes"]:::cloud
-    gh["GitHub<br/>alert issues, labelled per home<br/>repos: homelab · one HA config per home"]:::gh
+    gh["GitHub<br/>alert issues, labeled per home<br/>repos: homelab · one HA config per home"]:::gh
     b2["Backblaze B2"]:::cloud
     phone --- ts
   end
@@ -108,7 +108,7 @@ flowchart LR
   classDef apple fill:#eceff1,stroke:#546e7a,color:#263238
 ```
 
-**Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7 is replaced by a NUC 15 and moves to the main home; Homebridge is retired; two Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ; the leftover Pis become radio receivers.
+**Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7 is replaced by a NUC 15 and moves to the [main home](../houses/main-house.md); Homebridge is retired; two Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ; the leftover Pis become radio receivers.
 
 ## Main home: planned
 
@@ -145,7 +145,7 @@ flowchart LR
 
 ## Remote and public access
 
-Two separate paths. **Tailscale** is for you: your phone and laptop reach both homes' LANs through subnet routers. **Cloudflare** is for the web: one outbound tunnel from a firewalled container publishes a personal site and, behind Cloudflare Access, Grafana, the entity service and Home Assistant. Nothing listens on a public port.
+Two separate paths. **[Tailscale](../platform/remote-access.md)** is for you: your phone and laptop reach both homes' LANs through subnet routers. **Cloudflare** is for the web: one outbound tunnel from a firewalled container publishes a personal site and, behind [Cloudflare Access](../platform/public-access.md), [Grafana](../data/grafana.md), the [entity service](../data/entities.md) and Home Assistant. Nothing listens on a public port.
 
 ```mermaid
 flowchart LR
@@ -187,7 +187,7 @@ flowchart LR
 
 ## Alerts
 
-Every failure ends up as a GitHub issue (one per problem, commented on while it lasts, closed when it resolves), and your phone gets a push from the GitHub app. The trick is that Home Assistant is the relay for almost everything, so there's one token and one place to change.
+Every failure ends up as a [GitHub issue](../platform/alerts.md) (one per problem, commented on while it lasts, closed when it resolves), and your phone gets a push from the GitHub app. The trick is that Home Assistant is the relay for almost everything, so there's one token and one place to change.
 
 ```mermaid
 flowchart LR
@@ -196,7 +196,7 @@ flowchart LR
   bk["Backrest failure hook"] -->|webhook| ha
   scr["Scrutiny (planned)<br/>failing drive"] -->|webhook| ha
   graf["Grafana alert rules<br/>rack hot, room cold, slow internet,<br/>UPS load, NAS full"] -->|webhook| ha
-  ha{"Home Assistant<br/>alert relay"} --> issue["GitHub issue<br/>labelled per home"]
+  ha{"Home Assistant<br/>alert relay"} --> issue["GitHub issue<br/>labeled per home"]
   hachecks["HA's own checks<br/>UPS on battery, no backup in 26 h"] --> ha
   graf2["Grafana: an HA stopped sending data"] -->|"GitHub direct<br/>(so HA can't hide its own outage)"| issue
   watch["Main home HA:<br/>weekend home unreachable 10 min"] -->|direct| issue
@@ -215,7 +215,7 @@ flowchart TD
   HAA --> S
   subgraph D1["Gather · deterministic"]
     G["Flux queries, baselines,<br/>z-scores, weather forecast,<br/>backups, presence,<br/>yesterday's follow-ups"] --> F["facts JSON"]
-    S["Pictures: bursts → events"] --> IMG["labelled images"]
+    S["Pictures: bursts → events"] --> IMG["labeled images"]
   end
   subgraph AG["Claude loop · agentic · capped turns"]
     CL{"Claude"} -->|run_flux| Q["Read-only Flux<br/>row and size limits"]

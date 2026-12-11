@@ -66,6 +66,7 @@ nav:
       - Roadmap: roadmap.md
   - One-home variant: one-home.md
   - Components:
+      - Overview: components.md
       - Network: platform/network.md
       - Remote access (Tailscale): platform/remote-access.md
       - Backups and power: platform/backups.md

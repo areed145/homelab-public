@@ -1,22 +1,22 @@
 # Alerts
 
-**Every failure becomes a GitHub issue.** You get a push from the GitHub app, the issue collects comments while the problem lasts, and closed issues are the incident log. Issues are labelled `alert` plus a label for the house.
+**Every failure becomes a GitHub issue.** You get a push from the GitHub app, the issue collects comments while the problem lasts, and closed issues are the incident log. Issues are labeled `alert` plus a label for the house.
 
 Why GitHub issues rather than a notification app: they're free, they persist, they're searchable, you can write what you did to fix it in the issue, and the GitHub phone app already does push.
 
 ## How alerts flow
 
-Home Assistant is the relay for almost everything: one webhook, one token, one place to change the format.
+[Home Assistant](../automation/home-assistant.md) is the relay for almost everything: one webhook, one token, one place to change the format.
 
 | Source | Reports | Path |
 | --- | --- | --- |
 | HA Ping checks | Any box down 5 minutes | Phone push (not an issue: these are usually transient) |
 | Proxmox | Failed backups, updates, host problems | Proxmox webhook → HA → issue |
 | Home Assistant | UPS on battery, no backup in 26 hours | HA package → issue |
-| Backrest | Failed B2 backup, prune or check | Backrest hook (Shoutrrr `generic://`) → HA → issue |
-| Grafana | Rack above 85°F, a room below 55°F, internet slow (on the router's own speed test), UPS load above 70%, NAS over 85% | Grafana contact point → HA → issue |
+| [Backrest](backups.md) | Failed B2 backup, prune or check | [Backrest](backups.md) hook (Shoutrrr `generic://`) → HA → issue |
+| [Grafana](../data/grafana.md) | Rack above 85°F, a room below 55°F, internet slow (on the router's own speed test), UPS load above 70%, NAS over 85% | Grafana contact point → HA → issue |
 | Grafana | A house's HA stopped sending data | **GitHub direct**, so an HA outage can't hide itself |
-| Main home HA | Weekend home unreachable 10 minutes | Straight to GitHub, labelled for the weekend home |
+| [Main home](../houses/main-house.md) HA | [Weekend home](../houses/weekend-house.md) unreachable 10 minutes | Straight to GitHub, labeled for the weekend home |
 | Scrutiny (planned) | Failing drive | Webhook → HA → issue |
 | NAS | Disk and system warnings | Email |
 
@@ -62,6 +62,6 @@ automation:
 
 ## Avoiding noise
 
-- **Speed tests:** HA's speedtest-cli swung between 125 and 717 Mb/s on a healthy 1 Gb/s line and opened nine issues in a day. The router's own speed test (every 6 hours, via a community eero integration) is steady; alert on that, and on the median of the last three.
+- **Speed tests:** HA's speedtest-cli swung between 125 and 717 Mb/s on a healthy 1 Gb/s line and opened nine issues in a day. The router's own speed test (every 6 hours, via a community [eero](network.md) integration) is steady; alert on that, and on the median of the last three.
 - **Pings:** push only after 5 minutes down, and again when it's back.
 - **Close issues by hand** once the cause is fixed, with a line on what it was.

@@ -1,8 +1,8 @@
 # Moving to a new Proxmox host
 
-The weekend home's NUC 7 (i5-7260U, 2 cores / 4 threads, 16 GB) became the bottleneck once the web apps moved in. It's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe), and the NUC 7 moves to the main home.
+The [weekend home](../houses/weekend-house.md)'s NUC 7 (i5-7260U, 2 cores / 4 threads, 16 GB) became the bottleneck once the web apps moved in. It's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe), and the NUC 7 moves to the [main home](../houses/main-house.md).
 
-**Goal: no lost telemetry.** Home Assistant moves **live** and never stops, InfluxDB is down for about a minute, and what HA recorded in that minute is written back afterwards from HA's own history. The old host keeps running everything until each guest moves, and stays intact for a week as the way back.
+**Goal: no lost telemetry.** [Home Assistant](../automation/home-assistant.md) moves **live** and never stops, [InfluxDB](../data/grafana.md) is down for about a minute, and what HA recorded in that minute is written back afterwards from HA's own history. The old host keeps running everything until each guest moves, and stays intact for a week as the way back.
 
 | Stage | Where | What stops |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ The weekend home's NUC 7 (i5-7260U, 2 cores / 4 threads, 16 GB) became the bottl
 | D. Take over the address and jobs | On site | UPS readings ~2 min while the USB cable moves |
 | E. Watch for a week, then retire the old host | Anywhere | Nothing |
 
-**What happens to each data stream during InfluxDB's minute:** HA's points are backfilled from its recorder. Telegraf (ADS-B) buffers and resends; the APRS logger retries; the entity service republishes on its next run. Only Proxmox's own host metrics, which aren't buffered, have a one-minute hole.
+**What happens to each data stream during InfluxDB's minute:** HA's points are backfilled from its recorder. Telegraf ([ADS-B](../extras/radio.md)) buffers and resends; the APRS logger retries; the [entity service](../data/entities.md) republishes on its next run. Only Proxmox's own host metrics, which aren't buffered, have a one-minute hole.
 
 Do B through D in one visit, finishing before the nightly backup, so the two hosts never both run it.
 
@@ -22,7 +22,7 @@ Do B through D in one visit, finishing before the nightly backup, so the two hos
 - [ ] **HA's CPU type** (needed for live migration between two different Intel chips): `qm set 100 --cpu x86-64-v3`, then `qm shutdown 100 && qm start 100`. A restart from inside HA doesn't pick it up. Both CPUs support x86-64-v3.
 - [ ] **HA keeps 10 days of history** (the recorder default); the backfill reads from it.
 - [ ] **Backups are good:** last night's run is OK for every guest, and the B2 copy ran.
-- [ ] **Passwords at hand:** a new root password for the new host, the old host's root, the NAS backup user, HA owner, InfluxDB admin, the NUT passwords (use the same ones, so clients reconnect unchanged), Tailscale, GitHub, the router app, JetKVM. Keep a [credentials checklist](../platform/backups.md#credentials-checklist) so this list is a lookup, not a hunt.
+- [ ] **Passwords at hand:** a new root password for the new host, the old host's root, the NAS backup user, HA owner, InfluxDB admin, the NUT passwords (use the same ones, so clients reconnect unchanged), [Tailscale](../platform/remote-access.md), GitHub, the router app, JetKVM. Keep a [credentials checklist](../platform/backups.md#credentials-checklist) so this list is a lookup, not a hunt.
 - [ ] **A free temporary address** on the LAN for the new host.
 
 ## A. Build and install
@@ -98,7 +98,7 @@ If a container won't come up: stop it on the new host and start it on the old on
 
 ## E. The week after
 
-- [ ] **Next morning:** the backup and config record ran; the digest doesn't mention a gap; no new alerts.
+- [ ] **Next morning:** the backup and config record ran; the [digest](../data/digests.md) doesn't mention a gap; no new alerts.
 - [ ] **Update the repo:** inventory, hosts, rack.
 - [ ] **After a quiet week:** take the old host to the main home. It starts with a full wipe, since its disk still holds the old guests, tokens and keys.
 

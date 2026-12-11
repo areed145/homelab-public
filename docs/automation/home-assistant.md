@@ -63,19 +63,19 @@ echo "MAC: $(qm config "$vmid" | sed -n 's/^net0: virtio=\([^,]*\).*/\1/p')"
 | ecobee | Cloud; since 2026.3 it signs in with the account and a TOTP/SMS code, no developer key |
 | Rachio | Needs Nabu Casa for webhooks |
 | Abode | Cloud |
-| Eufy Mega Security | From the Marketplace; use a separate eufy account that the main account shares devices with |
-| Matter | Devices paired to Apple Home first, then shared (Turn On Pairing Mode → paste the code in HA) |
+| [Eufy](../data/cameras.md) Mega Security | From the Marketplace; use a separate eufy account that the main account shares devices with |
+| Matter | Devices paired to [Apple Home](apple-home.md) first, then shared (Turn On Pairing Mode → paste the code in HA) |
 | NUT | The UPS, via the Proxmox host |
 | Glances | NAS and Proxmox host stats |
-| eero (community) | For the router's own speed test |
+| [eero](../platform/network.md) (community) | For the router's own speed test |
 | Ping | One per box, for the status map and alerts |
-| InfluxDB | Every state change into InfluxDB |
+| [InfluxDB](../data/grafana.md) | Every state change into InfluxDB |
 | Roku, Apple TV, Sonos, LinkPlay | Media status |
-| Tailscale | Device status (read-only OAuth client) |
+| [Tailscale](../platform/remote-access.md) | Device status (read-only OAuth client) |
 
 !!! note "HA 2026.11 changes"
     HA now serves on **port 80** (8123 only during first-boot setup), add-ons are called **Apps**, and **HACS won't install**: custom integrations come from the built-in **Settings → Marketplace** after a one-time risk acknowledgement.
 
 ## Remote access
 
-Nabu Casa (renamed Home Assistant Link in Dec 2026) at the weekend home, for the iPhone app and Rachio's webhooks; Tailscale everywhere else. A planned phase drops Nabu Casa: the iPhone app's internal and external URL both point at HA's LAN address, reached through Tailscale with VPN On Demand, and push notifications still go through the app's own free relay.
+Nabu Casa (renamed Home Assistant Link in Dec 2026) at the [weekend home](../houses/weekend-house.md), for the iPhone app and Rachio's webhooks; Tailscale everywhere else. A planned phase drops Nabu Casa: the iPhone app's internal and external URL both point at HA's LAN address, reached through Tailscale with VPN On Demand, and push notifications still go through the app's own free relay.

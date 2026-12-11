@@ -1,6 +1,6 @@
 # Apple Home and HomeKit Bridge
 
-Apple Home stays the everyday interface at both homes: the Home app, Siri, the HomeView, automations everyone in the house already knows. Home Assistant sits beside it.
+Apple Home stays the everyday interface at both homes: the Home app, Siri, the HomeView, automations everyone in the house already knows. [Home Assistant](home-assistant.md) sits beside it.
 
 **The rule for each device:**
 
@@ -11,15 +11,15 @@ Apple Home stays the everyday interface at both homes: the Home app, Siri, the H
 
 ## Retiring Homebridge
 
-Homebridge carried 37 accessories at the weekend home: every Hue light (as one plugin), the weather station, and a duplicate of the sprinkler controller.
+Homebridge carried 37 accessories at the [weekend home](../houses/weekend-house.md): every Hue light (as one plugin), the weather station, and a duplicate of the sprinkler controller.
 
 | Was in Homebridge | Now |
 | --- | --- |
 | Hue lights | Hue Bridge paired directly to Apple Home |
 | Rachio | Already direct; the Homebridge copy is dropped |
 | Rachio hose timer | HA → HomeKit Bridge |
-| Tempest | HA → HomeKit Bridge |
-| eufy cameras | HA → HomeKit Bridge, one accessory per camera (cameras need their own bridge entry) |
+| [Tempest](../data/weather.md) | HA → HomeKit Bridge |
+| [eufy](../data/cameras.md) cameras | HA → HomeKit Bridge, one accessory per camera (cameras need their own bridge entry) |
 | Garage door (after the ratgdo) | HA → HomeKit Bridge |
 
 The HomeKit Bridge config is one package with an explicit include list, so nothing shows up in Apple Home by accident. Pairing codes are never in Git; they reappear in HA's notifications after every restart until paired.
@@ -38,11 +38,11 @@ The HomeKit Bridge config is one package with an explicit include list, so nothi
 **Make every automation act through a scene,** not on devices directly. Controller can't restore device-level automations, but it can restore scenes.
 
 !!! warning "Adding accessories needs you on site"
-    Apple Home only adds accessories from an iPhone or iPad on the same network. Not from the Mac's Home app, and not over Tailscale. Batch these for a visit.
+    Apple Home only adds accessories from an iPhone or iPad on the same network. Not from the Mac's Home app, and not over [Tailscale](../platform/remote-access.md). Batch these for a visit.
 
 ## Rebuilding a home you don't own
 
-The main home's Apple Home belonged to someone else's Apple ID (you were only an admin), and Apple has no way to transfer ownership. The fix is to rebuild:
+The [main home](../houses/main-house.md)'s Apple Home belonged to someone else's Apple ID (you were only an admin), and Apple has no way to transfer ownership. The fix is to rebuild:
 
 1. Controller backup of the old home, and scan every accessory's **setup code** into Controller while everything still works.
 2. Add a new home with you as owner. Check the Apple TV and HomePod list as hubs for it.
