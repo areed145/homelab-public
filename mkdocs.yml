@@ -28,7 +28,8 @@ theme:
     - search.highlight
 
 extra_javascript:
-  - javascripts/img-fallback.js
+  - javascripts/vendor/svg-pan-zoom.min.js
+  - javascripts/diagrams.js
 
 extra_css:
   - stylesheets/extra.css
@@ -50,7 +51,7 @@ markdown_extensions:
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
-          class: mermaid
+          class: diagram
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
