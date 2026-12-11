@@ -76,6 +76,8 @@ These rules drove almost every decision. They're worth copying even if nothing e
 | --- | --- |
 | [Two homes](houses/index.md) | The main setup: overview, [architecture diagrams](architecture/index.md), each home, the runbooks, the [roadmap](roadmap.md) |
 | [One-home variant](one-home.md) | The same design for a single home: needed vs optional, shopping list, build order, costs |
-| [Components](components.md) | One page per building block (network, remote access, backups, alerts, Home Assistant, Apple Home, Grafana, weather, cameras, digests…), shared by both |
+| [Infrastructure](platform/index.md) | Network, remote access, public names, backups and power, alerts |
+| [Smart home](automation/index.md) | Home Assistant, Apple Home, cameras, the weather station, radio and optional projects |
+| [Data and reports](data/index.md) | Grafana, the entity service, and the daily, weekly and weather reports |
 | [Parts and costs](bom.md) | The bill of materials and the monthly [running costs](costs.md) |
 | [Lessons learned](lessons.md) | The things that cost time, so they don't cost you any |

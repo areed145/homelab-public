@@ -65,22 +65,26 @@ nav:
       - "Runbook: new Proxmox host": runbooks/host-swap.md
       - Roadmap: roadmap.md
   - One-home variant: one-home.md
-  - Components:
-      - Overview: components.md
+  - Infrastructure:
+      - platform/index.md
       - Network: platform/network.md
       - Remote access (Tailscale): platform/remote-access.md
+      - Public names (Cloudflare): platform/public-access.md
       - Backups and power: platform/backups.md
       - Alerts: platform/alerts.md
+  - Smart home:
+      - automation/index.md
       - Home Assistant: automation/home-assistant.md
       - Apple Home and HomeKit Bridge: automation/apple-home.md
-      - InfluxDB and Grafana: data/grafana.md
-      - Weather station: data/weather.md
       - Cameras: data/cameras.md
-      - Daily and weekly digests: data/digests.md
-      - Entity service: data/entities.md
-      - Public names (Cloudflare): platform/public-access.md
+      - Weather station: data/weather.md
       - Radio (ADS-B and APRS): extras/radio.md
       - Optional projects: extras/optional.md
+  - Data and reports:
+      - data/index.md
+      - InfluxDB and Grafana: data/grafana.md
+      - Entity service: data/entities.md
+      - Daily and weekly digests: data/digests.md
   - Parts and costs:
       - Bill of materials: bom.md
       - Running costs: costs.md
