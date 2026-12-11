@@ -30,6 +30,14 @@ flowchart TD
 | **Weekly digest** | Sunday morning | The week against the four before: what the dailies raised and what got settled, activity by room, weekday and night, climate and HVAC against a weather model, energy, internet, outages, backups, batteries, the NAS, and **Proxmox guests' CPU and memory with anomaly detection** (busier all week, spikes beyond anything in the earlier weeks, memory creeping like a leak, frequent restarts). About 1,000 words | Yes |
 | **Weather sheet** | Every evening | [One-page PDF](weather.md#the-weather-sheet) of the last 24 hours | No |
 
+## An example
+
+A daily digest as it arrives by email. This one was rendered by the real digest code (the same layout, charts and styling), with made-up data and text written in the digest's style; real ones also carry camera pictures and links into Grafana.
+
+<figure markdown>
+![An example daily digest](../assets/examples/daily-digest.png){ loading=lazy width="540" }
+</figure>
+
 ## Setup
 
 - Runs in the web container as a Docker Compose profile, from a cron line installed by the repo sync.

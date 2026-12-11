@@ -1,27 +1,27 @@
 # slug  source  (a product page: the script takes its og:image; a Shopify product page: the first product image; or a direct image URL)
 tecmojo-20u      https://www.review-rating.com/en/product/tecmojo-20u-open-frame-network-79588
 eero-max-7       https://contentful.prod.eero.com/contentful/o8zdilputr65/3zHZUw4QGUNo71Mn0BSgDc/32ea429492ea535ed9695f4b90c6703f/Hero_Small_Fallback.webp
-eero-pro-6       https://www.newegg.com/eero-pro-6/p/N82E16833565021
-eero-beacon      https://www.newegg.com/eero-b085vqvpjk-range-extender/p/N82E16833565019
+eero-pro-6       commons:eero Pro 6 router
+eero-beacon      commons:eero beacon
 tl-sg1024s       https://www.tp-link.com/us/products/details/tl-sg1024s.html
-ac-infinity-fan  https://www.newegg.com/p/3C6-00TC-000K7
+ac-infinity-fan  https://acinfinity.com/component-cooling/rack-fan-systems/cloudplate-t1-quiet-rack-cooling-fan-system-1u-exhaust/
 cyberpower-ups   https://www.cyberpowersystems.com/product/ups/pfc-sinewave/cp1500pfcrm2u/
-anker-solix      https://www.ankersolix.com/products/c1000
+anker-solix      https://www.anker.com/products/c1000-gen2
 nuc-15-pro       https://www.asus.com/us/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/
-crucial-ddr5     https://www.newegg.com/crucial-32gb-ddr5-5600-cas-latency-cl46-laptop-memory/p/N82E16820156315
-samsung-990-pro  https://www.bhphotovideo.com/images/fb/samsung_mz_v9p1t0b_am_1tb_990_pro_pcie_1726547.jpg
+crucial-ddr5     commons:DDR5 SO-DIMM
+samsung-990-pro  https://www.samsung.com/ca/memory-storage/nvme-ssd/990-pro-1tb-nvme-pcie-gen-4-mz-v9p1t0b-am
 uctronics-mount  https://welectron.com/UCTRONICS-U6186-NUC-Rack-Mount
-nuc-7            https://www.newegg.com/p/1VK-004K-00337
+nuc-7            commons:Intel NUC7i5BNK
 mac-mini         https://www.apple.com/mac-mini/
 jetkvm           https://jetkvm.com/products/jetkvm
 ugreen-dxp2800   https://nas.ugreen.com/products/ugreen-nasync-dxp2800-nas-storage
-toshiba-n300     https://www.newegg.com/toshiba-n300-hdwg480xzsta-8tb/p/N82E16822149793
+toshiba-n300     commons:Toshiba N300 hard drive
 raspberry-pi-4   https://www.sparkfun.com/raspberry-pi-4-model-b-4-gb.html
 hue-bridge       https://www.philips-hue.com/en-us/p/hue-bridge/046677458478
 tempest          https://shop.tempest.earth/products/tempest
 abode-iota       https://goabode.com/product/iota-all-in-one-security-kit/
 eufy-homebase-3  https://www.eufy.com/products/t80301d1
-eufy-solocam-e42 https://www.eufy.com/products/t81a2121
+eufy-solocam-e42 https://eufy.com/products/t8173121
 rachio-3         https://rachio.com/products/rachio-3-8-zone
 rachio-hose      https://rachio.com/products/smart-hose-timer
 ecobee           https://www.ecobee.com/smart-thermostat-premium/
@@ -30,9 +30,9 @@ eve-water-guard  https://www.evehome.com/en-us/eve-water-guard
 homepod-mini     https://www.apple.com/homepod-mini/
 apple-tv         https://www.apple.com/apple-tv-4k/
 sonos            https://www.sonos.com/en-us/shop/era-100
-roku-streambar   https://www.microcenter.com/product/656606/roku-streambar-pro
+roku-streambar   commons:Roku Streambar
 vocolinc         https://9to5mac.com/2021/05/14/homekit-weekly-eliminate-problems-from-dry-heat-with-the-vocolinc-mistflow/
-nest-protect     https://www.bhphotovideo.com/c/product/1170046-REG/nest_s3000bwes_protect_smoke_and_carbon.html
+nest-protect     commons:Nest Protect smoke detector
 eve-energy       https://www.evehome.com/en-us/eve-energy
 tapo-s505        https://www.tapo.com/us/product/smart-switch/tapo-s505/
 wiim-mini        https://www.wiimhome.com/assets/mini-hero-pc-XfbrneOd.webp

@@ -16,7 +16,20 @@ def get(url, accept="*/*"):
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read(), r.headers.get("Content-Type", ""), r.geturl()
 
+def commons(query):
+    """The first Wikimedia Commons picture matching the words, 600 px wide."""
+    q = urllib.parse.urlencode({"action": "query", "generator": "search", "gsrnamespace": 6, "gsrsearch": query, "gsrlimit": 1,
+                                "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 600, "format": "json"})
+    body, _, _ = get("https://commons.wikimedia.org/w/api.php?" + q, "application/json")
+    pages = json.loads(body).get("query", {}).get("pages", {})
+    for pg in pages.values():
+        return pg["imageinfo"][0].get("thumburl") or pg["imageinfo"][0]["url"]
+    raise ValueError("nothing on Commons")
+
+
 def image_url(src):
+    if src.startswith("commons:"):
+        return commons(src[len("commons:"):].strip())
     if re.search(r"\.(jpe?g|png|webp|gif|avif)(\?|$)", src, re.I):
         return src
     if "/products/" in src:
