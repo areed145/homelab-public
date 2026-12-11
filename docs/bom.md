@@ -55,6 +55,7 @@ Pictures come from the makers' and retailers' sites and are there to show what e
 
 <div class="bom-gallery">
 <figure class="bom-pic"><img src="https://www.assets.signify.com/is/image/Signify/046677458478-929001180603-Hue-Bridge-v2-NAM-RTP-Award" alt="Philips Hue Bridge" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Philips Hue Bridge</strong><br>Lights</figcaption></figure>
+<figure class="bom-pic"><img src="https://cdn.shopify.com/s/files/1/0012/8512/8294/files/Shopify-white-background_7e208657-7859-4ce3-9849-0af3e72ad353.png?v=1764036862&width=600" alt="Tempest weather station" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Tempest</strong><br>Weather station</figcaption></figure>
 <figure class="bom-pic"><img src="https://cdn.sanity.io/images/1d0v1es1/production/72ba868ae16160209b615321abd91ae32069e405-2400x1670.png" alt="Rachio 3" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Rachio 3</strong><br>Sprinklers</figcaption></figure>
 <figure class="bom-pic"><img src="https://images.ctfassets.net/a3qyhfznts9y/tAhx9GbLSgvREJlzikx3U/67ac2db737af000f102a095ba0c3544c/Smart_Thermostat_Premium_-_US.png" alt="ecobee" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>ecobee</strong><br>Thermostats</figcaption></figure>
 <figure class="bom-pic"><img src="https://www.evehome.com/sites/default/files/social_media/sm-eve-water-guard.jpg" alt="Eve Water Guard" loading="lazy" referrerpolicy="no-referrer"><figcaption><strong>Eve Water Guard</strong><br>Leak sensor</figcaption></figure>
