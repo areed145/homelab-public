@@ -1,51 +1,173 @@
-# Build your own
+# Start here: one home
 
-This is the order the weekend house was built in, condensed into steps you can follow at your own place. The full version, with every command and gotcha, is the [weekend house runbook](runbooks/weekend-house.md). It assumes one house; the [main house](houses/main-house.md) shows how to add a second, lighter site later.
+Everything else on this site describes two houses. This page is the version for **one home**: what you actually need, what's worth adding, and what you can skip. Follow it top to bottom.
 
-!!! tip "Keep a runbook"
-    Make a private Git repo before you start. Write each phase below as a checklist (`- [ ]`), tick items as you go, and note what actually happened in italics next to each step. Six months later this is the only documentation you'll trust.
+Each piece is marked:
 
-## Phase 1: Prep and backups (from your phone)
+- :material-check-circle:{ title="Needed" } **Needed:** the core. Without it, the rest doesn't hang together.
+- :material-thumb-up:{ title="Recommended" } **Recommended:** cheap or free, and you'll be glad you did it.
+- :material-plus-circle-outline:{ title="Optional" } **Optional:** nice to have. Add it when you want it, in any order.
+- :material-close-circle-outline:{ title="Skip" } **Skip with one home:** only exists because there are two houses.
 
-Nothing in the house changes yet.
+## The one-home picture
 
-- [ ] **Back up Apple Home** with [Controller for HomeKit](https://controllerforhomekit.com/) (buy the one-time Pro upgrade; free backups expire). It saves rooms, names, scenes, automations and setup codes, and can later map old accessories to new ones.
-- [ ] **Back up anything you're replacing**, such as an existing Homebridge (Backup/Restore → Download Backup) and screenshots of its plugins and accessories.
-- [ ] **Make the accounts** and put every key in a password manager: Tailscale, Backblaze B2 (a private bucket and an app key limited to it), and a GitHub fine-grained token with Issues read/write on your homelab repo only.
+```mermaid
+flowchart TB
+  isp["ISP box<br/>bridge mode"] --> rt["Router / mesh<br/>(eero or similar)"]
+  rt --> sw["Switch"]
+  sw --> pc["Small PC · Proxmox"]:::need
+  ups["UPS with USB"]:::need -. "USB · NUT" .-> pc
+  pc --> ha["Home Assistant VM"]:::need
+  pc --> db["InfluxDB + Grafana<br/>containers"]:::rec
+  pc -. optional .-> web["Web container<br/>Cloudflare Tunnel"]:::opt
+  ha --> db
+  sw --> nas["NAS or backup disk"]:::need
+  pc -- "nightly backups" --> nas
+  ha -- "daily backups" --> nas
+  nas -- encrypted --> b2[("Backblaze B2")]:::need
+  you["Your phone"] -- Tailscale --> pc
+  ha -- failures --> gh["GitHub issues"]:::rec
+  ha <--> apple["Apple Home<br/>(or HA's own app)"]
+  classDef need fill:#c8e6c9,stroke:#1b5e20,color:#1b5e20,stroke-width:2px
+  classDef rec fill:#bbdefb,stroke:#0d47a1,color:#0d47a1
+  classDef opt fill:#eeeeee,stroke:#757575,color:#424242,stroke-dasharray: 5 5
+```
 
-## Phase 2: Proxmox on a small PC
+<small>Green is needed, blue is recommended, dashed grey is optional.</small>
 
-See the [weekend house runbook, Phase 2](runbooks/weekend-house.md#phase-2-proxmox-on-the-nuc). Install it, give it a fixed address, run the community post-install script for the no-subscription repo, and clone your repo onto it with a read-only deploy key.
+## What's needed vs optional
 
-## Phase 3: Remote access
+| Piece | Tier | Why | Details |
+| --- | --- | --- | --- |
+| **One router** (ISP box in bridge mode) | Needed | No double NAT, one place for DHCP reservations | [Network](platform/network.md) |
+| **Reserved IPs** for every box with a job, written down | Needed | Everything else points at them | [Network](platform/network.md) |
+| **A small PC running Proxmox** | Needed | One box for HA and everything after it; whole-VM backups and snapshots | [Runbook, Phase 2](runbooks/weekend-house.md#phase-2-proxmox-on-the-nuc) |
+| **Home Assistant OS as a VM** | Needed | The brains: integrations, automations, alerts | [Home Assistant](automation/home-assistant.md) |
+| **Tailscale** with the Proxmox host as subnet router | Needed | Reach everything from anywhere with **no open ports** | [Remote access](platform/remote-access.md) |
+| **A UPS with USB**, wired to the Proxmox host (NUT) | Needed | Clean shutdowns and a "power out" alert | [Backups and power](platform/backups.md#power) |
+| **Local backups** (a NAS, or at least a USB disk) | Needed | Nightly Proxmox and daily HA backups | [Backups](platform/backups.md) |
+| **Off-site backups** (Backblaze B2) | Needed | A house fire or a dead NAS doesn't take everything | [Backups](platform/backups.md) |
+| **A restore test** | Needed | Untested backups are a guess | [Backups](platform/backups.md#restore-test) |
+| **A password manager** and a credentials checklist | Needed | Every rebuild becomes a lookup | [Credentials checklist](platform/backups.md#credentials-checklist) |
+| **HA config in Git** | Recommended | Undo any change; a record of what you did | [Home Assistant](automation/home-assistant.md#config-in-git) |
+| **A runbook** in a private repo | Recommended | The only documentation you'll trust later | [Runbooks](runbooks/index.md) |
+| **Failures as GitHub issues** | Recommended | Free, persistent, push to your phone | [Alerts](platform/alerts.md) |
+| **Ping checks** on every box, with phone pushes | Recommended | Know when something drops off | [Alerts](platform/alerts.md) |
+| **Apple Home backups** with Controller for HomeKit | Recommended (if you use Apple Home) | Restores names, rooms, scenes and automations | [Apple Home](automation/apple-home.md) |
+| **InfluxDB + Grafana** | Recommended | Long-term history that doesn't bloat HA's backups; dashboards | [InfluxDB and Grafana](data/grafana.md) |
+| **Matter devices** paired to Apple Home, shared to HA | Recommended when buying new | Local, multi-admin, no cloud | [Apple Home](automation/apple-home.md) |
+| JetKVM (remote screen and BIOS) | Optional | Only if the house isn't where you live | [Runbook, Phase 2](runbooks/weekend-house.md#phase-2-proxmox-on-the-nuc) |
+| A second Tailscale subnet router (e.g. a Mac mini) | Optional | Remote access survives the Proxmox box being down | [Remote access](platform/remote-access.md) |
+| Two DNS Pis with AdGuard Home | Optional | Ad blocking and local DNS | [Runbook, Phase 7](runbooks/weekend-house.md#phase-7-dns-monitoring-and-alerts) |
+| Nabu Casa | Optional | Easiest remote access for the HA phone app; some integrations (Rachio webhooks) need it | [Home Assistant](automation/home-assistant.md#remote-access) |
+| Cloudflare Tunnel + Access | Optional | Only if you host a website or want browser access without Tailscale | [Public names](platform/public-access.md) |
+| Weather station | Optional | Great data, and the source of the weather sheet | [Weather](data/weather.md) |
+| Camera pictures saved and described | Optional | | [Cameras](data/cameras.md) |
+| AI daily and weekly digests | Optional | The fun part, once history exists | [Digests](data/digests.md) |
+| Entity service | Optional | Only once you have ~100 devices and dashboards fighting over names | [Entity service](data/entities.md) |
+| Radio (ADS-B, APRS) | Optional | A hobby on top | [Radio](extras/radio.md) |
+| Energy monitoring, Scrutiny, Loki, Homepage, local AI | Optional | | [Optional projects](extras/optional.md) |
+| Tailscale rules for a second site | Skip | Two houses only | |
+| Separate InfluxDB bucket and "watch each other" alerts | Skip | Two houses only | |
+| Moving the LAN to a non-default range | Skip, unless you'll ever connect a second place | Tailscale can't route two sites on the same range | [Network](platform/network.md) |
 
-See [Remote access](platform/remote-access.md). Make the Proxmox host a Tailscale subnet router (and a second always-on machine its failover), put Tailscale on your phone and laptop, and check you can reach everything from cellular. From here on, you can do everything else from anywhere.
+## Shopping list
 
-## Phase 4: Home Assistant
+### Needed
 
-See [Home Assistant](automation/home-assistant.md). A Home Assistant OS VM on Proxmox, created with Proxmox's own `qm` from the official image. Turn on 2FA. Put `/config` in its own Git repo from day one.
+| Item | Notes |
+| --- | --- |
+| A small PC: 4+ cores, 16–32 GB RAM, an NVMe SSD | A used Intel NUC is fine. 16 GB runs HA, InfluxDB and Grafana easily; go 32 GB if you'll host web apps or databases. A Home Assistant Green works if you only want HA, but you lose Proxmox |
+| A UPS with a USB port | Any CyberPower or APC that NUT supports |
+| A 2-bay NAS with one large CMR drive | Or, at a minimum, a USB disk attached to the Proxmox host |
+| A Backblaze B2 account | Under $1/month for a typical homelab's backups |
+| A password manager | |
 
-## Phase 5: Backups and power
+### Recommended
 
-See [Backups and power](platform/backups.md). NAS shares for Proxmox and Home Assistant backups, nightly Proxmox backups of every guest, Home Assistant's own daily backups, and the UPS wired to the Proxmox host with NUT so everything shuts down cleanly. **Test a restore.**
+| Item | Notes |
+| --- | --- |
+| Controller for HomeKit Pro | ~$9, if you use Apple Home |
+| A router with built-in Thread (recent eero) or Apple home hubs | For Matter over Thread |
+| A small rack or shelf, patch cables, labels | Tidy is easier to fix |
 
-## Phase 6: Integrations and Apple Home
+### Optional
 
-See [Apple Home and HomeKit Bridge](automation/apple-home.md). Add integrations one at a time, on purpose. Pair hubs (like Hue) straight to Apple Home, expose what Apple Home can't see through HA's HomeKit Bridge, then retire Homebridge.
+See the [bill of materials](bom.md) for everything in the two-house setup, with models and prices.
 
-## Phase 7: DNS, monitoring and alerts
+## Build order
 
-See [Alerts](platform/alerts.md). Two Raspberry Pis running AdGuard Home as the house DNS, and every failure turned into a GitHub issue with a push to your phone.
+The full commands and gotchas for each phase are in the [weekend house runbook](runbooks/weekend-house.md). This is the order, with the tier of each step.
 
-## Phase 8: Off-site backup and hardening
+### Phase 1: Prep (from your phone) · Needed
 
-See [Backups](platform/backups.md). Encrypted copies of the NAS backup shares to Backblaze B2 with Backrest, a failure hook that opens an issue, cable labels, and a written plan for what happens if the main box dies.
+- [ ] Back up Apple Home with Controller for HomeKit, and anything you're replacing (Homebridge, etc).
+- [ ] Make the accounts and put every key in the password manager: Tailscale, Backblaze B2 (a private bucket and a key limited to it), GitHub (a token with Issues read/write on your homelab repo only).
+- [ ] Make a private Git repo for your runbook.
 
-## After the core
+### Phase 2: Proxmox · Needed
 
-- **History and dashboards:** [InfluxDB and Grafana](data/grafana.md). Turn on data collection early so history builds up; build dashboards a few weeks later.
-- **Device swaps:** [replace the brittle Wi-Fi gadgets](runbooks/weekend-house.md#phase-9-device-swaps) with Matter devices, one type at a time.
-- **Nice to have:** [weather station](data/weather.md), [camera pictures](data/cameras.md), [the daily digest](data/digests.md), [radio](extras/radio.md) and the [other optional projects](extras/optional.md).
+- [ ] BIOS: virtualization on, *After Power Failure → Power On*.
+- [ ] Install Proxmox VE (ZFS, even on one disk, so you can add a mirror later). Static IP, reserved in the router.
+- [ ] Run the community post-install script (no-subscription repo, updates).
 
-!!! info "Sessions, not weekends"
-    The core took three sittings: phases 2–4, 5–6 and 7–8. Phase 1 is phone work you can do any evening.
+### Phase 3: Tailscale · Needed
+
+- [ ] Subnet router on the Proxmox host; Tailscale on your phone and laptop.
+- [ ] Check from cellular that Proxmox opens. From now on you can do everything remotely.
+
+### Phase 4: Home Assistant · Needed
+
+- [ ] HAOS VM ([script](automation/home-assistant.md#the-vm)). Reserve its IP. Onboard, 2FA on.
+- [ ] Recommended: `/config` into its own Git repo, with `packages/` for each feature.
+
+### Phase 5: Backups and power · Needed
+
+- [ ] NAS shares for Proxmox and HA backups.
+- [ ] Nightly Proxmox backups of every guest; daily HA backups to the NAS.
+- [ ] UPS USB to the Proxmox host, NUT, HA's NUT integration.
+- [ ] **Restore test.**
+
+### Phase 6: Integrations · Needed
+
+- [ ] Add integrations one at a time, on purpose.
+- [ ] Recommended: Matter and native HomeKit devices pair straight to Apple Home, then share to HA. Everything else goes through HA's HomeKit Bridge.
+
+### Phase 7: Monitoring and alerts · Recommended
+
+- [ ] Ping checks on every box with phone pushes after 5 minutes down.
+- [ ] Proxmox, backup and UPS alerts relayed through HA to GitHub issues.
+
+### Phase 8: Off-site backup · Needed
+
+- [ ] Backrest on the NAS copies the backup shares to B2, encrypted. **Raise B2's daily storage cap** above the free 10 GB.
+- [ ] Save the restic password. Without it the off-site backup is unreadable.
+
+### Phase 9: History and dashboards · Recommended
+
+- [ ] InfluxDB and Grafana as Proxmox containers; HA and Proxmox write to InfluxDB.
+- [ ] Turn data collection on now; build three or four dashboards in a few weeks.
+
+### After that · Optional, any order
+
+DNS Pis, device swaps to Matter, a weather station, the digests, camera pictures, a web container behind Cloudflare, radio, energy monitoring. Pick what you'll use.
+
+## Running costs for one home
+
+| | Per month |
+| --- | --- |
+| Electricity for a NUC, NAS, switch and UPS (~40–60 W) | ~$4–7 at 15¢/kWh |
+| Backblaze B2 | under $0.50 |
+| Tailscale, GitHub, Proxmox, InfluxDB, Grafana | $0 |
+| Nabu Casa (optional) | ~$5.42 |
+| **Total** | **~$5–13** |
+
+## Common questions
+
+**Do I need Proxmox, or can I just run HA Green / a Pi?** If all you want is Home Assistant, a Green is simpler. Proxmox earns its place once you want InfluxDB and Grafana beside it, whole-VM backups and restores, or a second service later.
+
+**Do I need a NAS?** You need *somewhere* for local backups that isn't the Proxmox box. A NAS also gives Time Machine and a place for camera pictures. A USB disk plus B2 is the minimum.
+
+**Apple Home or Home Assistant as the main app?** This setup keeps Apple Home for everyday use because everyone in the house already knows it, and uses HA for what Apple Home can't do. If your household doesn't use Apple devices, HA's own app works fine as the front end.
+
+**Do I need Cloudflare?** No. Tailscale covers remote access. Cloudflare only matters if you host a public website or want browser access from devices without Tailscale.

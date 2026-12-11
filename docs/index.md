@@ -49,9 +49,10 @@ These rules drove almost every decision. They're worth copying even if nothing e
 
 ## Where to start
 
+- **Setting up one home? Start with [Start here: one home](build-your-own.md).** It marks every piece as needed, recommended or optional, with a shopping list and build order.
 - **[Architecture](architecture/index.md):** diagrams of both houses, the network, remote access, backups, alerts and data.
 - **[Bill of materials](bom.md):** everything installed, bought and still to buy, with prices.
-- **[Runbooks](runbooks/index.md):** the step-by-step builds for each house, with notes on what actually happened. Short on time? [Build your own](build-your-own.md) is the condensed order.
+- **[Runbooks](runbooks/index.md):** the step-by-step builds for each house, with notes on what actually happened.
 - What's in each house: [The houses](houses/index.md). Monthly bill: [Running costs](costs.md).
 - What's next: [Roadmap](roadmap.md).
 - The mistakes, so you don't repeat them: [Lessons learned](lessons.md).

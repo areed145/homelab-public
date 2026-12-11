@@ -7,7 +7,7 @@ Each house has a runbook: phases in order, each a checklist. These are the real 
 | [Weekend house](weekend-house.md) | The full build: Proxmox, Tailscale, Home Assistant, backups, Apple Home, DNS and alerts, B2, device swaps, InfluxDB and Grafana, then the optional phases |
 | [Main house](main-house.md) | A lighter second site: Apple Home rebuild, rack and network, Proxmox + HA, backups to the first house, alerts both ways |
 | [Moving to a new Proxmox host](host-swap.md) | Replacing the hub's NUC with no lost telemetry: live-migrating Home Assistant, a minute of downtime per container, and backfilling InfluxDB |
-| [Build your own](../build-your-own.md) | The condensed order, for a fresh start |
+| [Start here: one home](../build-your-own.md) | The one-home version: needed vs optional, shopping list and build order |
 
 ## Conventions
 

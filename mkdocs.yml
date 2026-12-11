@@ -36,6 +36,9 @@ markdown_extensions:
   - tables
   - toc: { permalink: true }
   - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.tasklist: { custom_checkbox: true }
   - pymdownx.highlight
   - pymdownx.inlinehilite
@@ -47,11 +50,11 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Start here: one home": build-your-own.md
   - Architecture: architecture/index.md
   - Bill of materials: bom.md
   - Runbooks:
       - runbooks/index.md
-      - Build your own (short version): build-your-own.md
       - Weekend house: runbooks/weekend-house.md
       - Main house: runbooks/main-house.md
       - Moving to a new Proxmox host: runbooks/host-swap.md
