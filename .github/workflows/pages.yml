@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:            # the picture workflow commits as the Actions bot, which does not trigger a push run
+    workflows: [Product images]
+    types: [completed]
 
 permissions:
   contents: write
