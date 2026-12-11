@@ -82,3 +82,8 @@
 .md-typeset .bom-pic figcaption strong{color:var(--cb-ink)}
 .md-typeset .bom-pic.no-img img{display:none}
 .md-typeset .bom-pic.no-img::before{content:"";display:block;height:110px;border-radius:8px;background:var(--cb-chip)}
+
+/* Bill of materials: a small product picture or icon at the start of each item */
+.md-typeset img.bom-thumb{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--cb-line);padding:2px;vertical-align:middle;margin:0 .45rem .15rem 0}
+.md-typeset .bom-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:8px;background:var(--cb-chip);vertical-align:middle;margin:0 .45rem .15rem 0}
+.md-typeset .bom-icon svg{width:26px;height:26px;fill:var(--cb-muted)}

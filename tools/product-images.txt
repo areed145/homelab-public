@@ -1,21 +1,21 @@
 # slug  source  (a product page: the script takes its og:image; a Shopify product page: the first product image; or a direct image URL)
 tecmojo-20u      https://www.review-rating.com/en/product/tecmojo-20u-open-frame-network-79588
 eero-max-7       https://contentful.prod.eero.com/contentful/o8zdilputr65/3zHZUw4QGUNo71Mn0BSgDc/32ea429492ea535ed9695f4b90c6703f/Hero_Small_Fallback.webp
-eero-pro-6       commons:eero Pro 6 router
-eero-beacon      commons:eero beacon
+eero-pro-6       commons:eero Pro 6
+eero-beacon      https://snapav.com/shop/en/snapav/eero-beacon
 tl-sg1024s       https://www.tp-link.com/us/products/details/tl-sg1024s.html
 ac-infinity-fan  https://acinfinity.com/component-cooling/rack-fan-systems/cloudplate-t1-quiet-rack-cooling-fan-system-1u-exhaust/
 cyberpower-ups   https://www.cyberpowersystems.com/product/ups/pfc-sinewave/cp1500pfcrm2u/
-anker-solix      https://www.ankersolix.com/products/a1761
+anker-solix      https://www.anker.com/products/b17611a1
 nuc-15-pro       https://www.asus.com/us/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/
 crucial-ddr5     commons:DDR5 SO-DIMM
 samsung-990-pro  https://news.samsung.com/global/samsung-electronics-unveils-high-performance-990-pro-ssd-optimized-for-gaming-and-creative-applications
 uctronics-mount  https://welectron.com/UCTRONICS-U6186-NUC-Rack-Mount
-nuc-7            commons:Intel NUC7i5BNK
+nuc-7            commons:Intel NUC kit
 mac-mini         https://www.apple.com/mac-mini/
 jetkvm           https://jetkvm.com/products/jetkvm
 ugreen-dxp2800   https://nas.ugreen.com/products/ugreen-nasync-dxp2800-nas-storage
-toshiba-n300     commons:Toshiba N300 hard drive
+toshiba-n300     commons:Toshiba hard disk drive
 raspberry-pi-4   https://www.sparkfun.com/raspberry-pi-4-model-b-4-gb.html
 hue-bridge       https://www.philips-hue.com/en-us/p/hue-bridge/046677458478
 tempest          https://shop.tempest.earth/products/tempest

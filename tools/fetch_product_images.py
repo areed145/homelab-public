@@ -19,7 +19,7 @@ def get(url, accept="*/*"):
 
 def commons(query):
     """The first Wikimedia Commons picture matching the words, 600 px wide."""
-    q = urllib.parse.urlencode({"action": "query", "generator": "search", "gsrnamespace": 6, "gsrsearch": query, "gsrlimit": 1,
+    q = urllib.parse.urlencode({"action": "query", "generator": "search", "gsrnamespace": 6, "gsrsearch": query + " filetype:bitmap", "gsrlimit": 1,
                                 "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 600, "format": "json"})
     body, _, _ = get("https://commons.wikimedia.org/w/api.php?" + q, "application/json")
     pages = json.loads(body).get("query", {}).get("pages", {})
