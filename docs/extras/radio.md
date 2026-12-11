@@ -1,0 +1,30 @@
+# Radio (ADS-B and APRS)
+
+The Raspberry Pis left over after DNS become radio receivers. Status: the receivers and aircraft antenna are bought; antennas, coax and arrestors are still to buy.
+
+**Antennas matter most:** attic or roof, short coax (LMR-240 up to about 30 ft, LMR-400 beyond at 1090 MHz), a lightning arrestor on each outdoor line, bonded to the house ground.
+
+## radio1: aircraft (ADS-B, and later UAT)
+
+- Flash the [adsb.im](https://adsb.im) image, plug in an **ADSBexchange Blue** stick (amplifier and 1090 MHz filter built in), set the location and antenna height, and turn on the feeders you want (FlightAware, Flightradar24, ADSBExchange, airplanes.live). Feeders get upgraded FlightAware accounts.
+- A dual-band **1090/978** antenna, mounted high with a clear sky view.
+- **Later:** an **ADSBexchange Orange** stick on a short USB extension for **978 MHz UAT**, where many small private planes are, fed from the same antenna through a splitter.
+- **Into Grafana:** Telegraf on the Pi reads the decoder's aircraft JSON into an `adsb` bucket. The Radio dashboard shows live aircraft with 15-minute trails, a week of coverage, and an airports layer (a GeoJSON file in Grafana's maps folder). Center the map deliberately approximately; give adsb.im the exact location instead.
+
+## radio2: APRS iGate and 433 MHz sensors
+
+- Two **Nooelec NESDR SMArt v5** sticks (narrow enough to sit side by side, 0.5 ppm TCXO). Name them so they don't swap: `rtl_eeprom -d 0 -s aprs`, the other `ism`.
+- **APRS iGate, receive only,** with Direwolf. Use your own callsign with a free SSID:
+  ```bash
+  sudo apt install -y direwolf rtl-sdr
+  rtl_fm -d aprs -f 144.39M -s 22050 - | direwolf -c ~/direwolf.conf -l /var/log/direwolf -r 22050 -D 1 -
+  ```
+  ```text
+  MYCALL <CALLSIGN>-10
+  IGSERVER noam.aprs2.net
+  IGLOGIN <CALLSIGN>-10 <APRS-IS passcode>
+  PBEACON sendto=IG delay=1 every=30 symbol="igate" lat=<lat> long=<long> comment="RX-only iGate"
+  ```
+- **APRS into InfluxDB:** a small Python service reads Direwolf's packet log and writes every decoded packet to an `aprs` bucket. The dashboard maps stations, compares direct against digipeated packets per hour, and tracks the farthest direct station per day. The iGate's exact coordinates stay on the Pi.
+- **433 MHz sensors:** `rtl_433 -d :ism -F mqtt://<ha-ip>:1883,user=<u>,pass=<p> -M newmodel` into HA's Mosquitto broker. Neighbours' weather stations and tyre sensors show up too.
+- **Later:** HF WSPR/FT8 receive-only spotting, or a digital voice hotspot.

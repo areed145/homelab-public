@@ -1,0 +1,81 @@
+site_name: Two-house homelab
+site_description: How a two-house smart home and homelab is built, what's planned next, and how to build something similar.
+repo_name: homelab-public
+docs_dir: docs
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: amber
+      toggle: { icon: material/weather-night, name: Dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: amber
+      toggle: { icon: material/weather-sunny, name: Light mode }
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.tasklist: { custom_checkbox: true }
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Architecture: architecture/index.md
+  - Bill of materials: bom.md
+  - Runbooks:
+      - runbooks/index.md
+      - Build your own (short version): build-your-own.md
+      - Weekend house: runbooks/weekend-house.md
+      - Main house: runbooks/main-house.md
+      - Moving to a new Proxmox host: runbooks/host-swap.md
+  - The houses:
+      - houses/index.md
+      - Weekend house (the hub): houses/weekend-house.md
+      - Main house: houses/main-house.md
+  - Platform:
+      - Network: platform/network.md
+      - Remote access (Tailscale): platform/remote-access.md
+      - Public names (Cloudflare): platform/public-access.md
+      - Backups and power: platform/backups.md
+      - Alerts: platform/alerts.md
+  - Home automation:
+      - Home Assistant: automation/home-assistant.md
+      - Apple Home and HomeKit Bridge: automation/apple-home.md
+  - Data:
+      - InfluxDB and Grafana: data/grafana.md
+      - Weather station: data/weather.md
+      - Cameras: data/cameras.md
+      - Daily and weekly digests: data/digests.md
+      - Entity service: data/entities.md
+  - Extras:
+      - Radio (ADS-B and APRS): extras/radio.md
+      - Optional projects: extras/optional.md
+  - Running costs: costs.md
+  - Roadmap: roadmap.md
+  - Lessons learned: lessons.md
+validation:
+  anchors: warn

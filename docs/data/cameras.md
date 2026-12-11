@@ -1,0 +1,19 @@
+# Cameras
+
+**eufy** cameras on a HomeBase 3 at the weekend house (a solar SoloCam, three indoor cameras) and one at the main house. Local storage on the HomeBase, **no subscription**.
+
+- **Into Home Assistant:** the Eufy Mega Security integration from the Marketplace, signed in with a **separate eufy account** that the main account shares devices with. eufy asks for an emailed code the first time.
+- **Into Apple Home:** through HA's HomeKit Bridge, one accessory per camera.
+- **Frigate: not planned.** The cameras' own event pictures turned out to be enough.
+
+## Event pictures, saved and described
+
+1. In the eufy app, set each camera's notification to **Include Thumbnail**, so every detection comes with a picture (HA's `image.<camera>_last_event_image`).
+2. A NAS share mounted in HA over NFS (as Media storage) at `/media/snapshots`.
+3. An HA automation saves each new event picture as `<camera>/<date>/<time>-<person|vehicle|pet|motion>.jpg`, and deletes pictures older than 30 days.
+4. The same share is mounted read-only into the web container (for the [digest](digests.md)) and the Grafana container.
+5. The **daily digest** matches pictures to detections, shows a few in the email, and Claude says what's in them ("a delivery van at 2:14 pm").
+6. Grafana's **house timeline** panel puts a dot on each camera's detection row for every picture; hover for the picture, click for full size. Pictures are matched to detections by camera and time window, since there's no shared event id.
+
+!!! note "Privacy"
+    Describing the pictures means sending them, passers-by included, to an AI API. That was a deliberate choice. Make it on purpose if you copy this.
