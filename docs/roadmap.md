@@ -5,18 +5,18 @@ What's next, in order, across both homes. The runbooks ([weekend home](runbooks/
 ## 1. From anywhere, now
 
 - Order the [main home](houses/main-house.md)'s rack parts (switch, patch panel, power strip, **2U UPS with USB**) and three Eve Water Guards.
-- Host-swap prep: every password and token into the password manager; JetKVM Cloud 2FA.
-- Switch HA's VM to a portable CPU type, with its next update.
+- ~~Host-swap prep: every password and token into the password manager; JetKVM Cloud 2FA.~~ Done.
+- ~~Switch HA's VM to a portable CPU type, with its next update.~~ Done.
 - **A restore test:** last night's HA backup from B2, and a VM backup from the NAS to a spare ID.
 
 ## 2. At the main home
 
-- Build the NUC 15 and install Proxmox.
+- ~~Build the NUC 15 and install Proxmox.~~ Done.
 - Rack and network: mount the rack, reserve addresses, move the weather hub, wire the UPS.
 
 ## 3. Next weekend-house visit
 
-1. **[The host swap](runbooks/host-swap.md).**
+1. ~~**[The host swap](runbooks/host-swap.md)**~~: done Dec 12, 2026. The NUC 15 is the weekend home's Proxmox host; the NUC 7 goes to the main home to be wiped.
 2. [Apple Home](automation/apple-home.md) cleanup: Hue directly into Apple Home, the HomeKit Bridge codes, re-assign scenes and automations, then **retire Homebridge**.
 3. Flash the two DNS Pis.
 4. Device swaps for parts already there: Eve plugs, Tapo switches, WiiMs, Govee path lights, lock batteries.

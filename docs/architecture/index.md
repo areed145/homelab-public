@@ -108,7 +108,7 @@ flowchart LR
   classDef apple fill:#eceff1,stroke:#546e7a,color:#263238
 ```
 
-**Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7 is replaced by a NUC 15 and moves to the [main home](../houses/main-house.md); Homebridge is retired; two Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ; the leftover Pis become radio receivers.
+**Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7, replaced by the NUC 15 on Dec 12, 2026, moves to the [main home](../houses/main-house.md); Homebridge is retired; two Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ; the leftover Pis become radio receivers.
 
 ## Main home: planned
 

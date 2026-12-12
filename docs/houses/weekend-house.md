@@ -77,7 +77,7 @@ The same, as a table. On top of the rack sit the [eero](../platform/network.md) 
 | **Mac mini (M4, 16 GB)** | Admin station, backup Tailscale subnet router, Time Machine client, and a candidate for local AI (Ollama). |
 | **Raspberry Pis ×5** | Two become `dns1`/`dns2` (AdGuard Home); the rest are for [radio](../extras/radio.md); one is kept as a spare. |
 
-The NUC 7 (i5-7260U, 16 GB) turned out to be the bottleneck once the web apps moved in, so it's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe on ZFS) and the NUC 7 moves to the [main home](main-house.md). See [Moving to a new Proxmox host](../runbooks/host-swap.md).
+The NUC 7 (i5-7260U, 16 GB) turned out to be the bottleneck once the web apps moved in, so a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe on ZFS) replaced it on Dec 12, 2026. The NUC 7 moves to the [main home](main-house.md). See [Moving to a new Proxmox host](../runbooks/host-swap.md).
 
 ## Hubs and devices
 
@@ -107,4 +107,4 @@ The full checklist is the [weekend home runbook](../runbooks/weekend-house.md).
 - [x] 10 InfluxDB and Grafana
 - [x] Web apps moved in from a paid host, behind Cloudflare
 - [x] Push-to-deploy, entity service, Cloudflare Access, camera pictures in the digest
-- [ ] Move to the NUC 15 (parts arrived; next visit)
+- [x] Move to the NUC 15 (Dec 12, 2026)
