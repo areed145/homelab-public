@@ -1,6 +1,6 @@
 # Moving to a new Proxmox host
 
-The [weekend home](../houses/weekend-house.md)'s NUC 7 (i5-7260U, 2 cores / 4 threads, 16 GB) became the bottleneck once the web apps moved in. It's being replaced by a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe), and the NUC 7 moves to the [main home](../houses/main-house.md).
+The [weekend home](../houses/weekend-house.md)'s NUC 7 (i5-7260U, 2 cores / 4 threads, 16 GB) became the bottleneck once the web apps moved in. A NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe) replaced it on Dec 12, 2026, in one visit with no lost telemetry, and the NUC 7 moves to the [main home](../houses/main-house.md).
 
 **Goal: no lost telemetry.** [Home Assistant](../automation/home-assistant.md) moves **live** and never stops, [InfluxDB](../data/grafana.md) is down for about a minute, and what HA recorded in that minute is written back afterwards from HA's own history. The old host keeps running everything until each guest moves, and stays intact for a week as the way back.
 

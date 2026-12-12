@@ -218,7 +218,7 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 | 26 | [Subdomains behind Cloudflare Access](../platform/public-access.md) | Done |
 | 27 | One look across the site, Grafana, the entity service and HA; [digest](../data/digests.md) by calendar day | Done |
 | 28 | [Camera pictures in the digest](../data/cameras.md) | Done |
-| 29 | [Move to the NUC 15](host-swap.md) | Next visit |
+| 29 | [Move to the NUC 15](host-swap.md) | Done Dec 12, 2026 |
 
 ## Done checks
 

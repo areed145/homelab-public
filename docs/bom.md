@@ -29,11 +29,11 @@ Pictures come from the makers' sites and are there to show what each thing looks
 
 | Qty | Item | Role | Price |
 | --- | --- | --- | --- |
-| 1 | ![](assets/products/nuc-15-pro.jpg){ .bom-thumb loading=lazy } **ASUS NUC 15 Pro Slim** barebone, Core Ultra 5 225H (RNUC15CRKU50000U) | New Proxmox host (replaces the NUC 7) | $519 |
+| 1 | ![](assets/products/nuc-15-pro.jpg){ .bom-thumb loading=lazy } **ASUS NUC 15 Pro Slim** barebone, Core Ultra 5 225H (RNUC15CRKU50000U) | The Proxmox host since Dec 12, 2026 (replaced the NUC 7) | $519 |
 | 1 | ![](assets/products/crucial-ddr5.jpg){ .bom-thumb loading=lazy } Crucial 32 GB DDR5-5600 SO-DIMM (CT32G56C46S5) | NUC 15 memory; second slot free for 64 GB | $585 (RAM prices were high) |
 | 1 | ![](assets/products/samsung-990-pro.jpg){ .bom-thumb loading=lazy } Samsung 990 Pro 1 TB M.2 2280 (MZ-V9P1T0B/AM) | NUC 15 boot and VM disk (ZFS) | $248 |
 | 1 | ![](assets/products/uctronics-mount.jpg){ .bom-thumb loading=lazy } UCTRONICS 19" 1U NUC rack mount | Test-fit; not listed for the NUC 15 | $40 |
-| 1 | ![](assets/products/nuc-7.jpg){ .bom-thumb loading=lazy } Intel NUC 7 (NUC7i5BNK: i5-7260U, 16 GB DDR4, 500 GB M.2 SATA) | Old Proxmox host; moves to the [main home](houses/main-house.md) | owned |
+| 1 | ![](assets/products/nuc-7.jpg){ .bom-thumb loading=lazy } Intel NUC 7 (NUC7i5BNK: i5-7260U, 16 GB DDR4, 500 GB M.2 SATA) | Old Proxmox host, retired Dec 12, 2026; moving to the [main home](houses/main-house.md) to be wiped and reused | owned |
 | 1 | ![](assets/products/mac-mini.jpg){ .bom-thumb loading=lazy } Mac mini (M4, 16 GB, 256 GB) | Admin station, backup [Tailscale](platform/remote-access.md) route, Time Machine, local AI | owned |
 | 2 | ![](assets/products/jetkvm.jpg){ .bom-thumb loading=lazy } JetKVM | Remote screen, keyboard and BIOS for the NUC and the Mac mini | owned |
 | 1 | ![](assets/products/ugreen-dxp2800.jpg){ .bom-thumb loading=lazy }![](assets/products/toshiba-n300.jpg){ .bom-thumb loading=lazy } UGREEN DXP2800 NAS + Toshiba N300 8 TB | Backups, Time Machine; bay 2 free for a mirror | owned |
@@ -111,7 +111,7 @@ Pictures come from the makers' sites and are there to show what each thing looks
 | 1 | ![](assets/products/tempest.jpg){ .bom-thumb loading=lazy } Tempest weather station + hub | Hub moves into the rack |
 | 2 | ![](assets/products/pura.jpg){ .bom-thumb loading=lazy } Pura diffusers | Stay in their own app |
 | 1 | ![](assets/products/govee-permanent.jpg){ .bom-thumb loading=lazy } Govee Permanent Outdoor Lights Pro, 200 ft (Matter) | Eaves |
-| 1 | ![](assets/products/nuc-7.jpg){ .bom-thumb loading=lazy } Intel NUC 7 | Arrives from the weekend home after the swap |
+| 1 | ![](assets/products/nuc-7.jpg){ .bom-thumb loading=lazy } Intel NUC 7 | Coming from the weekend home (retired there Dec 12, 2026), wiped and reinstalled here |
 
 ### To buy
 

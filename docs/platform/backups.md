@@ -26,7 +26,7 @@
 Do one now and once a year (and before any risky change):
 
 ```bash
-qmrestore <volid> 900 --unique 1 --storage local-lvm
+qmrestore <volid> 900 --unique 1 --storage local-zfs
 qm set 900 --net0 virtio,bridge=vmbr0,link_down=1   # so it can't fight the real one
 qm start 900 && qm agent 900 ping
 qm stop 900 && qm destroy 900 --purge 1
