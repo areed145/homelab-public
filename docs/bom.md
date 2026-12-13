@@ -49,11 +49,11 @@ Pictures come from the makers' sites and are there to show what each thing looks
 | 1 | ![](assets/products/tempest.jpg){ .bom-thumb loading=lazy } [Tempest](data/weather.md) weather station + hub | Local UDP into HA, plus a cloud cross-check |
 | 1 | ![](assets/products/abode-iota.jpg){ .bom-thumb loading=lazy } Abode alarm hub, door and motion sensors, key fob | HA integration |
 | 1 | ![](assets/products/eufy-homebase-3.jpg){ .bom-thumb loading=lazy }![](assets/products/eufy-solocam-e42.jpg){ .bom-thumb loading=lazy } [eufy](data/cameras.md) HomeBase 3 + SoloCam E42, Indoor Cam S350, E30, C120 | Local storage, no subscription |
-| 1 | ![](assets/products/rachio-3.jpg){ .bom-thumb loading=lazy }![](assets/products/rachio-hose.jpg){ .bom-thumb loading=lazy } Rachio 3 (8 zones) + hose timer and its Wi-Fi hub | |
+| 1 | ![](assets/products/rachio-3.jpg){ .bom-thumb loading=lazy }![](assets/products/rachio-hose.jpg){ .bom-thumb loading=lazy } Rachio 3 (8 zones) | The hose timer died in Dec 2026 |
 | 2 | ![](assets/products/ecobee.jpg){ .bom-thumb loading=lazy } ecobee thermostats + 5 room sensors | |
 | 1 | ![](assets/products/yale-lock.jpg){ .bom-thumb loading=lazy } Yale lock | Apple Home direct |
 | 1 | ![](assets/products/eve-water-guard.jpg){ .bom-thumb loading=lazy } Eve Water Guard | Garage leak sensor (Thread) |
-| 5 / 3 | ![](assets/products/homepod-mini.jpg){ .bom-thumb loading=lazy }![](assets/products/apple-tv.jpg){ .bom-thumb loading=lazy } HomePods / Apple TVs | Home hubs |
+| 5 / 2 | ![](assets/products/homepod-mini.jpg){ .bom-thumb loading=lazy }![](assets/products/apple-tv.jpg){ .bom-thumb loading=lazy } HomePods / Apple TVs | Home hubs |
 | — | ![](assets/products/sonos.jpg){ .bom-thumb loading=lazy } Sonos, TVs | |
 | 1 | ![](assets/products/roku-streambar.jpg){ .bom-thumb loading=lazy } TCL 75" Roku TV + Roku Streambar Pro + 4 Roku wireless speakers | Surround via the Streambar |
 | 1 | ![](assets/products/vocolinc.jpg){ .bom-thumb loading=lazy } VOCOlinc humidifier | |
@@ -87,11 +87,11 @@ Pictures come from the makers' sites and are there to show what each thing looks
 
 ### Retiring
 
-- Homebridge Pi (after its devices move to Apple Home and HA's HomeKit Bridge)
+- ~~Homebridge Pi~~: retired Dec 12, 2026; the Pi 4 is now the ADS-B receiver
 - 3 Wemo Mini plugs, 6 Meross wall switches, a Meross outdoor plug
 - AirPort Express and Belkin Soundform
 - MyQ hub
-- An unused Pi-hole Pi (reflashed as DNS)
+- ~~An old Pi-hole Pi~~: switched off Dec 12, 2026; reflashed as the APRS iGate
 
 ## Main home
 

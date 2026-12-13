@@ -1,6 +1,6 @@
 # Radio (ADS-B and APRS)
 
-The Raspberry Pis left over after DNS become radio receivers. Status: the receivers and aircraft antenna are bought; antennas, coax and arrestors are still to buy.
+Two of the spare Raspberry Pis are radio receivers. **Status (Dec 2026):** ADS-B and the APRS iGate are running and feeding InfluxDB, Grafana and the personal site, on temporary indoor antennas. The coax for the aircraft antenna, a 2 m antenna and the arrestors are still to buy; 433 MHz, UAT and HF come later.
 
 **Antennas matter most:** attic or roof, short coax (LMR-240 up to about 30 ft, LMR-400 beyond at 1090 MHz), a lightning arrestor on each outdoor line, bonded to the house ground.
 
@@ -9,7 +9,8 @@ The Raspberry Pis left over after DNS become radio receivers. Status: the receiv
 - Flash the [adsb.im](https://adsb.im) image, plug in an **ADSBexchange Blue** stick (amplifier and 1090 MHz filter built in), set the location and antenna height, and turn on the feeders you want (FlightAware, Flightradar24, ADSBExchange, airplanes.live). Feeders get upgraded FlightAware accounts.
 - A dual-band **1090/978** antenna, mounted high with a clear sky view.
 - **Later:** an **ADSBexchange Orange** stick on a short USB extension for **978 MHz UAT**, where many small private planes are, fed from the same antenna through a splitter.
-- **Into [Grafana](../data/grafana.md):** Telegraf on the Pi reads the decoder's aircraft JSON into an `adsb` bucket. The Radio dashboard shows live aircraft with 15-minute trails, a week of coverage, and an airports layer (a GeoJSON file in Grafana's maps folder). Center the map deliberately approximately; give adsb.im the exact location instead.
+- **Into [Grafana](../data/grafana.md):** Telegraf inside the InfluxDB container pulls the decoder's aircraft JSON every 10 seconds into an `adsb` bucket, so the adsb.im image stays stock. The Radio dashboard has two of the repo's own panel plugins: an aircraft map (each plane's track as a dashed line ending in an arrowhead, colored by altitude, with an airports layer) and a coverage map (a week of positions per small grid cell, interpolated by kriging into smooth contours). Both sit on a dark basemap: Esri's keyless one, or CARTO's when a key is set. Center the maps deliberately approximately; give adsb.im the exact location instead.
+- **Into the personal site:** its ADS-B page reads the same JSON every 5 seconds for live planes, a 2D/3D track map, range and altitude charts, and a long-distance log. A one-time script copied InfluxDB's earlier positions into it. The web container's firewall allows exactly that one address and port on the LAN.
 
 ## radio2: APRS iGate and 433 MHz sensors
 

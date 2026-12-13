@@ -7,17 +7,16 @@ Apple Home stays the everyday interface at both homes: the Home app, Siri, the H
 1. If it speaks **Matter** or native **HomeKit**, pair it **straight to Apple Home**, then share it to Home Assistant (Matter multi-admin).
 2. If it's a hub with its own HomeKit support (Hue Bridge), pair the hub to Apple Home and add it to HA separately.
 3. Anything else goes into HA and is exposed to Apple Home through **HA's HomeKit Bridge**.
-4. **Retire Homebridge** once nothing depends on it.
+4. **Retire Homebridge** once nothing depends on it (done at the weekend home on Dec 12, 2026).
 
 ## Retiring Homebridge
 
-Homebridge carried 37 accessories at the [weekend home](../houses/weekend-house.md): every Hue light (as one plugin), the weather station, and a duplicate of the sprinkler controller.
+Homebridge carried 37 accessories at the [weekend home](../houses/weekend-house.md): every Hue light (as one plugin), the weather station, and a duplicate of the sprinkler controller. It was retired on Dec 12, 2026, and its Pi now runs the ADS-B receiver.
 
 | Was in Homebridge | Now |
 | --- | --- |
-| Hue lights | Hue Bridge paired directly to Apple Home |
+| Hue lights | Hue Bridge paired directly to Apple Home (through the Hue app's Matter link; the old HomeKit code no longer works) |
 | Rachio | Already direct; the Homebridge copy is dropped |
-| Rachio hose timer | HA → HomeKit Bridge |
 | [Tempest](../data/weather.md) | HA → HomeKit Bridge |
 | [eufy](../data/cameras.md) cameras | HA → HomeKit Bridge, one accessory per camera (cameras need their own bridge entry) |
 | Garage door (after the ratgdo) | HA → HomeKit Bridge |

@@ -56,6 +56,21 @@ The things that cost time, so they don't cost you any.
 
 - **The [Tempest](data/weather.md) reports rain when wind shakes the mount.** Cross-check against its cloud API.
 
+## Grafana and maps
+
+- **Grafana caches a plugin's code by its version number.** Bump the version in `plugin.json` with every code change, or browsers keep running the old code.
+- **Grafana's built-in CARTO key only works for its own map layers.** A custom panel that draws CARTO tiles needs your own key; without one, use a keyless basemap such as Esri's, which has no watermark.
+- **A kriged coverage map reads far better than a heatmap** of raw positions: the gaps between flight paths fill in, and the edge shows real range.
+
+## Proxmox
+
+- **Proxmox can't bridge Wi-Fi.** A VM behind a Wi-Fi-only host ends up on a private network behind the host's NAT, where Home Assistant can't discover Apple Home, Matter or media devices. Give the host Ethernet, even a temporary cable to the router.
+- **Two Pis are worth more as radios than as idle spares.** Radio went first; DNS waits for another power supply, and the router uses the ISP's DNS meanwhile rather than one Pi with no backup.
+
+## Apple Home
+
+- **The Hue Bridge's HomeKit code no longer pairs.** Add it to Apple Home through the Hue app's Matter link instead (turn on Local Network for the Hue app if Next does nothing).
+
 ## Working with Claude
 
 - Claude can drive most of this through a browser (JetKVM, BIOS, installers, web UIs) while you type every password. It can't reach the house network from its own shell, so the Proxmox web Shell is how it runs commands.

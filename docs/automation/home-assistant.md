@@ -70,7 +70,7 @@ echo "MAC: $(qm config "$vmid" | sed -n 's/^net0: virtio=\([^,]*\).*/\1/p')"
 | [eero](../platform/network.md) (community) | For the router's own speed test |
 | Ping | One per box, for the status map and alerts |
 | [InfluxDB](../data/grafana.md) | Every state change into InfluxDB |
-| Roku, Apple TV, Sonos, LinkPlay | Media status |
+| Roku, Apple TV, Sonos, LinkPlay | Media status. The Apple TV integration also discovers each HomePod (no PIN needed) as a media player; an Apple TV shows a PIN on its screen, so it needs someone in the room |
 | [Tailscale](../platform/remote-access.md) | Device status (read-only OAuth client) |
 
 !!! note "HA 2026.11 changes"

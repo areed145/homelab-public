@@ -11,7 +11,7 @@ flowchart LR
   subgraph W["Weekend home"]
     HA1["Home Assistant"]:::ha
     PVE["Proxmox<br/>metric server"]:::compute
-    RADIO["Radio Pis<br/>(planned)"]:::opt
+    RADIO["Radio Pis<br/>ADS-B · APRS"]:::compute
     ENT["Entity service"]:::svc
   end
   subgraph M["Main home"]
@@ -19,7 +19,7 @@ flowchart LR
   end
   HA1 -- "every state change" --> DB[("InfluxDB 2")]:::store
   PVE -- "CPU, memory, disk" --> DB
-  RADIO -. "ADS-B, APRS" .-> DB
+  RADIO -- "ADS-B, APRS" --> DB
   ENT -- "things and connections" --> DB
   HA2 -- "over Tailscale" --> DB
   DB -- "hourly task" --> DS[("1-hour<br/>downsampled")]:::store
@@ -75,7 +75,7 @@ That means a broken dashboard is fixed with `git revert`, and a rebuilt Grafana 
 
 - Data sources, alert rules and dashboards are **provisioned from the repo**. A Python script generates the dashboard JSON, and a timer on the Proxmox host pulls the repo and applies changes every 10 minutes (or immediately on push).
 - **nginx in front** of Grafana adds a shared header (logo, links to the other services, Edit/Kiosk toggle) and kiosk view by default.
-- **Custom panel plugins** in the repo: a topology map, a house timeline (with camera pictures on hover), a wind rose, a network graph and a treemap.
+- **Custom panel plugins** in the repo, plain JavaScript with no build step: a topology map, a house timeline (with camera pictures on hover), a wind rose, a network graph, a treemap, a lights treemap, an aircraft map and a kriged coverage map. Bump a plugin's version whenever its code changes, or browsers keep the cached copy.
 - **Signed in by [Cloudflare Access](../platform/public-access.md)** from outside (`auth.proxy` with the email header); open on the LAN and Tailscale.
 - Anonymous access and public dashboards are off.
 
@@ -99,6 +99,8 @@ Each shows both homes where both have the data.
 | **Internet** | The router's own speed test every 6 hours, ping and outages |
 | **Home Assistant** | HA's own health: load, database, automations, unavailable devices |
 | **Media** | What's playing in each home |
+| **Lights** | Every light by room: dark when off, colored by brightness when on, history on hover; lights that aren't reporting are outlined |
+| **Radio** | Live aircraft tracks, a week of receiver coverage as kriged contours, and every APRS packet the iGate hears, mapped |
 
 ## What it looks like
 
@@ -145,6 +147,18 @@ These use **sample data**: the layouts are the real dashboards, the numbers are 
     Rain, sprinkler runtime per zone and week, and when each zone ran.
 
     ![Water dashboard](../assets/grafana/water.png){ loading=lazy }
+
+=== "Lights"
+
+    The lights plugin: each room a box, each light a tile colored by brightness. Dashed tiles are lights that aren't reporting.
+
+    ![Lights dashboard](../assets/grafana/lights.png){ loading=lazy }
+
+=== "Radio"
+
+    The coverage plugin: a week of aircraft positions per grid cell, kriged into smooth contours (drawn here without its basemap).
+
+    ![Radio coverage map](../assets/grafana/radio-coverage.png){ loading=lazy }
 
 === "Media"
 

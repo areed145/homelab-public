@@ -2,50 +2,45 @@
 
 What's next, in order, across both homes. The runbooks ([weekend home](runbooks/weekend-house.md), [main home](runbooks/main-house.md), [new Proxmox host](runbooks/host-swap.md)) keep their phase numbers; this page is the order to do them in.
 
-## 1. From anywhere, now
+## Done recently
 
-- Order the [main home](houses/main-house.md)'s rack parts (switch, patch panel, power strip, **2U UPS with USB**) and three Eve Water Guards.
-- ~~Host-swap prep: every password and token into the password manager; JetKVM Cloud 2FA.~~ Done.
-- ~~Switch HA's VM to a portable CPU type, with its next update.~~ Done.
-- **A restore test:** last night's HA backup from B2, and a VM backup from the NAS to a spare ID.
+- **[The host swap](runbooks/host-swap.md)** (Dec 12, 2026): the NUC 15 is the weekend home's Proxmox host. The NUC 7 went to the main home the same day, to be wiped and reused.
+- **[Homebridge retired](automation/apple-home.md):** Hue goes into Apple Home directly over Matter, the rest through Home Assistant's HomeKit Bridge. The HomePods are in Home Assistant as media players.
+- **[Radio](extras/radio.md):** the freed Pis became an ADS-B receiver and an APRS iGate, ahead of DNS. Both feed InfluxDB and a Radio dashboard in [Grafana](data/grafana.md).
+- **A Lights dashboard** in Grafana: every light by room, colored by brightness.
 
-## 2. At the main home
+## 1. At the main home: the NUC 7
 
-- ~~Build the NUC 15 and install Proxmox.~~ Done.
-- Rack and network: mount the rack, reserve addresses, move the weather hub, wire the UPS.
+1. Decide how it connects until the office has Ethernet (Proxmox can't bridge Wi-Fi).
+2. RAM to 32 GB, wipe it, Proxmox and the HA VM, onboard.
+3. [Tailscale](platform/remote-access.md), B2 backups, Proxmox backups to the [weekend home](houses/weekend-house.md)'s NAS, the UPS.
+4. Integrations.
+5. History in [Grafana](data/grafana.md) (before alerts: the "watch each other" alerts need it).
+6. Alerts and monitoring.
+7. Rack parts (switch, patch panel, power strip, **2U UPS with USB**) and leak sensors as they arrive.
 
-## 3. Next weekend-house visit
+## 2. From anywhere
 
-1. ~~**[The host swap](runbooks/host-swap.md)**~~: done Dec 12, 2026. The NUC 15 is the weekend home's Proxmox host; the NUC 7 goes to the main home to be wiped.
-2. [Apple Home](automation/apple-home.md) cleanup: Hue directly into Apple Home, the HomeKit Bridge codes, re-assign scenes and automations, then **retire Homebridge**.
-3. Flash the two DNS Pis.
+- Dashboard placeholders filled with real entities.
+- Ping checks for the radio Pis.
+- Remaining phone alerts as devices land in HA; the power station's integration.
+- Write down the host-failure plan; a quarterly restore reminder, starting with a restore test.
+
+## 3. Next weekend-home visit
+
+1. The Apple TVs into Home Assistant (each shows a PIN on its screen).
+2. DNS: another Pi power supply, flash the two DNS Pis, AdGuard on both, Portainer, point the router at them, the unplug test. Until then the router uses the ISP's DNS.
+3. Radio antennas: coax for the 1090/978 MHz antenna, a 2 m antenna for APRS.
 4. Device swaps for parts already there: Eve plugs, Tapo switches, WiiMs, Govee path lights, lock batteries.
 5. Cable labels.
 
 If time runs short, 1 and 2 matter most.
 
-## 4. The week after, from anywhere
+## 4. Later, any order
 
-- Watch the new host for a week.
-- DNS: AdGuard on both Pis, Portainer, point the router at them, the unplug test.
-- Remaining phone alerts as devices land in HA; the power station's integration.
-- Dashboard placeholders filled with real entities.
-- Write down the host-failure plan; a quarterly restore reminder.
-
-## 5. At the main home, once the NUC 7 is there
-
-1. Wipe it; Proxmox and the HA VM; onboard.
-2. [Tailscale](platform/remote-access.md), B2 backups, Proxmox backups to the [weekend home](houses/weekend-house.md)'s NAS, the UPS.
-3. Integrations.
-4. History in [Grafana](data/grafana.md) (before alerts: the "watch each other" alerts need it).
-5. Alerts and monitoring.
-6. Leak sensors.
-
-## 6. Later, any order
-
-- **Drive health (Scrutiny):** soon after the swap, since the new host has one SSD.
+- **Drive health (Scrutiny):** soon, since the new host has one SSD.
 - **A second SSD** to mirror the new host's ZFS pool.
-- **Radio:** [ADS-B](extras/radio.md), APRS and 433 MHz, once antennas and coax are in.
+- **More radio:** 433 MHz sensors, 978 MHz UAT, HF spotting.
 - **Energy:** the Emporia, once an electrician fits the clamps.
 - HTTPS names, Homepage, logs, local AI, dropping Nabu Casa.
 - **The [digest](data/digests.md) seeing compute:** the web apps' slow queries, and the weekly digest's anomaly flags in the daily one if they prove useful.

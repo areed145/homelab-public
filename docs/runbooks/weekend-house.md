@@ -105,9 +105,8 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 
 | Device | Into Home Assistant | Into Apple Home |
 | --- | --- | --- |
-| Hue Bridge | Philips Hue (local) | Direct: pair the bridge |
+| Hue Bridge | Philips Hue (local) | Direct: the Hue app's Matter link (Settings → Smart home → Apple Home) |
 | Rachio 3 | Rachio (needs Nabu Casa for webhooks) | Already direct; drop the Homebridge copy |
-| Rachio hose timer | Rachio | HomeKit Bridge |
 | Tempest | WeatherFlow (local) + a [cloud cross-check](../data/weather.md) | HomeKit Bridge |
 | Abode | Abode | Already direct |
 | Yale lock | Leave out | Already direct |
@@ -119,17 +118,19 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 
 - [x] **Basics:** the Matter Server add-on. HACS refuses to install on HA 2026.11+; it's replaced by the built-in **Settings → Marketplace**. In the HA iPhone app, open Thread credentials in the app settings, sync, then *Transfer to Home Assistant* so HA uses Apple's Thread network.
 - [x] Integrations added remotely, one at a time.
-- [ ] **On site, with your iPhone on the home Wi-Fi** (about 45 minutes; Apple Home only adds accessories from an iPhone on the same network, not over Tailscale):
+- [x] **On site, with your iPhone on the home Wi-Fi** *(Dec 12, 2026: Hue in Apple Home over Matter, Homebridge removed and its Pi shut down; the Controller restore was skipped, scenes rebuilt by hand)* (about 45 minutes; Apple Home only adds accessories from an iPhone on the same network, not over Tailscale):
     1. Hue in HA: the discovered bridge → Configure → press the link button.
-    2. Hue in Apple Home: + → Add Accessory → scan the code under the bridge.
+    2. Hue in Apple Home: the Hue app → Settings → Smart home → Apple Home (Matter). The old HomeKit label code no longer works.
     3. HomeKit Bridge: in the HA app → Notifications, scan each "HomeKit Pairing" QR (one bridge for everything plus one per camera). The codes are not in Git; they reappear after every restart until paired.
     4. Controller → the Phase 1 backup → *Assign Accessories* → map old Homebridge items to the new ones → *Restore Home*; take a fresh backup.
     5. Disable the Homebridge plugins, remove the Homebridge bridge from the Home app, shut the Pi down.
+- [x] **HomePods into HA** *(Dec 12, 2026)*: accept the discovered Apple TV integration entries (no PIN); each HomePod becomes a media player.
+- [ ] **Apple TVs into HA** (in person): each shows a PIN on its TV.
 - [ ] **Phone alerts** as devices land in HA: garage left open, lock, Matter device offline.
 
 ## Phase 7: DNS, monitoring and alerts
 
-*Two Pis become `dns1` and `dns2`; every failure lands as a GitHub issue that your phone gets a push for.* Details: [Alerts](../platform/alerts.md).
+*Two Pis become `dns1` and `dns2` (the first two spare Pis went to [radio](../extras/radio.md); DNS waits for another power supply, and the router stays on the ISP's DNS until both exist); every failure lands as a GitHub issue that your phone gets a push for.* Details: [Alerts](../platform/alerts.md).
 
 - [ ] **Flash** two Pis with Raspberry Pi OS Lite (64-bit): hostname, your user, SSH key. Reserve both IPs. Keep a spare Pi with a fresh SD card.
 - [ ] **Install** Docker, clone the repo to `/opt/homelab`, `docker compose up -d` that Pi's stack (AdGuard Home on both; Homepage on dns2).
@@ -207,7 +208,7 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 | 15 | Frigate NVR | Not planned (eufy's event pictures are enough) |
 | 16 | Logs in Grafana (Loki + Alloy) | Not started |
 | 17 | Drive health (Scrutiny) | Soon after the host swap |
-| 18 | [Radio: ADS-B, APRS, 433 MHz](../extras/radio.md) | Parts mostly bought |
+| 18 | [Radio: ADS-B, APRS, 433 MHz](../extras/radio.md) | ADS-B and APRS running (Dec 12, 2026); antennas and 433 MHz to come |
 | 19 | Local AI on the Mac mini (Ollama) | When a use appears |
 | 20 | [Web apps at home instead of a paid host](../platform/public-access.md) | Done |
 | 21 | Drop Nabu Casa, use the HA app over Tailscale | Later |
