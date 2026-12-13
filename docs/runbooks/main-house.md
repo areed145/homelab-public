@@ -109,7 +109,7 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 - [ ] **Phone alerts:** water leak (critical), freezing outside, a person at the shed at night.
 - [x] *(Dec 13)* **GitHub alerts** with this house's label: stale backup, device offline for an hour.
 - [x] *(Dec 13: the internet, the eero, the Proxmox host and the weather hub; the Beacons and camera once their addresses are reserved)* **Device status:** Ping checks, a phone push after 5 minutes down, and status sensors Grafana reads.
-- [ ] **Speed test:** the eero's own test every 6 hours, once the eero integration is signed in (ready in `packages_available/`).
+- [x] *(Dec 13)* **Speed test:** the eero's own test every 6 hours. The eero account holds both homes' networks: only this home's was added here.
 - [x] *(Dec 13)* **Weather cross-check** against the Tempest cloud, as at the weekend home.
 - [x] *(Dec 13)* **The other house watches this one:** unpause Grafana's "main home HA stopped sending data" rule once history is flowing. The weekend home's HA also follows this house's two Tailscale nodes through its Tailscale integration and opens an issue after 10 minutes off the tailnet.
 - [x] *(Dec 13: the first test found this house's GitHub token and its InfluxDB write header wrong, so its alerts and room names had never gone through; both replaced, and the test issue opened)* **Check the alert path end to end:** send Proxmox's test notification and see the issue open. Worth doing after any token change.

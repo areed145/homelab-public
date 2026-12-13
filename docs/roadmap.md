@@ -13,7 +13,7 @@ What's next, in order, across both homes. The runbooks ([weekend home](runbooks/
 - **History and watching each other:** the main home's HA writes to InfluxDB at the weekend home, GitHub alerts are on, and each house now watches the other.
 - **[Two homes in the entity service](data/entities.md):** every thing has a house (weekend, main or shared), the main home's Proxmox metrics go to a bucket of their own, and Grafana's Device map and Device page have a House choice.
 - **The main home in Grafana like the weekend home** (Dec 13, 2026): a House dropdown on Weather, Climate and Home Assistant switches them between the homes, and the main home's rooms are named from its Home Assistant Areas. Its HA now sends the same health numbers as the weekend home's (database size, unavailable entities, automation runs, the coldest room), and records each successful VM backup reported by its Proxmox host. The Homelab dashboard has a live main-home row, and a cold-room alert covers both homes. The weekend home now follows the main home's two Tailscale nodes too, and the main home's history gets the same forever hourly rollup.
-- **The main home's housekeeping matches the weekend home's** (Dec 13, 2026): its Proxmox configs are recorded nightly into Git, a merged HA config change deploys itself within seconds, Ping checks push to the phone after 5 minutes down, HA has a home dashboard like the weekend home's, the sprinklers are in HA, and the weather cross-check is on.
+- **The main home's housekeeping matches the weekend home's** (Dec 13, 2026): its Proxmox configs are recorded nightly into Git, a merged HA config change deploys itself within seconds, Ping checks push to the phone after 5 minutes down, HA has a home dashboard like the weekend home's, the sprinklers are in HA, and the weather cross-check and the eero speed test are on.
 - **A second eero Beacon** at the main home, for the eave lights' Wi-Fi.
 - **The [digest](data/digests.md)** knows the owner's own truck, and tells a visitor at the front door from someone walking through the side gap.
 - **The site's [ADS-B page](extras/radio.md)** can hide overflights.
@@ -23,7 +23,7 @@ What's next, in order, across both homes. The runbooks ([weekend home](runbooks/
 1. The companion app (and its Thread credentials sync) and a BIOS check.
 2. The UPS once it's bought.
 3. **Waiting, by choice:** the TVs, the shed camera check, the Govee eave lights and the leak sensors.
-4. The eero speed test (the eero sign-in); Ping checks for the Beacons and camera, and phone alerts, as those devices land; then the outage tests both ways.
+4. Ping checks for the Beacons and camera, and phone alerts, as those devices land; then the outage tests both ways.
 5. Rack parts (switch, patch panel, power strip, **2U UPS with USB**), Ethernet to the office, then the NUC onto its shelf.
 
 ## 2. From anywhere
