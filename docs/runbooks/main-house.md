@@ -57,6 +57,7 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 - [x] **HA VM** with the same script as the weekend home (VM 100: 2 cores, 6 GB, 32 GB). Reserve its MAC's address. *(Snag: the addresses planned for the host and HA sat inside the eero's DHCP pool, and a phone already had one. Reserve them **before** the reset, or pick addresses outside the pool.)*
 - [x] **Onboard:** owner account (**you type the password**), location. Skip Home Assistant Cloud. 2FA on.
 - [ ] **Companion app:** add this server; sync Thread credentials so HA uses the Apple TV's Thread network.
+- [x] *(Dec 13)* **A home dashboard** like the weekend home's: climate, weather, the shed camera, the TV and HomePod, the sprinkler zones and homelab status. A copy lives in the `ha-config` repo.
 - [x] **Config into Git:** Studio Code Server, a deploy key with write access to this house's `ha-config` repo only. Ignore `custom_components/`, `.cache/` and the run lock.
 
 ## Phase 4: Remote access and backups
@@ -67,6 +68,8 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 - [x] **B2:** a separate private bucket and app key; add HA's [Backblaze B2](../platform/backups.md) integration; automatic daily backups to B2 and local disk, keep 7. Save the encryption key. Run one now and check it appears. If you run HA's "Set up backups" wizard afterward, it resets retention to 3 and turns B2 off, so check both again. *(Dec 13: done. The weekend home's bucket turned out to be public; it was made private the same day.)*
 - [x] **Proxmox backups to the other house's NAS:** a `main` folder inside the `proxmox` share; nightly at 03:30 (not 02:30, so it doesn't collide), 7 daily + 4 weekly, over Tailscale. The policy only allows SMB to the NAS. *(Dec 13: the first backup took 1½ minutes. The weekend home's own backups moved into a folder of their own the same day, so the two houses sit side by side.)*
 - [x] *(Dec 13)* **Proxmox alerts:** the same webhook as the weekend home, pointed at this HA, with each notification's severity added: a failure opens an issue, a successful backup records its time for Grafana, and HA opens an issue if no backup has succeeded in 26 hours.
+- [x] *(Dec 13)* **Nightly config record:** the Proxmox host copies its configs (VMs, storage, backup job, firewall) into its own folder of the homelab repo every night, so a rebuild can see exactly what was set. The repo key on the host needs write access for this.
+- [x] *(Dec 13)* **Push-to-deploy for the HA config:** a GitHub runner on the Proxmox host, allowed to run only one command: post to HA's local-only deploy webhook. HA then starts the Git pull add-on (its own read-only deploy key), which pulls, checks the config, and restarts only if the check passes. As at the weekend home, so a merged change is live within seconds.
 - [ ] **UPS** (USB): NUT on the NUC, HA's NUT integration, a "UPS on battery" alert.
 
 ## Phase 5: Integrations
@@ -82,7 +85,7 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 | Apple TV, HomePod mini | Apple TV (media status) | Unchanged |
 | Eve Water Guards | Matter, shared from Apple Home | Direct |
 | ecobee + sensors | ecobee (cloud). The account also holds the other house's thermostats: disable those devices here | Unchanged |
-| Rachio | Optional (needs Nabu Casa) | Unchanged |
+| Rachio | Rachio integration with the account's API key (cloud polling; Nabu Casa only adds instant updates). The account also holds the other house's controllers: disabled here, and this one is disabled there | Unchanged |
 | A monitored ADT alarm | None: no working integration for ADT Command; it stays its own system | Not supported |
 
 - [x] **Matter Server** add-on; custom integrations from the built-in Marketplace.
@@ -105,8 +108,9 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 
 - [ ] **Phone alerts:** water leak (critical), freezing outside, a person at the shed at night.
 - [x] *(Dec 13)* **GitHub alerts** with this house's label: stale backup, device offline for an hour.
-- [ ] **Device status:** Ping checks for the eero, both Beacons, weather hub, camera and the internet; push after 5 minutes down.
-- [ ] **Weather cross-check** against the Tempest cloud, as at the weekend home.
+- [x] *(Dec 13: the internet, the eero, the Proxmox host and the weather hub; the Beacons and camera once their addresses are reserved)* **Device status:** Ping checks, a phone push after 5 minutes down, and status sensors Grafana reads.
+- [ ] **Speed test:** the eero's own test every 6 hours, once the eero integration is signed in (ready in `packages_available/`).
+- [ ] **Weather cross-check** against the Tempest cloud, as at the weekend home (ready; waits on a Tempest access token).
 - [x] *(Dec 13)* **The other house watches this one:** unpause Grafana's "main home HA stopped sending data" rule once history is flowing. The weekend home's HA also follows this house's two Tailscale nodes through its Tailscale integration and opens an issue after 10 minutes off the tailnet.
 - [x] *(Dec 13: the first test found this house's GitHub token and its InfluxDB write header wrong, so its alerts and room names had never gone through; both replaced, and the test issue opened)* **Check the alert path end to end:** send Proxmox's test notification and see the issue open. Worth doing after any token change.
 - [ ] **Test:** shut the HA VM down for an hour; Grafana should open an issue.
