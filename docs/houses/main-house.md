@@ -21,7 +21,7 @@ block-beta
   columns 4
   u1["1U · 12-port patch panel"]:4
   u2["1U · 8–16-port unmanaged switch"]:4
-  s1["Shelf · ISP gateway<br/>bridge mode, if moved here"]:2 s2["eero Pro<br/>if moved here"]:2
+  s1["Shelf · ISP gateway<br/>bridge mode, if moved here"]:2 s2["eero Max 7<br/>if moved here"]:2
   s3["Shelf · NUC 7<br/>Proxmox · Home Assistant VM"]:2 s4["Tempest hub<br/>Wi-Fi only"]:2
   u3["1U · Power strip"]:4
   free["Free · room to grow (~3–5U)"]:4
@@ -58,7 +58,7 @@ The weather hub is Wi-Fi only, so in the rack it just needs power and a good sig
 
 | Kind | Devices |
 | --- | --- |
-| Network | eero Pro (router) + two eero Beacons (one added Dec 13, 2026 for the outdoor lights' Wi-Fi) |
+| Network | eero Max 7 (router) + one eero Beacon (for the outdoor lights' Wi-Fi) |
 | Climate | ecobee thermostat + 3 room sensors |
 | Water | Rachio 3 (8 zones); 3 Eve Water Guards planned (attic water heater, washer, kitchen sink) |
 | Media | TCL Roku TV, Roku Streambar Pro, outdoor TV with a Roku Soundbar |

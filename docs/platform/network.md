@@ -35,8 +35,8 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-  gw["ISP gateway<br/>bridge mode"] --> eero["eero Pro<br/>router"]
-  eero -. mesh .- b["eero Beacon ×2"]
+  gw["ISP gateway<br/>bridge mode"] --> eero["eero Max 7<br/>router"]
+  eero -. mesh .- b["eero Beacon"]
   eero -->|"Ethernet · beside the eero for now"| nuc["NUC 7 · Proxmox<br/>since Dec 13, 2026"] --> ha["HA VM<br/>+ Tailscale add-on"]
   eero -.-> sw["rack switch<br/>planned"] -.-> nuc
   ha -. "subnet router" .-> ts["Tailscale"]
