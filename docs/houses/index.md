@@ -20,7 +20,7 @@ The full setup spans two homes: a **[weekend home](weekend-house.md)** that is t
 | **Everyday control** | [Apple Home](../automation/apple-home.md) (Hue direct, HA's HomeKit Bridge for the rest) | Apple Home, unchanged |
 | **Storage** | 2-bay NAS, nightly backups, copied to B2 | Backs up to B2, and to the weekend home's NAS over [Tailscale](../platform/remote-access.md) |
 | **Data** | [InfluxDB](../data/grafana.md) and Grafana for both homes | Sends history to the weekend home |
-| **Network** | Fiber in bridge mode, [eero](../platform/network.md) Max 7 + eero Pro 6 mesh | Fiber gateway in bridge mode, eero Pro + Beacon |
+| **Network** | Fiber in bridge mode, [eero](../platform/network.md) Max 7 + eero Pro 6 mesh | Fiber gateway in bridge mode, eero Pro + two Beacons |
 | **Accessories** | ~86 in Apple Home | ~19 in Apple Home |
 
 **Why one hub:** InfluxDB, Grafana, the NAS and the web apps need a real box and storage; running them twice is twice the work. The main home only needs enough local brains to keep alerting and recording when the internet between the houses is down, so its Home Assistant buffers and catches up.
