@@ -92,7 +92,7 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 - [x] *(Dec 13)* **Weather station, camera, Apple TV, HomePod and ecobee** are in HA. The shared eufy and ecobee accounts also bring the other house's devices: they're disabled here and prefixed with that house's name.
 - [ ] **TVs** *(waiting)*: both Rokus answer but refuse HA until "Control by mobile apps" is set to Enabled on each; the outdoor soundbar didn't answer.
 - [ ] **Shed camera check** *(waiting)*: it's in HA; reserve its address and check it stays on Wi-Fi.
-- [ ] *(waiting; a second eero Beacon went in on Dec 13 to give them a stronger signal)* **Eave lights:** Govee app first (firmware), then Apple Home with the Matter code, share to HA. Sunset-on, set-time-off in Apple Home.
+- [ ] *(waiting; the eero Beacon is placed to give them a stronger signal)* **Eave lights:** Govee app first (firmware), then Apple Home with the Matter code, share to HA. Sunset-on, set-time-off in Apple Home.
 
 ## Phase 6: Leak sensors
 
@@ -108,7 +108,7 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 
 - [ ] **Phone alerts:** water leak (critical), freezing outside, a person at the shed at night.
 - [x] *(Dec 13)* **GitHub alerts** with this house's label: stale backup, device offline for an hour.
-- [x] *(Dec 13: the internet, the eero, the Proxmox host and the weather hub; the Beacons and camera once their addresses are reserved)* **Device status:** Ping checks, a phone push after 5 minutes down, and status sensors Grafana reads.
+- [x] *(Dec 13: the internet, the eero, the Beacon, the Proxmox host and the weather hub; the camera once its address is reserved)* **Device status:** Ping checks, a phone push after 5 minutes down, and status sensors Grafana reads.
 - [x] *(Dec 13)* **Speed test:** the eero's own test every 6 hours. The eero account holds both homes' networks: only this home's was added here.
 - [x] *(Dec 13)* **Weather cross-check** against the Tempest cloud, as at the weekend home.
 - [x] *(Dec 13)* **The other house watches this one:** unpause Grafana's "main home HA stopped sending data" rule once history is flowing. The weekend home's HA also follows this house's two Tailscale nodes through its Tailscale integration and opens an issue after 10 minutes off the tailnet.

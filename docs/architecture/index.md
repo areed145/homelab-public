@@ -118,8 +118,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  gw["ISP fiber gateway<br/>bridge mode, Wi-Fi off"]:::net --> eero["eero Pro<br/>router"]:::net
-  eero -. mesh .- beacon["eero Beacon ×2"]:::net
+  gw["ISP fiber gateway<br/>bridge mode, Wi-Fi off"]:::net --> eero["eero Max 7<br/>router"]:::net
+  eero -. mesh .- beacon["eero Beacon"]:::net
   eero -->|"Ethernet, for now"| nuc["NUC 7 · Proxmox<br/>since Dec 13, 2026"]:::compute
   eero -.-> sw["Small switch<br/>12U rack · planned"]:::optional
   sw -.-> nuc
