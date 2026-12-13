@@ -89,7 +89,6 @@ Pictures come from the makers' sites and are there to show what each thing looks
 | Qty | Item | Why | Price |
 | --- | --- | --- | --- |
 | 1 | ![](assets/products/ratgdo32.jpg){ .bom-thumb loading=lazy } [ratgdo32](https://paulwieland.github.io/ratgdo) (ESPHome) | Replaces MyQ; check the opener isn't Security+ 3.0 first | ~$68 |
-| 1 | :material-battery:{ .bom-icon } Yale lock batteries | | ~$10 |
 | 1 | ![](assets/products/tapo-p400m.jpg){ .bom-thumb loading=lazy } Tapo P400M outdoor plug (optional) | Replaces a Meross outdoor plug | ~$29 |
 | 1 | :material-harddisk:{ .bom-icon } 1 TB M.2 **2242** NVMe (optional) | Mirror the NUC 15's ZFS disk | ~$230 |
 | 1 | ![](assets/products/crucial-ddr5.jpg){ .bom-thumb loading=lazy } Second 32 GB DDR5 SO-DIMM (optional) | 64 GB, once prices ease | |

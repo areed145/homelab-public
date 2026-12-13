@@ -182,7 +182,7 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 - [ ] **C. AirPort Express and Belkin → WiiM Mini.** Same amp or speakers; set up in the WiiM app; add to Apple Home under More options. HA finds them via LinkPlay.
 - [ ] **D. Outdoor plug (optional).** Tapo P400M, paired like A.
 - [ ] **E. Garage: ratgdo replaces MyQ.** Check the opener's *Learn* button first: yellow is Security+ 2.0, purple/red/orange is 1.0 (both fine); "3.0" isn't supported. Flash ESPHome from the ratgdo web installer, wire it per its guide, adopt it in HA. The HomeKit Bridge already lists the cover, so it appears in Apple Home after a restart. Unplug MyQ.
-- [ ] **F. Small fixes:** lock batteries, re-pair a sensor reading N/A, clear a hose timer warning.
+- [ ] **F. Small fixes:** lock batteries (done Dec 13), re-pair a sensor reading N/A, clear a hose timer warning.
 - [ ] **G. Govee pathway lights.** Govee app first (firmware), then Apple Home with the Matter code; sunset on, set time off. Color scenes stay in the Govee app.
 
 ## Phase 10: InfluxDB and Grafana

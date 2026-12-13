@@ -31,7 +31,7 @@ What's next, in order, across both homes. The runbooks ([weekend home](runbooks/
 1. The Apple TVs into Home Assistant (each shows a PIN on its screen).
 2. DNS: plug the Pis into the 6-port USB charger (ordered Dec 13), flash the two DNS Pis, AdGuard on both, Portainer, point the router at them, the unplug test. Until then the router uses the ISP's DNS.
 3. Radio antennas (all ordered Dec 13): connect the 1090/978 MHz antenna when its coax arrives Dec 15; the 2 m antenna for APRS arrives Dec 17, its pigtail around Jan 1.
-4. Device swaps for parts already there: Eve plugs, Tapo switches, WiiMs, Govee path lights, lock batteries.
+4. Device swaps for parts already there: Eve plugs, Tapo switches, WiiMs, Govee path lights (the lock batteries were replaced Dec 13).
 5. Cable labels.
 
 If time runs short, 1 and 2 matter most.
