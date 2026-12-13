@@ -50,6 +50,7 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 
 *Done Dec 13, 2026. The NUC 7 came from the weekend home on Dec 12. There was no monitor here, so instead of a USB install it was **reset in place** over its own web shell: a script that refuses to run on any other CPU deleted the old guests and the copies of keys the new host now uses (on this disk only, never in GitHub or Tailscale), then renamed it and gave it this house's address. It kept LVM rather than ZFS; the scripts handle either. The USB route below is still the clean way.*
 
+- [x] **RAM to 32 GB:** a second 16 GB DDR4 SO-DIMM in the empty slot.
 - [x] *(reset in place instead, Dec 13)* **Wipe and install** Proxmox VE 9 from USB: **ZFS (RAID0)** on the whole SSD. This erases the old host's guests, tokens and keys, which is the point. Static address, root password (**you type it**).
 - [ ] **BIOS:** *After Power Failure* still **Power On**, VT-x and VT-d on.
 - [x] **Tune** with the post-install script; **repo on the host** with a new read-only deploy key.
