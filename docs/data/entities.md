@@ -49,11 +49,13 @@ flowchart LR
   UI["Web UI<br/>join, split, link, rename"]:::user -- "saves" --> LIVE["Live model.yaml<br/>on the service"]:::svc
   LIVE -- "re-resolve now" --> R["Resolved graph"]:::svc
   LIVE -- "hourly GitHub Action<br/>on the self-hosted runner" --> GIT["model.yaml<br/>in the repo"]:::gh
-  GIT -- "seeds a fresh install" --> LIVE
+  GIT -- "seeds a fresh install;<br/>a merged change applies on deploy" --> LIVE
   classDef user fill:#eceff1,stroke:#546e7a,color:#263238
   classDef svc fill:#fff9c4,stroke:#f57f17,color:#5d4037
   classDef gh fill:#e0e0e0,stroke:#24292f,color:#24292f
 ```
+
+A change merged in Git goes live on the next deploy, as long as nobody has edited the model in the UI since the last hourly sync. Device references by name are pinned to Home Assistant's device IDs on the next run, so renaming a device in HA can't break the model.
 
 The model is small and readable. A trimmed example:
 
