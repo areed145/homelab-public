@@ -72,11 +72,11 @@ flowchart LR
   sw --> eufy["eufy HomeBase 3 · 4 cameras"]:::hub
   eero -.- abode["Abode alarm"]:::hub
   eero -. Wi-Fi .- tempest["Tempest hub"]:::hub
-  eero -.- rachio["Rachio 3 + hose timer"]:::hub
+  eero -.- rachio["Rachio 3"]:::hub
   solix["Anker SOLIX"]:::power --> ups["CyberPower 2U UPS"]:::power
   ups -. "USB · NUT" .-> nuc
   pis -.-> dns["dns1 · dns2<br/>AdGuard Home"]:::optional
-  pis -.-> radio["radio1 ADS-B<br/>radio2 APRS"]:::optional
+  pis --> radio["radio1 ADS-B<br/>radio2 APRS iGate"]:::compute
 
   classDef net fill:#bbdefb,stroke:#0d47a1,color:#0d47a1
   classDef compute fill:#d1c4e9,stroke:#4527a0,color:#311b92
@@ -108,7 +108,7 @@ flowchart LR
   classDef apple fill:#eceff1,stroke:#546e7a,color:#263238
 ```
 
-**Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7, replaced by the NUC 15 on Dec 12, 2026, moves to the [main home](../houses/main-house.md); Homebridge is retired; two Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ; the leftover Pis become radio receivers.
+**Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7, replaced by the NUC 15 on Dec 12, 2026, is being set up at the [main home](../houses/main-house.md); two more Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ. Homebridge is already retired, and two Pis are already [radio](../extras/radio.md) receivers.
 
 ## Main home: planned
 
@@ -239,7 +239,7 @@ flowchart TB
   wha["Weekend HA"] -->|"every state change"| b1[("homeassistant bucket")]
   mha["Main HA"] -->|"over Tailscale"| b3[("main-house bucket")]
   pve["Proxmox metric server"] --> b2[("proxmox bucket")]
-  radio["Telegraf (ADS-B)<br/>aprs2influx"] -.-> b4[("adsb · aprs buckets")]
+  radio["Telegraf (ADS-B)<br/>aprs2influx"] --> b4[("adsb · aprs buckets")]
   ent["Entity service"] --> b1
   b1 -->|"hourly downsample task"| b1h[("homeassistant_1h")]
   b1 & b1h & b2 & b3 & b4 --> graf["Grafana"]
