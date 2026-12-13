@@ -67,7 +67,7 @@ That means a broken dashboard is fixed with `git revert`, and a rebuilt Grafana 
 | `homeassistant_1h`, `main_1h` | Two hourly downsampling tasks, one per home | Hourly mean and max kept forever, after the raw data ages out at 400 days; long-range charts stay fast |
 | `proxmox` | The weekend home's Proxmox metric server | Per-guest CPU, memory, disk, network |
 | `proxmox_main` | The main home's Proxmox metric server, over Tailscale | Since Dec 13, 2026. Its own bucket because both houses have a VM called `homeassistant` |
-| `main` | [Main home](../houses/main-house.md) HA, over [Tailscale](../platform/remote-access.md) | Live since Dec 13, 2026; same schema as `homeassistant`, tagged with the house. Two small HA packages also write each entity's Area (`ha_area`) and the device registry (`ha_device`) here, as the weekend home's do |
+| `main` | [Main home](../houses/main-house.md) HA, over [Tailscale](../platform/remote-access.md) | Live since Dec 13, 2026; same schema as `homeassistant`, tagged with the house. Two small HA packages also write each entity's Area and floor (`ha_area`) and the device registry (`ha_device`) here, as the weekend home's do |
 | `adsb`, `aprs` | Telegraf and a small Python logger on the radio Pis | Live since Dec 12, 2026 |
 
 **Tokens:** one write token per writer, one read token for Grafana, and a separate **read-only** token for the [digest](digests.md). A setup script creates all of them and writes each straight into the service that uses it, without printing it. InfluxDB can't add a bucket to an existing token, so adding a bucket means a new Grafana read token: a small script makes it, restarts Grafana and deletes the old one.
