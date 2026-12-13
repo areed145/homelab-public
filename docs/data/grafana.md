@@ -95,7 +95,7 @@ Each shows both homes where both have the data. **Weather, Climate and Home Assi
 | **Live** | Every sensor's current state and when it changed, by room |
 | **Device** | Everything about one thing (from the [entity service](entities.md)): maker, model, room, house, status, neighbors, every entity's history. A main-home thing reads that house's buckets |
 | **Device map** | Every thing as a network graph, colored by connection, integration, room, status or house. A House choice shows both homes or one home plus the shared things (Dec 13, 2026) |
-| **Topology** | A live map of every system at both homes, colored by up/down, each home in its own labeled container with shared services outside both. The main home's network, Proxmox host, HA and weather hub run along the bottom (Dec 13, 2026) |
+| **Topology** | A live map of every system at both homes, colored by up/down, each home in its own labeled container with shared services outside both. The main home's network, Proxmox host, HA, weather hub and sprinkler controller run along the bottom (Dec 13, 2026) |
 | **Homelab** | Proxmox, HA and backups; the NAS (space, CPU, memory, temperature); the web apps; the main home's HA and internet (as the weekend home's Tailscale integration sees them) and its HA and VM backups |
 | **Internet** | The router's own speed test every 6 hours, ping and outages |
 | **Home Assistant** | HA's own health: load, database, automations, unavailable devices. One home at a time (House dropdown) |
@@ -133,7 +133,7 @@ These use **sample data**: the layouts are the real dashboards, the numbers are 
 
 === "Topology"
 
-    A live map of every system, colored by up, pending or down. The boxes and links come from the [entity service](entities.md); each box's color comes from a Home Assistant status sensor. Since Dec 13, 2026 the map also draws the main home along the bottom, colored from that home's own status sensors in its InfluxDB bucket. Each home's boxes sit in a dashed, labeled container; shared services (the internet, Tailscale, cloud backup, the public sites) sit outside both. Both homes show hubs and infrastructure only, not cameras or sprinklers. The sample picture shows only the weekend home.
+    A live map of every system, colored by up, pending or down. The boxes and links come from the [entity service](entities.md); each box's color comes from a Home Assistant status sensor. Since Dec 13, 2026 the map also draws the main home along the bottom, colored from that home's own status sensors in its InfluxDB bucket. Each home's boxes sit in a dashed, labeled container; shared services (the internet, Tailscale, cloud backup, the public sites) sit outside both. Both homes show hubs, infrastructure and their sprinkler controllers, not cameras. The sample picture shows only the weekend home.
 
     ![Topology dashboard](../assets/grafana/topology.png){ loading=lazy }
 
