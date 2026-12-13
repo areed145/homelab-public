@@ -27,7 +27,7 @@ flowchart TB
     wapple["Apple Home<br/>HomePods · Apple TVs"]:::apple
     influx["InfluxDB<br/>HA and Proxmox buckets per home · radio"]:::compute
     ent["Entity service<br/>things at both homes"]:::compute
-    graf["Grafana<br/>one set of dashboards, both homes<br/>House filter"]:::compute
+    graf["Grafana<br/>one set of dashboards, both homes<br/>House choice · rooms from HA Areas"]:::compute
     web["Web container<br/>personal site · digest"]:::compute
     nas["NAS · Backrest"]:::storage
     pve --- wha
@@ -47,6 +47,7 @@ flowchart TB
   nas -->|encrypted| b2
   mha ==>|"history · InfluxDB port only"| influx
   mha -.->|"watches the weekend home"| influx
+  wha -.->|"watches the main home · Tailscale integration"| ts
   ent -.->|"reads HA · web port only"| mha
   cf -->|"outbound only"| web
   cf -->|"behind Access"| graf
@@ -201,9 +202,10 @@ flowchart LR
   scr["Scrutiny (planned)<br/>failing drive"] -->|webhook| ha
   graf["Grafana alert rules<br/>rack hot, room cold, slow internet,<br/>UPS load, NAS full"] -->|webhook| ha
   ha{"Home Assistant<br/>alert relay"} --> issue["GitHub issue<br/>labeled per home"]
-  hachecks["HA's own checks<br/>UPS on battery, no backup in 26 h"] --> ha
+  hachecks["HA's own checks<br/>UPS on battery, no HA or VM backup in 26 h"] --> ha
   graf2["Grafana: an HA stopped sending data"] -->|"GitHub direct<br/>(so HA can't hide its own outage)"| issue
   watch["Main home HA:<br/>weekend home unreachable 10 min"] -->|direct| issue
+  watch2["Weekend home HA:<br/>main home off Tailscale 10 min"] -->|direct| issue
 ```
 
 ## The daily digest
@@ -246,6 +248,7 @@ flowchart TB
   radio["Telegraf (ADS-B)<br/>aprs2influx"] --> b4[("adsb · aprs buckets")]
   ent["Entity service"] --> b1
   b1 -->|"hourly downsample task"| b1h[("homeassistant_1h")]
+  b3 -->|"hourly downsample task"| b3h[("main-house hourly")]
   b1 & b1h & b2 & b3 & b4 --> graf["Grafana"]
   b1 & b2 --> dig["Digest (read-only token)"]
 ```

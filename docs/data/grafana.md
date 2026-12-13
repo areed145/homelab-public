@@ -64,10 +64,10 @@ That means a broken dashboard is fixed with `git revert`, and a rebuilt Grafana 
 | Bucket | Written by | Notes |
 | --- | --- | --- |
 | `homeassistant` | [Weekend home](../houses/weekend-house.md) HA | Every state change, filtered by an include/exclude list |
-| `homeassistant_1h` | An hourly downsampling task | Long-range charts stay fast |
+| `homeassistant_1h`, `main_1h` | Two hourly downsampling tasks, one per home | Hourly mean and max kept forever, after the raw data ages out at 400 days; long-range charts stay fast |
 | `proxmox` | The weekend home's Proxmox metric server | Per-guest CPU, memory, disk, network |
 | `proxmox_main` | The main home's Proxmox metric server, over Tailscale | Since Dec 13, 2026. Its own bucket because both houses have a VM called `homeassistant` |
-| `main` | [Main home](../houses/main-house.md) HA, over [Tailscale](../platform/remote-access.md) | Live since Dec 13, 2026; same schema as `homeassistant`, tagged with the house |
+| `main` | [Main home](../houses/main-house.md) HA, over [Tailscale](../platform/remote-access.md) | Live since Dec 13, 2026; same schema as `homeassistant`, tagged with the house. Two small HA packages also write each entity's Area (`ha_area`) and the device registry (`ha_device`) here, as the weekend home's do |
 | `adsb`, `aprs` | Telegraf and a small Python logger on the radio Pis | Live since Dec 12, 2026 |
 
 **Tokens:** one write token per writer, one read token for Grafana, and a separate **read-only** token for the [digest](digests.md). A setup script creates all of them and writes each straight into the service that uses it, without printing it. InfluxDB can't add a bucket to an existing token, so adding a bucket means a new Grafana read token: a small script makes it, restarts Grafana and deletes the old one.
@@ -82,7 +82,7 @@ That means a broken dashboard is fixed with `git revert`, and a rebuilt Grafana 
 
 ## Dashboards
 
-Each shows both homes where both have the data.
+Each shows both homes where both have the data. **Weather, Climate and Home Assistant** have a House dropdown at the top that switches the same panels between the homes (Dec 13, 2026): two hidden variables follow it, the bucket and the weather station's serial, so one set of queries serves both. Rooms are named from each home's Home Assistant Areas, written to InfluxDB as a lookup, so no room names live in Grafana.
 
 | Dashboard | What |
 | --- | --- |
@@ -96,9 +96,9 @@ Each shows both homes where both have the data.
 | **Device** | Everything about one thing (from the [entity service](entities.md)): maker, model, room, house, status, neighbors, every entity's history. A main-home thing reads that house's buckets |
 | **Device map** | Every thing as a network graph, colored by connection, integration, room, status or house. A House choice shows both homes or one home plus the shared things (Dec 13, 2026) |
 | **Topology** | A live map of every system, colored by up/down |
-| **Homelab** | Proxmox, HA and backups; the NAS (space, CPU, memory, temperature); the web apps |
+| **Homelab** | Proxmox, HA and backups; the NAS (space, CPU, memory, temperature); the web apps; the main home's HA and internet (as the weekend home's Tailscale integration sees them) and its HA and VM backups |
 | **Internet** | The router's own speed test every 6 hours, ping and outages |
-| **Home Assistant** | HA's own health: load, database, automations, unavailable devices |
+| **Home Assistant** | HA's own health: load, database, automations, unavailable devices. One home at a time (House dropdown) |
 | **Media** | What's playing in each home |
 | **Lights** | Every light by room: dark when off, colored by brightness when on, history on hover; lights that aren't reporting are outlined |
 | **Radio** | Aircraft now, farthest and planes today; a live aircraft map with recent tracks; receiver coverage over the chosen time range as kriged contours; every APRS packet the iGate hears, mapped |

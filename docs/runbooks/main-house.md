@@ -8,7 +8,7 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 | --- | --- |
 | 1 Prep and Apple Home rebuild | From your phone |
 | 2 Rack and network | One session, ~2 hours |
-| 3 Proxmox and HA · 4 Remote access and backups · 5 Integrations | Mostly done Dec 13, 2026, in one session. Left: the BIOS check, the companion app, Proxmox alerts, the UPS, the TVs, the camera check and the eave lights |
+| 3 Proxmox and HA · 4 Remote access and backups · 5 Integrations | Mostly done Dec 13, 2026, in one session. Left: the BIOS check, the companion app, the UPS, the TVs, the camera check and the eave lights |
 | 6 Leak sensors | When they arrive (not started) |
 | 7 Alerts and monitoring | Started Dec 13: GitHub alerts on, the other house watches this one. The rest waits on the devices |
 | 8 History in Grafana | Done Dec 13, except the panels for devices not yet in HA and the outage test |
@@ -66,7 +66,7 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 - [x] **Check from cellular:** HA and Proxmox open.
 - [x] **B2:** a separate private bucket and app key; add HA's [Backblaze B2](../platform/backups.md) integration; automatic daily backups to B2 and local disk, keep 7. Save the encryption key. Run one now and check it appears. If you run HA's "Set up backups" wizard afterward, it resets retention to 3 and turns B2 off, so check both again. *(Dec 13: done. The weekend home's bucket turned out to be public; it was made private the same day.)*
 - [x] **Proxmox backups to the other house's NAS:** a `main` folder inside the `proxmox` share; nightly at 03:30 (not 02:30, so it doesn't collide), 7 daily + 4 weekly, over Tailscale. The policy only allows SMB to the NAS. *(Dec 13: the first backup took 1½ minutes. The weekend home's own backups moved into a folder of their own the same day, so the two houses sit side by side.)*
-- [ ] **Proxmox alerts:** the same webhook as the weekend home, pointed at this HA.
+- [x] *(Dec 13)* **Proxmox alerts:** the same webhook as the weekend home, pointed at this HA, with each notification's severity added: a failure opens an issue, a successful backup records its time for Grafana, and HA opens an issue if no backup has succeeded in 26 hours.
 - [ ] **UPS** (USB): NUT on the NUC, HA's NUT integration, a "UPS on battery" alert.
 
 ## Phase 5: Integrations
@@ -107,13 +107,14 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 - [x] *(Dec 13)* **GitHub alerts** with this house's label: stale backup, device offline for an hour.
 - [ ] **Device status:** Ping checks for the eero, both Beacons, weather hub, camera and the internet; push after 5 minutes down.
 - [ ] **Weather cross-check** against the Tempest cloud, as at the weekend home.
-- [x] *(Dec 13)* **The other house watches this one:** unpause Grafana's "main home HA stopped sending data" rule once history is flowing.
+- [x] *(Dec 13)* **The other house watches this one:** unpause Grafana's "main home HA stopped sending data" rule once history is flowing. The weekend home's HA also follows this house's two Tailscale nodes through its Tailscale integration and opens an issue after 10 minutes off the tailnet.
+- [x] *(Dec 13: the first test found this house's GitHub token and its InfluxDB write header wrong, so its alerts and room names had never gone through; both replaced, and the test issue opened)* **Check the alert path end to end:** send Proxmox's test notification and see the issue open. Worth doing after any token change.
 - [ ] **Test:** shut the HA VM down for an hour; Grafana should open an issue.
 
 ## Phase 8: History in Grafana
 
 - [x] **InfluxDB:** this house's bucket already exists at the weekend home; make a write token for it.
 - [x] **HA → InfluxDB** over Tailscale (the policy only allows the InfluxDB port), through HA's own Tailscale app. A filters package keeps the noise out and tags each point with the house.
-- [ ] *(weather, the camera and backups are live; leaks, rain and the TV wait on their devices)* **Dashboards:** this house appears inside the same dashboards, labeled: weather, outdoor temperature, leaks and rain, the camera, the TV, its HA, internet and backups.
+- [ ] *(weather, the camera, rooms, HA health and both backups are live; leaks, rain and the TV wait on their devices)* **Dashboards:** this house appears inside the same dashboards, labeled: weather, outdoor temperature, leaks and rain, the camera, the TV, its HA, internet and backups. Weather, Climate and Home Assistant have a House dropdown; rooms come from this house's HA Areas; a health package sends the same helper numbers as the weekend home's; an hourly rollup keeps this house's history forever.
 - [x] *(Dec 13)* **This house watches the other:** an HA package checks the weekend home's InfluxDB health endpoint. If it's unreachable for 10 minutes (internet or power out, host down), it opens an issue for the weekend home, which can't do that for itself.
 - [ ] **Test:** stop InfluxDB at the weekend home for 11 minutes; an issue should appear.

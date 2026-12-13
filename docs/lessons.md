@@ -51,6 +51,8 @@ The things that cost time, so they don't cost you any.
 - **Don't alert on a single speed test.** HA's speedtest swung 125–717 Mb/s on a healthy gigabit line. Use the router's own test and the median of the last three.
 - **One issue per alert,** commented on while it lasts, closed on resolve. Otherwise a flapping check buries you.
 - **The alert that says "HA is down" can't go through HA.** Give it its own path.
+- **Test every alert path end to end, once, after setting up a second house.** The main home's GitHub token and its InfluxDB write header were both quietly wrong for a day: HA logs a failed `rest_command` but nothing pages you, so stale-backup alerts and the room-name feed never arrived. Send the Proxmox test notification and check the issue opens; call each `rest_command` with a response and look for 2xx.
+- **The Tailscale integration only lists the devices it saw when it loaded.** Reload it after a new device joins the tailnet, or a check on that device has nothing to read.
 
 ## Cloudflare
 
