@@ -101,7 +101,7 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 
 - [ ] **Phone alerts:** water leak (critical), freezing outside, a person at the shed at night.
 - [ ] **GitHub alerts** with this house's label: stale backup, device offline for an hour.
-- [ ] **Device status:** Ping checks for the eero, Beacon, weather hub, camera and the internet; push after 5 minutes down.
+- [ ] **Device status:** Ping checks for the eero, both Beacons, weather hub, camera and the internet; push after 5 minutes down.
 - [ ] **Weather cross-check** against the Tempest cloud, as at the weekend home.
 - [ ] **The other house watches this one:** unpause Grafana's "main home HA stopped sending data" rule once history is flowing.
 - [ ] **Test:** shut the HA VM down for an hour; Grafana should open an issue.

@@ -115,7 +115,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   gw["ISP fiber gateway<br/>bridge mode, Wi-Fi off"]:::net --> eero["eero Pro<br/>router"]:::net
-  eero -. mesh .- beacon["eero Beacon"]:::net
+  eero -. mesh .- beacon["eero Beacon ×2"]:::net
   eero --> sw["Small switch<br/>12U rack"]:::net
   sw --> nuc["NUC 7 · Proxmox"]:::compute
   ups["2U UPS"]:::power -. "USB · NUT" .-> nuc
