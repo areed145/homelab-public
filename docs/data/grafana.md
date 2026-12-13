@@ -100,7 +100,7 @@ Each shows both homes where both have the data.
 | **Home Assistant** | HA's own health: load, database, automations, unavailable devices |
 | **Media** | What's playing in each home |
 | **Lights** | Every light by room: dark when off, colored by brightness when on, history on hover; lights that aren't reporting are outlined |
-| **Radio** | Live aircraft tracks, a week of receiver coverage as kriged contours, and every APRS packet the iGate hears, mapped |
+| **Radio** | Aircraft now, farthest and planes today; a live aircraft map with recent tracks; receiver coverage over the chosen time range as kriged contours; every APRS packet the iGate hears, mapped |
 
 ## What it looks like
 
@@ -156,7 +156,7 @@ These use **sample data**: the layouts are the real dashboards, the numbers are 
 
 === "Radio"
 
-    The coverage plugin: a week of aircraft positions per grid cell, kriged into smooth contours (drawn here without its basemap).
+    The coverage plugin: aircraft positions per grid cell over the chosen time range, kriged into smooth contours (drawn here without its basemap).
 
     ![Radio coverage map](../assets/grafana/radio-coverage.png){ loading=lazy }
 

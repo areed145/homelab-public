@@ -71,6 +71,10 @@ The things that cost time, so they don't cost you any.
 
 - **The Hue Bridge's HomeKit code no longer pairs.** Add it to Apple Home through the Hue app's Matter link instead (turn on Local Network for the Hue app if Next does nothing).
 
+## Deploys
+
+- **Copy a folder as a whole tree, not file by file.** A per-file copy turned a fonts folder into an empty file on the web container, and every report failed until it was caught. A tar stream keeps folders intact.
+
 ## Working with Claude
 
 - Claude can drive most of this through a browser (JetKVM, BIOS, installers, web UIs) while you type every password. It can't reach the house network from its own shell, so the Proxmox web Shell is how it runs commands.
