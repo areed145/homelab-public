@@ -96,7 +96,7 @@ Each shows both homes where both have the data. **Weather, Climate and Home Assi
 | **Device** | Everything about one thing (from the [entity service](entities.md)): maker, model, room, house, status, neighbors, every entity's history. A main-home thing reads that house's buckets |
 | **Device map** | Every thing as a network graph, colored by connection, integration, room, status or house. A House choice shows both homes or one home plus the shared things (Dec 13, 2026) |
 | **Topology** | A live map of every system at both homes, colored by up/down, each home in its own labeled container with shared services outside both. The main home's network, Proxmox host, HA, weather hub and sprinkler controller run along the bottom (Dec 13, 2026) |
-| **Homelab** | Proxmox, HA and backups; the NAS (space, CPU, memory, temperature); the web apps; the main home's HA and internet (as the weekend home's Tailscale integration sees them) and its HA and VM backups |
+| **Homelab** | Proxmox, HA and backups; the NAS (space, CPU, memory, temperature); the web apps; the main home's HA and internet (as the weekend home's Tailscale integration sees them) and its HA and VM backups; and since Dec 13, 2026 a main-home section with its Proxmox host's CPU and memory, its HA VM's CPU, and response times from its own Ping checks |
 | **Internet** | The router's own speed test every 6 hours, ping and outages |
 | **Home Assistant** | HA's own health: load, database, automations, unavailable devices. One home at a time (House dropdown) |
 | **Media** | What's playing in each home |
