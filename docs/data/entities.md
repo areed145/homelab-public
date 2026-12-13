@@ -36,8 +36,8 @@ flowchart LR
   classDef user fill:#eceff1,stroke:#546e7a,color:#263238
 ```
 
-1. **Read.** The service pulls Home Assistant's device and entity registries over the WebSocket API, using its own read-only HA user, and the Proxmox node, guests and storage pools from the metrics already in InfluxDB.
-2. **Resolve.** Devices with the same name, devices the model names as members of a thing, and accepted aliases become one thing. Each thing gets a kind (infrastructure, hub, device, service), an area and a status. Connections come from the model's links, from Home Assistant's "connected via", from per-integration rules ("every ecobee device hangs off the router, over Wi-Fi") and from Proxmox ("this guest runs on that node").
+1. **Read.** The service pulls Home Assistant's device, entity, area and floor registries over the WebSocket API, using its own read-only HA user, and the Proxmox node, guests and storage pools from the metrics already in InfluxDB.
+2. **Resolve.** Devices with the same name, devices the model names as members of a thing, and accepted aliases become one thing. Each thing gets a kind (infrastructure, hub, device, service), an area, the floor that area is on in its own home, and a status. Connections come from the model's links, from Home Assistant's "connected via", from per-integration rules ("every ecobee device hangs off the router, over Wi-Fi") and from Proxmox ("this guest runs on that node").
 3. **Suggest.** Pairs of things that share a MAC address or an IP, or whose names match once the noise is stripped, are offered as suggestions. You click **Same thing** or **Different**; either answer is saved in the model, so it's never asked again.
 4. **Remember.** A ledger keeps every entity id each entity has ever had, so renaming something in Home Assistant doesn't break its history in Grafana.
 5. **Publish.** The resolved graph is written to InfluxDB as nodes, edges and members. Readers always take the newest snapshot.
