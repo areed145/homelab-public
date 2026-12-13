@@ -12,6 +12,7 @@ What's next, in order, across both homes. The runbooks ([weekend home](runbooks/
 - **Integrations at the main home:** the weather station, the shed camera, the Apple TV, the HomePod mini and the ecobee are in Home Assistant.
 - **History and watching each other:** the main home's HA writes to InfluxDB at the weekend home, GitHub alerts are on, and each house now watches the other.
 - **[Two homes in the entity service](data/entities.md):** every thing has a house (weekend, main or shared), the main home's Proxmox metrics go to a bucket of their own, and Grafana's Device map and Device page have a House choice.
+- **The main home in Grafana like the weekend home** (Dec 13, 2026): a House dropdown on Weather, Climate and Home Assistant switches them between the homes, and the main home's rooms are named from its Home Assistant Areas. Its HA now sends the same health numbers as the weekend home's (database size, unavailable entities, automation runs, the coldest room), and records each successful VM backup reported by its Proxmox host. The Homelab dashboard has a live main-home row, and a cold-room alert covers both homes. The weekend home now follows the main home's two Tailscale nodes too, and the main home's history gets the same forever hourly rollup.
 - **A second eero Beacon** at the main home, for the eave lights' Wi-Fi.
 - **The [digest](data/digests.md)** knows the owner's own truck, and tells a visitor at the front door from someone walking through the side gap.
 - **The site's [ADS-B page](extras/radio.md)** can hide overflights.

@@ -82,4 +82,4 @@ The full checklist is the [main home runbook](../runbooks/main-house.md).
 - [x] 8 History in Grafana (Dec 13; panels for devices not yet in HA stay hidden)
 
 !!! tip "The other house watches this one, and this one watches the other"
-    Both are on since Dec 13, 2026. The weekend home's Grafana alerts when this house's Home Assistant stops sending data. This house's Home Assistant opens a GitHub issue *directly* if the weekend home is unreachable for 10 minutes, because that's the one alert that can't depend on the weekend home being up.
+    Both are on since Dec 13, 2026. The weekend home's Home Assistant follows this house's two Tailscale nodes (the Proxmox host and HA's own Tailscale app) through its Tailscale integration, and opens a GitHub issue if both drop off the tailnet for 10 minutes (internet or power out) or just HA does. Its Grafana also alerts when this house's Home Assistant stops sending data for an hour. This house's Home Assistant opens a GitHub issue *directly* if the weekend home is unreachable for 10 minutes, because that's the one alert that can't depend on the weekend home being up.
