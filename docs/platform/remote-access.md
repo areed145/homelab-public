@@ -18,7 +18,7 @@ Tagged devices don't expire, and the policy auto-approves each home's route, so 
 
 ## The policy
 
-A trimmed version of the real policy. The [main home](../houses/main-house.md)'s machines can reach only [InfluxDB](../data/grafana.md) and the NAS's SMB share at the [weekend home](../houses/weekend-house.md); your own devices reach everything; nothing can use Funnel.
+A trimmed version of the real policy. The [main home](../houses/main-house.md)'s machines can reach only [InfluxDB](../data/grafana.md) and the NAS's SMB share at the [weekend home](../houses/weekend-house.md); the weekend home's [entity service](../data/entities.md) can reach only the main home's Home Assistant web port (Dec 13, 2026); your own devices reach everything; nothing can use Funnel.
 
 ```jsonc
 {
@@ -26,6 +26,8 @@ A trimmed version of the real policy. The [main home](../houses/main-house.md)'s
     "weekend-lan": "<weekend-lan>",   // e.g. 10.10.0.0/24
     "main-lan":    "<main-lan>",      // e.g. 10.20.0.0/24
     "weekend-nas": "<nas-ip>/32",
+    "entities":    "<entity-service-ip>/32",
+    "main-ha":     "<main-ha-ip>/32",
   },
   "tagOwners": {
     "tag:router": ["autogroup:admin"],   // weekend home routers
@@ -49,6 +51,13 @@ A trimmed version of the real policy. The [main home](../houses/main-house.md)'s
       "action": "accept",
       "src":    ["tag:main"],
       "dst":    ["weekend-lan:8086", "weekend-nas:445"],
+    },
+    // The entity service reads the main home's HA registries, through the weekend router. Only HA's port; it comes
+    // from a LAN address, so the source names the host as well as the router.
+    {
+      "action": "accept",
+      "src":    ["tag:router", "entities"],
+      "dst":    ["main-ha:80"],
     },
     // Tagged machines get no other rule as a source, so they can't open
     // connections to your phone or laptop.

@@ -55,7 +55,19 @@ flowchart LR
   classDef gh fill:#e0e0e0,stroke:#24292f,color:#24292f
 ```
 
-A change merged in Git goes live on the next deploy, as long as nobody has edited the model in the UI since the last hourly sync. Device references by name are pinned to Home Assistant's device IDs on the next run, so renaming a device in HA can't break the model.
+A change merged in Git goes live on the next deploy, as long as nobody has edited the model in the UI since the last hourly sync. Device references by name are pinned to Home Assistant's device IDs on the next run, so renaming a device in HA can't break the model. The same goes for joins the service makes because two names match: the first time it makes one, it writes it into the model by device ID, so a later rename on either side keeps it, and **Split** is the only way to undo it.
+
+## Two homes
+
+Since Dec 13, 2026 the service reads both homes: each house's Home Assistant (the main home's over Tailscale) and each house's Proxmox metrics, which sit in separate InfluxDB buckets because both houses have a VM called `homeassistant` and a storage pool called `local`.
+
+- **Every thing has a house:** the weekend home, the main home, or *shared* (Tailscale, the internet, cloud services, B2).
+- **References carry the house.** The weekend home's references keep their old form, so nothing in the model changed meaning; the main home's are prefixed with its name (`ha:<house>:<id>`, `@<house>:Name`).
+- **Names only join within one house.** Both houses have an Apple TV and a Living Room, so a same-name match never crosses houses, and suggestions never pair two houses. A rule that points at one house's gear ("every ecobee hangs off the router") leaves the other house's devices alone.
+- **Each house's services** and unconnected devices hang off its own Home Assistant.
+- **The UI** has a status pill for each house's HA and Proxmox, and a house filter on the Map and Things tabs. The published nodes carry a `site` field, which Grafana's Device map and Device page use for a **House** choice (both homes, or one home plus the shared things).
+- **Reaching the other house:** the weekend home's Proxmox host accepts the main home's Tailscale route, and the service's container routes the main home's range through it. The tailnet policy lets it reach the main home's Home Assistant on its web port and nothing else.
+
 
 The model is small and readable. A trimmed example:
 

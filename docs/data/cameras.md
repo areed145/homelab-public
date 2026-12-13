@@ -12,7 +12,7 @@
 2. A NAS share mounted in HA over NFS (as Media storage) at `/media/snapshots`.
 3. An HA automation saves each new event picture as `<camera>/<date>/<time>-<person|vehicle|pet|motion>.jpg`, and deletes pictures older than 30 days.
 4. The same share is mounted read-only into the web container (for the digest) and the [Grafana](grafana.md) container.
-5. The **[daily digest](digests.md)** matches pictures to detections, shows a few in the email, and Claude says what's in them ("a delivery van at 2:14 pm").
+5. The **[daily digest](digests.md)** matches pictures to detections, shows a few in the email, and Claude says what's in them ("a delivery van at 2:14 pm"). Its prompt explains what each camera sees, because the pictures alone mislead: the owner's own pickup (arriving means the owner is coming home, not a visitor), the neighbor's minivan, and the doorbell's view, where only someone on the front walk on the camera's side of the railing came to the door. Someone behind the railing is walking through the side gap between the houses. These were added after a digest called both visitors (Dec 13, 2026), and the weekly digest corrects a daily one that got it wrong.
 6. Grafana's **house timeline** panel puts a dot on each camera's detection row for every picture; hover for the picture, click for full size. Pictures are matched to detections by camera and time window, since there's no shared event id.
 
 !!! note "Privacy"

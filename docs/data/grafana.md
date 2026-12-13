@@ -65,11 +65,12 @@ That means a broken dashboard is fixed with `git revert`, and a rebuilt Grafana 
 | --- | --- | --- |
 | `homeassistant` | [Weekend home](../houses/weekend-house.md) HA | Every state change, filtered by an include/exclude list |
 | `homeassistant_1h` | An hourly downsampling task | Long-range charts stay fast |
-| `proxmox` | Proxmox's built-in metric server | Per-guest CPU, memory, disk, network |
-| `main` | [Main home](../houses/main-house.md) HA, over [Tailscale](../platform/remote-access.md) | |
-| `adsb`, `aprs` | Telegraf and a small Python logger on the radio Pis | Planned |
+| `proxmox` | The weekend home's Proxmox metric server | Per-guest CPU, memory, disk, network |
+| `proxmox_main` | The main home's Proxmox metric server, over Tailscale | Since Dec 13, 2026. Its own bucket because both houses have a VM called `homeassistant` |
+| `main` | [Main home](../houses/main-house.md) HA, over [Tailscale](../platform/remote-access.md) | Live since Dec 13, 2026; same schema as `homeassistant`, tagged with the house |
+| `adsb`, `aprs` | Telegraf and a small Python logger on the radio Pis | Live since Dec 12, 2026 |
 
-**Tokens:** one write token per writer, one read token for Grafana, and a separate **read-only** token for the [digest](digests.md). A setup script creates all of them and writes each straight into the service that uses it, without printing it.
+**Tokens:** one write token per writer, one read token for Grafana, and a separate **read-only** token for the [digest](digests.md). A setup script creates all of them and writes each straight into the service that uses it, without printing it. InfluxDB can't add a bucket to an existing token, so adding a bucket means a new Grafana read token: a small script makes it, restarts Grafana and deletes the old one.
 
 ## Grafana
 
@@ -92,8 +93,8 @@ Each shows both homes where both have the data.
 | **Water** | Sprinkler zones, hose timer, rain at both homes; leak sensors when installed |
 | **Timeline** | The alarm, camera detections and every motion, occupancy, door and lock sensor over 24 hours; who's home; motion by hour |
 | **Live** | Every sensor's current state and when it changed, by room |
-| **Device** | Everything about one thing (from the [entity service](entities.md)): maker, model, room, status, neighbors, every entity's history |
-| **Device map** | Every thing as a network graph, colored by connection, integration, room or status |
+| **Device** | Everything about one thing (from the [entity service](entities.md)): maker, model, room, house, status, neighbors, every entity's history. A main-home thing reads that house's buckets |
+| **Device map** | Every thing as a network graph, colored by connection, integration, room, status or house. A House choice shows both homes or one home plus the shared things (Dec 13, 2026) |
 | **Topology** | A live map of every system, colored by up/down |
 | **Homelab** | Proxmox, HA and backups; the NAS (space, CPU, memory, temperature); the web apps |
 | **Internet** | The router's own speed test every 6 hours, ping and outages |

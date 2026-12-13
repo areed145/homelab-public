@@ -12,6 +12,9 @@ The things that cost time, so they don't cost you any.
 - **A container's cores are a cap, not a reservation.** On a 4-thread host, cap each container at 3 so a runaway one always leaves a thread for [Home Assistant](automation/home-assistant.md).
 - **Live migration across CPU generations needs a common CPU type** (`x86-64-v3`), set while you can still afford a restart.
 - **Install the new host on ZFS** even with one disk: a mirror can be attached later without reinstalling.
+- **No monitor? Reset the old host in place.** Over Proxmox's own web shell, a script can delete the old guests and the copies of keys the new host now uses (on that disk only, never in GitHub or Tailscale), then rename it and change its address. Make it check the CPU model first, so it can never run on the new host, which answers on the same address over Tailscale.
+- **Reserve a new host's address before it takes it.** Addresses inside the router's DHCP pool can already be taken by a phone.
+- **Give each house's Proxmox metrics its own bucket.** Both houses had a VM called `homeassistant` and a pool called `local`, so one shared bucket mixed them up. A reused host also keeps its old metric server entry, still writing to the old house's bucket: check it.
 - A small old NUC (2 cores, 16 GB) is plenty for Home Assistant + [InfluxDB](data/grafana.md) + Grafana. It stops being plenty when you add web apps with databases.
 
 ## Home Assistant
@@ -21,7 +24,8 @@ The things that cost time, so they don't cost you any.
 - HA auto-discovers **the wrong NUT server** if the NAS also runs one.
 - **The InfluxDB integration moved to the UI.** HA imports the YAML connection and asks you to delete it; keep only the filters in YAML.
 - **ecobee** no longer needs a developer key (2026.3+): sign in with the account and a code.
-- The ecobee and [eufy](data/cameras.md) accounts each span **both homes**. Disable the other house's devices in each HA.
+- The ecobee and [eufy](data/cameras.md) accounts each span **both homes**. Disable the other house's devices in each HA, and prefix their entity IDs with the other house's name.
+- **Run HA's "Set up backups" wizard before your own changes, not after.** Afterward it resets retention to 3 and turns the B2 location off.
 
 ## Apple Home
 
@@ -36,10 +40,12 @@ The things that cost time, so they don't cost you any.
 - **Two homes on the same [eero](platform/network.md) default range can't both be routed by Tailscale.** Change one early. When you do, don't save eero's pre-filled `/16` mask: it covers the other range too.
 - **ISP gateways refuse bridge mode** while their "security" add-on or extenders are active.
 - **`.local` names don't cross Tailscale.**
+- **A subnet router doesn't route its LAN's other machines to the far house by itself.** For a container to reach the other house, the host must accept that route (`tailscale set --accept-routes`) and the container needs a route through the host. Put that route in the service's unit so it survives restarts.
 
 ## Backups and alerts
 
 - **B2's Daily Storage Cap defaults to the free 10 GB.** Raise it before the first backup grows past it.
+- **Check every B2 bucket is private.** One here had been left public, and nobody noticed until a second bucket was set up.
 - **Turn the NAS Recycle Bin off** on backup shares.
 - **Test a restore.** It's the only proof.
 - **Don't alert on a single speed test.** HA's speedtest swung 125–717 Mb/s on a healthy gigabit line. Use the router's own test and the median of the last three.

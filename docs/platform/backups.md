@@ -5,7 +5,7 @@
 | What | Where | When | Kept |
 | --- | --- | --- | --- |
 | Every Proxmox guest ([weekend home](../houses/weekend-house.md)) | NAS `proxmox` share | 02:30 nightly, snapshot mode, zstd | 7 daily + 4 weekly |
-| Every Proxmox guest ([main home](../houses/main-house.md)) | Same NAS, its own folder, over [Tailscale](remote-access.md) | 03:30 nightly | 7 daily + 4 weekly |
+| Every Proxmox guest ([main home](../houses/main-house.md)) | Same NAS, its own folder, over [Tailscale](remote-access.md) (since Dec 13, 2026; the weekend home's moved into its own folder the same day, so the two sit side by side) | 03:30 nightly | 7 daily + 4 weekly |
 | Home Assistant (weekend home) | Local, NAS `homeassistant` share, Home Assistant Cloud | Daily | 7 (Cloud: latest only) |
 | Home Assistant (main home) | Local and B2 (HA's Backblaze integration) | Daily | 7 |
 | The NAS's backup shares | B2 via Backrest (restic, encrypted) | 06:30 daily, after HA's backup window | 7 daily + 4 weekly; weekly prune, monthly check |
@@ -18,6 +18,8 @@
 
 - The B2 **Daily Storage Cap** defaults to the free 10 GB. The repo passed that in the first week and the backup failed until the cap was raised.
 - Turn the **Recycle Bin off** on backup shares, or pruned backups never free space.
+- **Check each B2 bucket is private.** Setting up the main home's bucket on Dec 13 showed the weekend home's had been left public. Both are private now, and each app key is limited to its own bucket.
+- HA's **"Set up backups" wizard** resets retention to 3 and turns B2 off if you run it after setting backups up by hand. Check both again afterward.
 - **HA's backup encryption key:** closing the setup wizard after it's shown, then reopening, makes a *new* key. Save the last one shown.
 - **App encryption keys** that apps deliberately leave out of their own backups need saving separately.
 

@@ -9,9 +9,9 @@ Every diagram on this page is drawn with Mermaid, so you can copy the source int
 
 ```mermaid
 flowchart TB
-  subgraph main["Main home · 12U rack"]
+  subgraph main["Main home"]
     mapple["Apple Home<br/>HomeView · Apple TV · HomePod mini"]:::apple
-    mha["Proxmox on the NUC 7<br/>Home Assistant VM<br/>subnet router"]:::core
+    mha["Proxmox on the NUC 7<br/>Home Assistant VM<br/>subnet router · since Dec 13, 2026"]:::core
     mapple --- mha
   end
   subgraph shared["Shared"]
@@ -25,14 +25,16 @@ flowchart TB
     pve["Proxmox on the NUC 15<br/>subnet router"]:::compute
     wha["Home Assistant VM"]:::core
     wapple["Apple Home<br/>HomePods · Apple TVs"]:::apple
-    influx["InfluxDB<br/>one bucket per home"]:::compute
-    graf["Grafana<br/>one set of dashboards, both homes"]:::compute
+    influx["InfluxDB<br/>HA and Proxmox buckets per home · radio"]:::compute
+    ent["Entity service<br/>things at both homes"]:::compute
+    graf["Grafana<br/>one set of dashboards, both homes<br/>House filter"]:::compute
     web["Web container<br/>personal site · digest"]:::compute
     nas["NAS · Backrest"]:::storage
     pve --- wha
     wapple --- wha
     wha --> influx --> graf
     wha --> nas
+    ent --> influx
   end
   cf["Cloudflare Tunnel + Access"]:::cloud
   ts --- mha
@@ -45,6 +47,7 @@ flowchart TB
   nas -->|encrypted| b2
   mha ==>|"history · InfluxDB port only"| influx
   mha -.->|"watches the weekend home"| influx
+  ent -.->|"reads HA · web port only"| mha
   cf -->|"outbound only"| web
   cf -->|"behind Access"| graf
 
@@ -108,24 +111,25 @@ flowchart LR
   classDef apple fill:#eceff1,stroke:#546e7a,color:#263238
 ```
 
-**Planned changes** (see the [roadmap](../roadmap.md)): the NUC 7, replaced by the NUC 15 on Dec 12, 2026, is being set up at the [main home](../houses/main-house.md); two more Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ. Homebridge is already retired, and two Pis are already [radio](../extras/radio.md) receivers.
+**Planned changes** (see the [roadmap](../roadmap.md)): two more Pis become DNS; the Wi-Fi plugs and switches become Matter devices; a ratgdo replaces MyQ. Homebridge is already retired, two Pis are already [radio](../extras/radio.md) receivers, and the NUC 7, replaced by the NUC 15 on Dec 12, 2026, has run the [main home](../houses/main-house.md) since Dec 13.
 
-## Main home: planned
+## Main home: today and planned
 
 ```mermaid
 flowchart LR
   gw["ISP fiber gateway<br/>bridge mode, Wi-Fi off"]:::net --> eero["eero Pro<br/>router"]:::net
   eero -. mesh .- beacon["eero Beacon ×2"]:::net
-  eero --> sw["Small switch<br/>12U rack"]:::net
-  sw --> nuc["NUC 7 · Proxmox"]:::compute
-  ups["2U UPS"]:::power -. "USB · NUT" .-> nuc
+  eero -->|"Ethernet, for now"| nuc["NUC 7 · Proxmox<br/>since Dec 13, 2026"]:::compute
+  eero -.-> sw["Small switch<br/>12U rack · planned"]:::optional
+  sw -.-> nuc
+  ups["2U UPS · planned"]:::optional -. "USB · NUT" .-> nuc
   nuc --> ha["Home Assistant VM"]:::core
   ha --- tempest["Tempest"]:::hub
   ha --- cam["Shed camera"]:::hub
-  ha --- roku["Roku TV · Streambar<br/>Soundbar"]:::apple
+  ha -.- roku["Roku TV · Streambar<br/>Soundbar · waiting"]:::optional
   ha -. "ecobee cloud" .- eco["ecobee + 3 sensors"]:::apple
   ha -. "Matter, shared" .- leak["Eve Water Guard ×3"]:::optional
-  ha -. "Matter, shared" .- govee["Govee eave lights"]:::apple
+  ha -. "Matter, shared" .- govee["Govee eave lights · waiting"]:::optional
   subgraph apple["Apple Home (unchanged)"]
     direction TB
     atv["Apple TV · HomePod mini<br/>Thread border routers"]:::apple
