@@ -75,7 +75,7 @@ The same, as a table. On top of the rack sit the [eero](../platform/network.md) 
 | **Proxmox NUC** | VM 100: Home Assistant OS. CT 110: InfluxDB 2. CT 111: Grafana (behind nginx) and the [entity service](../data/entities.md). CT 112: the web container (Docker Compose, [Cloudflare Tunnel](../platform/public-access.md), the [digest](../data/digests.md)). Nightly backups of every guest to the NAS. |
 | **UGREEN DXP2800 NAS** | One 8 TB Toshiba N300 (bay 2 empty). Shares for Proxmox and HA backups and Time Machine; [Backrest](../platform/backups.md) copies the backup shares to B2; Glances reports its stats to HA. |
 | **Mac mini (M4, 16 GB)** | Admin station, backup Tailscale subnet router, Time Machine client, and a candidate for local AI (Ollama). |
-| **Raspberry Pis ×5** | Two are [radio](../extras/radio.md) receivers since Dec 12, 2026 (`radio1` ADS-B, `radio2` APRS iGate); two become `dns1`/`dns2` (AdGuard Home) once there's another power supply; one is the spare. |
+| **Raspberry Pis ×5** | Two are [radio](../extras/radio.md) receivers since Dec 12, 2026 (`radio1` ADS-B, `radio2` APRS iGate); two become `dns1`/`dns2` (AdGuard Home) once there's another power supply (a 6-port USB charger is on the way); one is the spare. |
 
 The NUC 7 (i5-7260U, 16 GB) turned out to be the bottleneck once the web apps moved in, so a NUC 15 Pro Slim (Core Ultra 5 225H, 32 GB, 1 TB NVMe on ZFS) replaced it on Dec 12, 2026. The NUC 7 went to the [main home](main-house.md) the same day. See [Moving to a new Proxmox host](../runbooks/host-swap.md).
 
@@ -101,7 +101,7 @@ The full checklist is the [weekend home runbook](../runbooks/weekend-house.md).
 - [x] 4 Home Assistant
 - [x] 5 Backups and power (with a tested restore)
 - [ ] 6 Integrations and Apple Home: Homebridge retired and Hue in Apple Home over Matter (Dec 12); the Apple TVs' PINs need a visit
-- [ ] 7 DNS Pis (monitoring and GitHub alerts are done; the Pis wait on a power supply)
+- [ ] 7 DNS Pis (monitoring and GitHub alerts are done; the Pis wait on a power supply, ordered Dec 13)
 - [x] 8 Off-site backup to B2 (a few hardening items left)
 - [ ] 9 Device swaps (parts bought)
 - [x] 10 InfluxDB and Grafana

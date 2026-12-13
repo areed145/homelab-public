@@ -1,6 +1,6 @@
 # Radio (ADS-B and APRS)
 
-Two of the spare Raspberry Pis are radio receivers. **Status (Dec 2026):** ADS-B and the APRS iGate are running and feeding InfluxDB, Grafana and the personal site, on temporary indoor antennas. The coax for the aircraft antenna, a 2 m antenna and the arrestors are still to buy; 433 MHz, UAT and HF come later.
+Two of the spare Raspberry Pis are radio receivers. **Status (Dec 2026):** ADS-B and the APRS iGate are running and feeding InfluxDB, Grafana and the personal site, on temporary indoor antennas. The coax for the aircraft antenna, a 2 m antenna with its coax and pigtail, and an arrestor for the aircraft line were ordered Dec 13 (most arrive Dec 15–17, the pigtail around Jan 1; see the [parts list](../bom.md)); 433 MHz, UAT and HF come later.
 
 **Antennas matter most:** attic or roof, short coax (LMR-240 up to about 30 ft, LMR-400 beyond at 1090 MHz), a lightning arrestor on each outdoor line, bonded to the house ground.
 
