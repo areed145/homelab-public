@@ -121,7 +121,7 @@ Pictures come from the makers' sites and are there to show what each thing looks
 | 1 | ![](assets/products/tempest.jpg){ .bom-thumb loading=lazy } Tempest weather station + hub | Hub moves into the rack |
 | 2 | ![](assets/products/pura.jpg){ .bom-thumb loading=lazy } Pura diffusers | Stay in their own app |
 | 1 | ![](assets/products/govee-permanent.jpg){ .bom-thumb loading=lazy } Govee Permanent Outdoor Lights Pro, 200 ft (Matter) | Eaves |
-| 1 | ![](assets/products/nuc-7.jpg){ .bom-thumb loading=lazy } Intel NUC 7 | Coming from the weekend home (retired there Dec 12, 2026), wiped and reinstalled here |
+| 1 | ![](assets/products/nuc-7.jpg){ .bom-thumb loading=lazy } Intel NUC 7 | From the weekend home (retired there Dec 12, 2026); reset in place here and running Proxmox with the HA VM since Dec 13 |
 
 ### To buy
 

@@ -2,16 +2,16 @@
 
 What's in this home is on the [main home](../houses/main-house.md) page; how the runbooks work is under [runbook conventions](../houses/index.md#runbook-conventions).
 
-**End state:** [Apple Home](../automation/apple-home.md) works as before, rebuilt as a home you own, with a HomeView in the kitchen. The ISP gateway is in bridge mode, so the [eero](../platform/network.md) is the only router and Wi-Fi. [Home Assistant](../automation/home-assistant.md), in a VM on Proxmox on the NUC 7 in a 12U rack, adds leak sensors, the weather station, the shed camera and the TVs, sends phone alerts for leaks, freezing and the shed at night, and opens a [GitHub issue](../platform/alerts.md) when something breaks. It backs up nightly to B2, and Proxmox backs the whole VM up to the [weekend home](../houses/weekend-house.md)'s NAS over [Tailscale](../platform/remote-access.md). It sends history to [InfluxDB](../data/grafana.md) at the weekend home. The UPS's USB goes to the NUC.
+**End state:** [Apple Home](../automation/apple-home.md) works as before, rebuilt as a home you own, with a HomeView in the kitchen. The ISP gateway is in bridge mode, so the [eero](../platform/network.md) is the only router and Wi-Fi. [Home Assistant](../automation/home-assistant.md), in a VM on Proxmox on the NUC 7 (running since Dec 13, 2026; beside the eero until the office rack is wired), adds leak sensors, the weather station, the shed camera and the TVs, sends phone alerts for leaks, freezing and the shed at night, and opens a [GitHub issue](../platform/alerts.md) when something breaks. It backs up nightly to B2, and Proxmox backs the whole VM up to the [weekend home](../houses/weekend-house.md)'s NAS over [Tailscale](../platform/remote-access.md). It sends history to [InfluxDB](../data/grafana.md) at the weekend home. The UPS's USB goes to the NUC.
 
 | Phases | When |
 | --- | --- |
 | 1 Prep and Apple Home rebuild | From your phone |
 | 2 Rack and network | One session, ~2 hours |
-| 3 Proxmox and HA · 4 Remote access and backups · 5 Integrations | One session, ~3 hours, once the NUC 7 is free |
-| 6 Leak sensors | When they arrive |
-| 7 Alerts and monitoring | After the weekend home's Phase 7 (the GitHub token exists) |
-| 8 History in Grafana | After the weekend home's Phase 10 |
+| 3 Proxmox and HA · 4 Remote access and backups · 5 Integrations | Mostly done Dec 13, 2026, in one session. Left: the BIOS check, the companion app, Proxmox alerts, the UPS, the TVs, the camera check and the eave lights |
+| 6 Leak sensors | When they arrive (not started) |
+| 7 Alerts and monitoring | Started Dec 13: GitHub alerts on, the other house watches this one. The rest waits on the devices |
+| 8 History in Grafana | Done Dec 13, except the panels for devices not yet in HA and the outage test |
 
 **No Nabu Casa here:** Apple Home already works remotely through the home hubs, Tailscale reaches Home Assistant, and backups go straight to B2.
 
@@ -48,23 +48,23 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 
 ## Phase 3: Proxmox and Home Assistant on the NUC 7
 
-*Once the NUC 7 has come from the weekend home. The same setup as there, so the same scripts and habits work. A USB stick, monitor and keyboard for the install (no JetKVM: you live here).*
+*Done Dec 13, 2026. The NUC 7 came from the weekend home on Dec 12. There was no monitor here, so instead of a USB install it was **reset in place** over its own web shell: a script that refuses to run on any other CPU deleted the old guests and the copies of keys the new host now uses (on this disk only, never in GitHub or Tailscale), then renamed it and gave it this house's address. It kept LVM rather than ZFS; the scripts handle either. The USB route below is still the clean way.*
 
-- [ ] **Wipe and install** Proxmox VE 9 from USB: **ZFS (RAID0)** on the whole SSD. This erases the old host's guests, tokens and keys, which is the point. Static address, root password (**you type it**).
+- [x] *(reset in place instead, Dec 13)* **Wipe and install** Proxmox VE 9 from USB: **ZFS (RAID0)** on the whole SSD. This erases the old host's guests, tokens and keys, which is the point. Static address, root password (**you type it**).
 - [ ] **BIOS:** *After Power Failure* still **Power On**, VT-x and VT-d on.
-- [ ] **Tune** with the post-install script; **repo on the host** with a new read-only deploy key.
-- [ ] **HA VM** with the same script as the weekend home (VM 100: 2 cores, 4 GB, 32 GB on `local-zfs`). Reserve its MAC's address.
-- [ ] **Onboard:** owner account (**you type the password**), location. Skip Home Assistant Cloud. 2FA on.
+- [x] **Tune** with the post-install script; **repo on the host** with a new read-only deploy key.
+- [x] **HA VM** with the same script as the weekend home (VM 100: 2 cores, 6 GB, 32 GB). Reserve its MAC's address. *(Snag: the addresses planned for the host and HA sat inside the eero's DHCP pool, and a phone already had one. Reserve them **before** the reset, or pick addresses outside the pool.)*
+- [x] **Onboard:** owner account (**you type the password**), location. Skip Home Assistant Cloud. 2FA on.
 - [ ] **Companion app:** add this server; sync Thread credentials so HA uses the Apple TV's Thread network.
-- [ ] **Config into Git:** Studio Code Server, a deploy key with write access to this house's `ha-config` repo only.
+- [x] **Config into Git:** Studio Code Server, a deploy key with write access to this house's `ha-config` repo only. Ignore `custom_components/`, `.cache/` and the run lock.
 
 ## Phase 4: Remote access and backups
 
-- [ ] **Tailscale add-on in HA:** `advertise_routes` = `<main-lan>`, `tags` = `tag:main`, `accept_routes` on, `userspace_networking` off. The policy approves the route automatically.
-- [ ] **Tailscale on the Proxmox host too** (paste the updated policy first): a second way in if HA is down, and lets the host reach the weekend home's NAS.
-- [ ] **Check from cellular:** HA and Proxmox open.
-- [ ] **B2:** a separate private bucket and app key; add HA's [Backblaze B2](../platform/backups.md) integration; automatic daily backups to B2 and local disk, keep 7. Save the encryption key. Run one now and check it appears.
-- [ ] **Proxmox backups to the other house's NAS:** a `main` folder inside the `proxmox` share; nightly at 03:30 (not 02:30, so it doesn't collide), 7 daily + 4 weekly, over Tailscale. The policy only allows SMB to the NAS.
+- [x] **Tailscale add-on in HA:** `advertise_routes` = `<main-lan>`, `tags` = `tag:main`, `accept_routes` on, `userspace_networking` off. The policy approves the route automatically.
+- [x] **Tailscale on the Proxmox host too** (paste the updated policy first): a second way in if HA is down, and lets the host reach the weekend home's NAS.
+- [x] **Check from cellular:** HA and Proxmox open.
+- [x] **B2:** a separate private bucket and app key; add HA's [Backblaze B2](../platform/backups.md) integration; automatic daily backups to B2 and local disk, keep 7. Save the encryption key. Run one now and check it appears. If you run HA's "Set up backups" wizard afterward, it resets retention to 3 and turns B2 off, so check both again. *(Dec 13: done. The weekend home's bucket turned out to be public; it was made private the same day.)*
+- [x] **Proxmox backups to the other house's NAS:** a `main` folder inside the `proxmox` share; nightly at 03:30 (not 02:30, so it doesn't collide), 7 daily + 4 weekly, over Tailscale. The policy only allows SMB to the NAS. *(Dec 13: the first backup took 1½ minutes. The weekend home's own backups moved into a folder of their own the same day, so the two houses sit side by side.)*
 - [ ] **Proxmox alerts:** the same webhook as the weekend home, pointed at this HA.
 - [ ] **UPS** (USB): NUT on the NUC, HA's NUT integration, a "UPS on battery" alert.
 
@@ -84,8 +84,11 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 | Rachio | Optional (needs Nabu Casa) | Unchanged |
 | A monitored ADT alarm | None: no working integration for ADT Command; it stays its own system | Not supported |
 
-- [ ] **Matter Server** add-on; custom integrations from the built-in Marketplace.
-- [ ] **Eave lights:** Govee app first (firmware), then Apple Home with the Matter code, share to HA. Sunset-on, set-time-off in Apple Home.
+- [x] **Matter Server** add-on; custom integrations from the built-in Marketplace.
+- [x] *(Dec 13)* **Weather station, camera, Apple TV, HomePod and ecobee** are in HA. The shared eufy and ecobee accounts also bring the other house's devices: they're disabled here and prefixed with that house's name.
+- [ ] **TVs** *(waiting)*: both Rokus answer but refuse HA until "Control by mobile apps" is set to Enabled on each; the outdoor soundbar didn't answer.
+- [ ] **Shed camera check** *(waiting)*: it's in HA; reserve its address and check it stays on Wi-Fi.
+- [ ] *(waiting; a second eero Beacon went in on Dec 13 to give them a stronger signal)* **Eave lights:** Govee app first (firmware), then Apple Home with the Matter code, share to HA. Sunset-on, set-time-off in Apple Home.
 
 ## Phase 6: Leak sensors
 
@@ -100,16 +103,16 @@ What's in this home is on the [main home](../houses/main-house.md) page; how the
 ## Phase 7: Alerts and monitoring
 
 - [ ] **Phone alerts:** water leak (critical), freezing outside, a person at the shed at night.
-- [ ] **GitHub alerts** with this house's label: stale backup, device offline for an hour.
+- [x] *(Dec 13)* **GitHub alerts** with this house's label: stale backup, device offline for an hour.
 - [ ] **Device status:** Ping checks for the eero, both Beacons, weather hub, camera and the internet; push after 5 minutes down.
 - [ ] **Weather cross-check** against the Tempest cloud, as at the weekend home.
-- [ ] **The other house watches this one:** unpause Grafana's "main home HA stopped sending data" rule once history is flowing.
+- [x] *(Dec 13)* **The other house watches this one:** unpause Grafana's "main home HA stopped sending data" rule once history is flowing.
 - [ ] **Test:** shut the HA VM down for an hour; Grafana should open an issue.
 
 ## Phase 8: History in Grafana
 
-- [ ] **InfluxDB:** this house's bucket already exists at the weekend home; make a write token for it.
-- [ ] **HA → InfluxDB** over Tailscale (the policy only allows the InfluxDB port).
-- [ ] **Dashboards:** this house appears inside the same dashboards, labeled: weather, outdoor temperature, leaks and rain, the camera, the TV, its HA, internet and backups.
-- [ ] **This house watches the other:** an HA package checks the weekend home's InfluxDB health endpoint. If it's unreachable for 10 minutes (internet or power out, host down), it opens an issue for the weekend home, which can't do that for itself.
+- [x] **InfluxDB:** this house's bucket already exists at the weekend home; make a write token for it.
+- [x] **HA → InfluxDB** over Tailscale (the policy only allows the InfluxDB port), through HA's own Tailscale app. A filters package keeps the noise out and tags each point with the house.
+- [ ] *(weather, the camera and backups are live; leaks, rain and the TV wait on their devices)* **Dashboards:** this house appears inside the same dashboards, labeled: weather, outdoor temperature, leaks and rain, the camera, the TV, its HA, internet and backups.
+- [x] *(Dec 13)* **This house watches the other:** an HA package checks the weekend home's InfluxDB health endpoint. If it's unreachable for 10 minutes (internet or power out, host down), it opens an issue for the weekend home, which can't do that for itself.
 - [ ] **Test:** stop InfluxDB at the weekend home for 11 minutes; an issue should appear.

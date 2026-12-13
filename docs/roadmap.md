@@ -8,6 +8,19 @@ What's next, in order, across both homes. The runbooks ([weekend home](runbooks/
 - **[Homebridge retired](automation/apple-home.md):** Hue goes into Apple Home directly over Matter, the rest through Home Assistant's HomeKit Bridge. The HomePods are in Home Assistant as media players.
 - **[Radio](extras/radio.md):** the freed Pis became an ADS-B receiver and an APRS iGate, ahead of DNS. Both feed InfluxDB and a Radio dashboard in [Grafana](data/grafana.md).
 - **A Lights dashboard** in Grafana: every light by room, colored by brightness.
+-## 1. At the main home: what's left
+
+1. The companion app (and its Thread credentials sync) and a BIOS check.
+2. Proxmox alerts to this house's HA; the UPS once it's bought.
+3. **Waiting, by choice:** the TVs, the shed camera check, the Govee eave lights and the leak sensors.
+4. Phone alerts, Ping checks and the weather cross-check as those devices land; then the outage tests both ways.
+5. Rack parts (switch, patch panel, power strip, **2U UPS with USB**), Ethernet to the office, then the NUC onto its shelf.
+
+home's HA writes to InfluxDB at the weekend home, GitHub alerts are on, and each house now watches the other.
+- **[Two homes in the entity service](data/entities.md):** every thing has a house (weekend, main or shared), the main home's Proxmox metrics go to a bucket of their own, and Grafana's Device map and Device page have a House choice.
+- **A second eero Beacon** at the main home, for the eave lights' Wi-Fi.
+- **The [digest](data/digests.md)** knows the owner's own truck, and tells a visitor at the front door from someone walking through the side gap.
+- **The site's [ADS-B page](extras/radio.md)** can hide overflights.
 
 ## 1. At the main home: the NUC 7
 

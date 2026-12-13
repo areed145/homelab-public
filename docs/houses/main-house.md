@@ -6,7 +6,7 @@ The main home stays an **Apple Home** house. The Apple TV and HomePod mini alrea
 
 - Apple Home works as before, rebuilt as a home you own, with a **HomeView** in the kitchen as a third home hub.
 - The ISP's fiber gateway is in **bridge mode** with its Wi-Fi off, so the [eero](../platform/network.md) is the only router and Wi-Fi (no double NAT).
-- A **12U rack** in the office holds the network gear, a small UPS, and the **NUC 7** from the weekend home (moved by the [new Proxmox host runbook](../runbooks/host-swap.md)) running Proxmox with a Home Assistant VM.
+- A **12U rack** in the office holds the network gear, a small UPS, and the **NUC 7** from the weekend home (moved by the [new Proxmox host runbook](../runbooks/host-swap.md)) running Proxmox with a Home Assistant VM. *Since Dec 13, 2026 the NUC 7 runs Proxmox and Home Assistant, cabled to the eero in the living room until the office has Ethernet.*
 - Home Assistant adds **leak sensors**, the **weather station**, the **shed camera** and the **TVs**, sends phone alerts for leaks, freezing and the shed at night, and opens a [GitHub issue](../platform/alerts.md) (labeled for this site) when something breaks.
 - It joins the tailnet as this house's subnet router, sends history to [InfluxDB](../data/grafana.md) at the weekend home, backs up to B2, and Proxmox backs the whole VM up to the weekend home's NAS.
 - The UPS's USB goes to the NUC for a "power out" alert and a clean shutdown.
@@ -14,7 +14,7 @@ The main home stays an **Apple Home** house. The Apple TV and HomePod mini alrea
 
 ## Rack (planned)
 
-A 12U Tecmojo open-frame rack in the office, front view, top to bottom. Nothing is mounted yet.
+A 12U Tecmojo open-frame rack in the office, front view, top to bottom. Nothing is mounted yet; the NUC 7 runs beside the eero in the meantime.
 
 ```mermaid
 block-beta
@@ -74,12 +74,12 @@ The full checklist is the [main home runbook](../runbooks/main-house.md).
 
 - [x] 1 Prep and Apple Home rebuild (see [Rebuilding a home you don't own](../automation/apple-home.md#rebuilding-a-home-you-dont-own))
 - [ ] 2 Rack and network: bridge mode is done and the LAN has moved to its own range; the rack parts are on order
-- [ ] 3 Proxmox and Home Assistant on the NUC 7 (once it arrives from the weekend home)
-- [ ] 4 Tailscale, B2 backups, Proxmox backups to the weekend home's NAS, the UPS
-- [ ] 5 Integrations
-- [ ] 6 Leak sensors
-- [ ] 7 Alerts, including one that watches the weekend home
-- [ ] 8 History in Grafana
+- [x] 3 Proxmox and Home Assistant on the NUC 7 (Dec 13, 2026: reset in place, no monitor needed; the companion app and a BIOS check are left)
+- [x] 4 Tailscale, B2 backups, Proxmox backups to the weekend home's NAS (Dec 13); the UPS and Proxmox alerts are left
+- [ ] 5 Integrations: the weather station, camera, Apple TV, HomePod and ecobee are in (Dec 13); the TVs, the camera check and the eave lights are waiting
+- [ ] 6 Leak sensors (not bought yet)
+- [ ] 7 Alerts: GitHub alerts and the one that watches the weekend home are on (Dec 13); phone alerts and Ping checks wait on the devices
+- [x] 8 History in Grafana (Dec 13; panels for devices not yet in HA stay hidden)
 
 !!! tip "The other house watches this one, and this one watches the other"
-    The weekend home's Grafana alerts when this house's Home Assistant stops sending data. This house's Home Assistant opens a GitHub issue *directly* if the weekend home is unreachable for 10 minutes, because that's the one alert that can't depend on the weekend home being up.
+    Both are on since Dec 13, 2026. The weekend home's Grafana alerts when this house's Home Assistant stops sending data. This house's Home Assistant opens a GitHub issue *directly* if the weekend home is unreachable for 10 minutes, because that's the one alert that can't depend on the weekend home being up.

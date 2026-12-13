@@ -15,7 +15,7 @@ The full setup spans two homes: a **[weekend home](weekend-house.md)** that is t
 | --- | --- | --- |
 | **Role** | Runs the shared services for both homes | Stays simple: alerts and history only |
 | **Rack** | 20U open frame | 12U open frame (being built) |
-| **Proxmox host** | ASUS NUC 15 Pro Slim (replaced an Intel NUC 7 on Dec 12, 2026) | The old NUC 7, once it's freed up |
+| **Proxmox host** | ASUS NUC 15 Pro Slim (replaced an Intel NUC 7 on Dec 12, 2026) | The old NUC 7, running Proxmox here since Dec 13, 2026 |
 | **[Home Assistant](../automation/home-assistant.md)** | VM on Proxmox; the main integration hub | VM on Proxmox; watches the house, sends alerts and history |
 | **Everyday control** | [Apple Home](../automation/apple-home.md) (Hue direct, HA's HomeKit Bridge for the rest) | Apple Home, unchanged |
 | **Storage** | 2-bay NAS, nightly backups, copied to B2 | Backs up to B2, and to the weekend home's NAS over [Tailscale](../platform/remote-access.md) |
