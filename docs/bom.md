@@ -72,6 +72,18 @@ Pictures come from the makers' sites and are there to show what each thing looks
 | 1 | ![](assets/products/adsbx-antenna.jpg){ .bom-thumb loading=lazy } ADSBexchange 5.5 dBi 1090/978 antenna (N female) | New | $44.95 |
 | 2 | ![](assets/products/nooelec-smart.jpg){ .bom-thumb loading=lazy } [Nooelec NESDR SMArt v5](https://www.nooelec.com/store/sdr/sdr-receivers/smart.html) | New: APRS and 433 MHz on radio2 | ~$38–44 each |
 
+### Ordered, on the way (Dec 13, 2026)
+
+| Qty | Item | For | Price | Arrives |
+| --- | --- | --- | --- | --- |
+| 1 | :material-antenna:{ .bom-icon } Tram pre-tuned 2 m/70 cm dual-band base antenna (black fiberglass) | [APRS](extras/radio.md) iGate on radio2 | $78.99 | Thu Dec 17 |
+| 1 | :material-cable-data:{ .bom-icon } RG-8 coax, 25 ft, PL-259 male/male | The 2 m antenna | $28.99 | Tue Dec 15 |
+| 2 | :material-cable-data:{ .bom-icon } SMA male to SO-239 pigtail, RG316, 6 in | The 2 m coax to the SDR stick (one spare) | $14.99 for 2 | Dec 30–Jan 2 |
+| 1 | :material-cable-data:{ .bom-icon } N male to SMA male low-loss coax (LMR-240 class), 25 ft | The 1090/978 antenna to the ADS-B stick | $17.96 | Tue Dec 15 |
+| 1 | :material-flash-alert:{ .bom-icon } N female/female bulkhead lightning arrestor (90 V gas tube, DC–3 GHz) | The 1090 line, if that antenna goes outside | $17.99 | Tue Dec 15 |
+| 1 | :material-power-plug:{ .bom-icon } Anker PowerPort 6 (60 W, 6× USB-A) | Powers the micro-USB Pis from one outlet | $29.99 | Sun Dec 13 |
+| 5 | :material-usb:{ .bom-icon } Right-angle USB-A to micro-USB cables, 9 in | Pi power from that charger | $5.40 for 5 | Tue Dec 15 |
+
 ### Still to buy
 
 | Qty | Item | Why | Price |
@@ -82,8 +94,7 @@ Pictures come from the makers' sites and are there to show what each thing looks
 | 1 | :material-harddisk:{ .bom-icon } 1 TB M.2 **2242** NVMe (optional) | Mirror the NUC 15's ZFS disk | ~$230 |
 | 1 | ![](assets/products/crucial-ddr5.jpg){ .bom-thumb loading=lazy } Second 32 GB DDR5 SO-DIMM (optional) | 64 GB, once prices ease | |
 | 1 | ![](assets/products/adsbx-orange.jpg){ .bom-thumb loading=lazy } ADSBexchange Orange SDR (optional) | 978 MHz UAT on radio1 | $34.99 |
-| 1 | :material-antenna:{ .bom-icon } 2 m outdoor vertical antenna (optional) | APRS iGate | ~$50 |
-| — | :material-cable-data:{ .bom-icon } Coax (LMR-240/400), pigtails, lightning arrestors, an SMA splitter (optional) | Radio | ~$100–150 |
+| — | :material-cable-data:{ .bom-icon } A 2 m arrestor and an N male/male jumper for the 1090 arrestor (only if an antenna goes outside), an SMA splitter (optional) | Radio | ~$30–50 |
 
 ### Retiring
 

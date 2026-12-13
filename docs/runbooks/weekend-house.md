@@ -130,7 +130,7 @@ What's in this home is on the [weekend home](../houses/weekend-house.md) page; h
 
 ## Phase 7: DNS, monitoring and alerts
 
-*Two Pis become `dns1` and `dns2` (the first two spare Pis went to [radio](../extras/radio.md); DNS waits for another power supply, and the router stays on the ISP's DNS until both exist); every failure lands as a GitHub issue that your phone gets a push for.* Details: [Alerts](../platform/alerts.md).
+*Two Pis become `dns1` and `dns2` (the first two spare Pis went to [radio](../extras/radio.md); DNS waits for another power supply, a 6-port USB charger ordered Dec 13, and the router stays on the ISP's DNS until both exist); every failure lands as a GitHub issue that your phone gets a push for.* Details: [Alerts](../platform/alerts.md).
 
 - [ ] **Flash** two Pis with Raspberry Pi OS Lite (64-bit): hostname, your user, SSH key. Reserve both IPs. Keep a spare Pi with a fresh SD card.
 - [ ] **Install** Docker, clone the repo to `/opt/homelab`, `docker compose up -d` that Pi's stack (AdGuard Home on both; Homepage on dns2).
