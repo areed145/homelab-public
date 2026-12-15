@@ -13,3 +13,7 @@ mkdocs serve
 ```
 
 Then open http://127.0.0.1:8000. Edit the Markdown under `docs/`; diagrams are Mermaid, inline in the pages. Run `mkdocs build --strict` before pushing; the workflow deploys `main` to Pages.
+
+---
+
+Part of [Adam Reeder's projects](https://areed145.github.io/) · [CV](https://areed145.github.io/cv/)
