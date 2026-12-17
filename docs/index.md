@@ -1,5 +1,5 @@
 <p align="center" markdown>
-![Homelab logo](assets/logo.png){ .hero-logo width="200" }
+![Homelab logo](assets/logo.svg){ .hero-logo width="200" }
 </p>
 
 # Homelab
