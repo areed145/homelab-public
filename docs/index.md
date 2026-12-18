@@ -74,10 +74,9 @@ These rules drove almost every decision. They're worth copying even if nothing e
 
 | Section | What's in it |
 | --- | --- |
-| [Two homes](houses/index.md) | The main setup: overview, [architecture diagrams](architecture/index.md), each home, the runbooks, the [roadmap](roadmap.md) |
-| [One-home variant](one-home.md) | The same design for a single home: needed vs optional, shopping list, build order, costs |
-| [Infrastructure](platform/index.md) | Network, remote access, public names, backups and power, alerts |
-| [Smart home](automation/index.md) | Home Assistant, Apple Home, cameras, the weather station, radio and optional projects |
-| [Data and reports](data/index.md) | Grafana, the entity service, and the daily, weekly and weather reports |
-| [Parts and costs](bom.md) | The bill of materials and the monthly [running costs](costs.md) |
-| [Lessons learned](lessons.md) | The things that cost time, so they don't cost you any |
+| [Getting started](houses/index.md) | Pick a path: the [two-home setup](houses/index.md) or the [one-home variant](one-home.md), with what's needed and the build order |
+| [Concepts](architecture/index.md) | The architecture diagrams and what each home is: the [weekend home](houses/weekend-house.md) hub and the [main home](houses/main-house.md) |
+| [Guides](runbooks/weekend-house.md) | The runbooks for each home, then the [infrastructure](platform/index.md), the [smart home](automation/index.md) and [data and reports](data/index.md) |
+| [Reference](bom.md) | The bill of materials and the monthly [running costs](costs.md) |
+| [Operations](platform/backups.md) | Keeping it running: [backups and power](platform/backups.md), [alerts](platform/alerts.md), [replacing the Proxmox host](runbooks/host-swap.md) and [lessons learned](lessons.md) |
+| [Project](project/index.md) | The [roadmap](roadmap.md), the change history and how to work on these docs |

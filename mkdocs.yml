@@ -57,40 +57,45 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Two homes:
-      - Overview: houses/index.md
-      - Architecture: architecture/index.md
+  - Getting started:
+      - houses/index.md
+      - One-home variant: one-home.md
+  - Concepts:
+      - architecture/index.md
       - Weekend home (the hub): houses/weekend-house.md
       - Main home: houses/main-house.md
+  - Guides:
       - "Runbook: weekend home": runbooks/weekend-house.md
       - "Runbook: main home": runbooks/main-house.md
-      - "Runbook: new Proxmox host": runbooks/host-swap.md
-      - Roadmap: roadmap.md
-  - One-home variant: one-home.md
-  - Infrastructure:
-      - platform/index.md
-      - Network: platform/network.md
-      - Remote access (Tailscale): platform/remote-access.md
-      - Public names (Cloudflare): platform/public-access.md
-      - Backups and power: platform/backups.md
-      - Alerts: platform/alerts.md
-  - Smart home:
-      - automation/index.md
-      - Home Assistant: automation/home-assistant.md
-      - Apple Home and HomeKit Bridge: automation/apple-home.md
-      - Cameras: data/cameras.md
-      - Weather station: data/weather.md
-      - Radio (ADS-B and APRS): extras/radio.md
-      - Optional projects: extras/optional.md
-  - Data and reports:
-      - data/index.md
-      - InfluxDB and Grafana: data/grafana.md
-      - Entity service: data/entities.md
-      - Daily and weekly digests: data/digests.md
-  - Parts and costs:
+      - Infrastructure:
+          - platform/index.md
+          - Network: platform/network.md
+          - Remote access (Tailscale): platform/remote-access.md
+          - Public names (Cloudflare): platform/public-access.md
+      - Smart home:
+          - automation/index.md
+          - Home Assistant: automation/home-assistant.md
+          - Apple Home and HomeKit Bridge: automation/apple-home.md
+          - Cameras: data/cameras.md
+          - Weather station: data/weather.md
+          - Radio (ADS-B and APRS): extras/radio.md
+          - Optional projects: extras/optional.md
+      - Data and reports:
+          - data/index.md
+          - InfluxDB and Grafana: data/grafana.md
+          - Entity service: data/entities.md
+          - Daily and weekly digests: data/digests.md
+  - Reference:
       - Bill of materials: bom.md
       - Running costs: costs.md
-  - Lessons learned: lessons.md
+  - Operations:
+      - Backups and power: platform/backups.md
+      - Alerts: platform/alerts.md
+      - "Runbook: new Proxmox host": runbooks/host-swap.md
+      - Lessons learned: lessons.md
+  - Project:
+      - project/index.md
+      - Roadmap: roadmap.md
 
 validation:
   anchors: warn
