@@ -28,7 +28,7 @@ flowchart LR
 ```
 
 - **The camera:** a Reolink TrackMix WiFi, a 4K fixed wide lens plus a 6x zoom lens that pans 355° and tilts 90°, on a corner bracket tight under the shed's eave.
-- **The tracker:** one Python service in a small LXC on the house's Proxmox host. It reads the feeds, moves the camera through Reolink's HTTP API, writes InfluxDB and the NAS at the hub over Tailscale, and serves a status page with Live, Map, Review, Calibrate, Logs and Settings tabs. A merge to `main` deploys itself within 5 minutes and rolls back if the new release isn't healthy.
+- **The tracker:** one Python service in a small LXC on the house's Proxmox host. It reads the feeds, moves the camera through Reolink's HTTP API, writes InfluxDB and the NAS at the hub over Tailscale, and serves a status page with Live, Map, Review, Calibrate, 3D, Logs and Settings tabs. A merge to `main` deploys itself within 5 minutes and rolls back if the new release isn't healthy.
 - **One camera, many jobs:** every job asks the tracker's camera driver for the camera, in one order: a calibration sweep that has started, a storm, a satellite pass, a plane pass, the garden picture, sunset pictures, other sweeps, then the meteor watch. A more important job takes the camera over at once.
 - **Home Assistant:** supplies the [Tempest](weather.md)'s lightning and rain, and pushes the tracker's health alerts (and "tracker silent" when its heartbeat stops).
 
@@ -70,11 +70,18 @@ The answers feed two loops. Each found plane trims the next pass's aim and tells
 
 ## Calibration
 
+[![The 3D calibration view in Orbit: the lidar yard colored by ground, buildings and trees, with a still in front of the lens and the tie points' rays](../assets/sky-cam/calibrate3d-orbit.jpg)](../assets/sky-cam/calibrate3d-orbit.jpg)
+
 The camera's pan and tilt sensors don't say where it points in the sky, so the tracker fits a camera model: the lens's width and distortion at each zoom, and the mount's pointing terms as a telescope uses them. It's anchored to something independent of the camera: the true skyline of rooftops and trees around the shed, from the USGS 3DEP lidar point cloud.
 
 - **Observations:** a Calibrate run (the button, a clear morning until each preset has enough stills, then weekly) visits every preset at two tilts and steps the zoom. Each still's skyline is traced and fitted against the lidar; stills from several runs are combined so clouds drop out, and Claude checks each trace. Stars, planets, the Sun and the Moon add points with exactly known places, and tie points can be placed by hand in a 3D view of the lidar and the stills. Matches between neighboring stills where they overlap tie the presets to each other.
 - **The fit:** one robust least-squares fit over all of it, with held-out checks. A fit that passes the checks becomes a proposed camera version, shown with each still's overlay against the camera in use.
+- **The 3D view:** the lidar scene drawn through the calibrated camera. From the lens, the lidar points, roof edges and the traced skyline sit on top of a kept still, so a wrong fit shows at a glance; in Orbit (above), the yard is seen from outside with each still's view and the tie points' rays. Tie points and stretches where the lidar is out of date are marked there.
 - **Approve:** approving a version makes it the one camera everything uses: steering, the review rings, plane sizes, the overlays and the pass filter. The rooftop line is the lidar skyline seen from the approved lens position. Any earlier version can be rolled back to.
+
+[![The Airspace view, where the Sky Cam can spot a light plane: the airspace where a Cessna-size plane shows big enough, with the 500 and 1,000 ft rings and the reviewed passes as dots](../assets/sky-cam/airspace.jpg)](../assets/sky-cam/airspace.jpg)
+
+The same 3D page's **Airspace** view draws the spotting volume through the approved camera: the airspace where a light plane shows big enough with the most zoom that still holds it, above the rooftops in use, with every reviewed pass as a dot (green seen, red missed in clear sky, gray above the clouds).
 
 ## Mounting
 
