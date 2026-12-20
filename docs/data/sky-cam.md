@@ -28,7 +28,7 @@ flowchart LR
 ```
 
 - **The camera:** a Reolink TrackMix WiFi, a 4K fixed wide lens plus a 6x zoom lens that pans 355° and tilts 90°, on a corner bracket tight under the shed's eave.
-- **The tracker:** one Python service in a small LXC on the house's Proxmox host. It reads the feeds, moves the camera through Reolink's HTTP API, writes InfluxDB and the NAS at the hub over Tailscale, and serves a status page with Live, Map, Review, Calibrate, Logs and Settings tabs. A merge to `main` deploys itself within 5 minutes and rolls back if the new release isn't healthy.
+- **The tracker:** one Python service in a small LXC on the house's Proxmox host. It reads the feeds, moves the camera through Reolink's HTTP API, writes InfluxDB and the NAS at the hub over Tailscale, and serves a status page with Live, Map, Review, Calibrate, 3D, Logs and Settings tabs. A merge to `main` deploys itself within 5 minutes and rolls back if the new release isn't healthy.
 - **One camera, many jobs:** every job asks the tracker's camera driver for the camera, in one order: a calibration sweep that has started, a storm, a satellite pass, a plane pass, the garden picture, sunset pictures, other sweeps, then the meteor watch. A more important job takes the camera over at once.
 - **Home Assistant:** supplies the [Tempest](weather.md)'s lightning and rain, and pushes the tracker's health alerts (and "tracker silent" when its heartbeat stops).
 

@@ -20,7 +20,7 @@ flowchart TB
     cam["Reolink TrackMix<br/>zoom lens and wide lens"]
     subgraph ct101["Tracker LXC"]
       tracker["The tracker<br/>app.py and its parts"]
-      page["Status page :8080<br/>Live, Map, Review,<br/>Calibrate, Logs, Settings"]
+      page["Status page :8080<br/>Live, Map, Review,<br/>Calibrate, 3D, Logs, Settings"]
       state[("Tracker state<br/>sky model, camera versions,<br/>review.db with each verdict,<br/>observations.db")]
     end
   end
