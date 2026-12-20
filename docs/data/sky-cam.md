@@ -2,10 +2,12 @@
 
 ![Sky Cam logo](../assets/sky-cam/logo.svg){ .hero-logo width="160" }
 
-A pan-tilt camera on the shed at the [main home](../houses/main-house.md) that photographs storms as they come in and low planes as they pass, and watches the garden the rest of the time. A small tracker works out where to look and tells [Home Assistant](../automation/home-assistant.md), which aims the camera and takes the pictures. Storms become time-lapses in the evening weather report, and every plane pass is checked so the tracker learns what the camera can really see.
+A pan-tilt camera on the shed at the [main home](../houses/main-house.md) that photographs storms as they come in and low planes as they pass, and watches the garden the rest of the time. A small tracker decides where to look, moves the camera itself, takes the pictures, and checks each plane pass so it learns what the camera can really see. Storms become time-lapses in the evening weather report.
 
 !!! note "Status (Dec 2026)"
-    The camera is on the shed and in Home Assistant, and the tracker is running. The plane filter is being tuned from the review answers. The dashboards below show sample data.
+    The camera is on the shed and the tracker drives it end to end: storms, plane passes, the garden picture, sunsets and the night sky. Home Assistant only supplies the weather station's lightning and rain and sends the alerts. The camera is calibrated against a lidar skyline, and passes steer the zoom lens straight to each plane. The dashboards below show sample data.
+
+Every step as a flowchart: [Sky Cam: how it works](sky-cam-flows.md).
 
 ## How it fits together
 
@@ -14,22 +16,27 @@ flowchart LR
   R[NWS radar storm cells] --> T
   A[ADS-B feeds] --> T
   M[METAR cloud ceiling] --> T
-  T[Sky tracker<br/>small LXC on Proxmox] -- webhook: storm, plane, moon --> HA[Home Assistant]
-  HA -- aim preset, take stills --> C[Reolink TrackMix<br/>wide + zoom lens]
-  C --> N[NAS: stills and time-lapses]
-  HA --> I[InfluxDB] --> G[Grafana: Sky Cam dashboards]
+  O[Satellite orbits] --> T
+  L[USGS lidar skyline] --> T
+  HA[Home Assistant] -- lightning, rain --> T
+  T[Sky tracker<br/>small LXC on Proxmox] -- heartbeat, health --> HA
+  T -- pan, tilt, zoom, stills --> C[Reolink TrackMix<br/>wide + zoom lens]
+  T <-- crops and stills, verdicts --> CL[Claude]
+  T --> N[NAS: stills and bursts]
+  T --> I[InfluxDB] --> G[Grafana: Sky Cam dashboards]
   N --> D[Weather report and digest]
 ```
 
-- **The camera:** a Reolink TrackMix WiFi, a 4K fixed wide lens plus a 6x zoom lens that pans 355° and tilts 90°, on a corner bracket tight under the shed's eave. Home Assistant's built-in Reolink integration drives it.
-- **The tracker:** one Python service, standard library only, in a small LXC on the house's Proxmox host. It tracks storms and planes, publishes the moon's position for calibration, and serves a live status page.
-- **Home Assistant:** turns storm mode on and off, picks the preset nearest the target's bearing, and takes the pictures.
+- **The camera:** a Reolink TrackMix WiFi, a 4K fixed wide lens plus a 6x zoom lens that pans 355° and tilts 90°, on a corner bracket tight under the shed's eave.
+- **The tracker:** one Python service in a small LXC on the house's Proxmox host. It reads the feeds, moves the camera through Reolink's HTTP API, writes InfluxDB and the NAS at the hub over Tailscale, and serves a status page with Live, Map, Review, Calibrate, Logs and Settings tabs. A merge to `main` deploys itself within 5 minutes and rolls back if the new release isn't healthy.
+- **One camera, many jobs:** every job asks the tracker's camera driver for the camera, in one order: a calibration sweep that has started, a storm, a satellite pass, a plane pass, the garden picture, sunset pictures, other sweeps, then the meteor watch. A more important job takes the camera over at once.
+- **Home Assistant:** supplies the [Tempest](weather.md)'s lightning and rain, and pushes the tracker's health alerts (and "tracker silent" when its heartbeat stops).
 
 ## Storms
 
 [![The Sky Cam storms dashboard: each storm-mode session as a time-lapse, with the radar report under each frame](../assets/sky-cam/storms.jpg)](../assets/sky-cam/storms.jpg)
 
-Every 2 minutes the tracker fetches the NWS storm attribute feed (from the Iowa Environmental Mesonet) and follows each cell across scans with the radar cell tracking from [Coconut Barometer](https://areed145.github.io/coconut-barometer/radar/). A cell of 50 dBZ or more, moving steadily, whose path comes within 10 km in the next hour turns **storm mode** on.
+Every 2 minutes the tracker fetches the NWS storm attribute feed (from the Iowa Environmental Mesonet) and follows each cell across scans with the radar cell tracking from [Coconut Barometer](https://areed145.github.io/coconut-barometer/radar/). Storm mode is on while a cell of 50 dBZ or more, moving steadily, will come within 10 km in the next hour, or a cell is in the camera's view. The zoom lens turns to the preset nearest the storm, and both lenses take pictures:
 
 | Situation | A picture every |
 |---|---|
@@ -38,36 +45,49 @@ Every 2 minutes the tracker fetches the NWS storm attribute feed (from the Iowa 
 | Lightning within 10 km (from the [Tempest](weather.md)) | 10 s |
 | Night | 60 s, only while lightning is within 25 km |
 
-At 8 PM each storm becomes an MP4 time-lapse, and the weather report shows four stills (arrival, the strongest radar moment, peak lightning and clearing). Grafana's **Sky Cam storms** dashboard plays each session with the nearest radar report under every frame, and charts each cell's distance, ETA and reflectivity beside the lightning.
+In the evening each storm becomes an MP4 time-lapse, and the weather report shows four stills (arrival, the strongest radar moment, peak lightning and clearing). Grafana's **Sky Cam storms** dashboard plays each session with the nearest radar report under every frame, and charts each cell's distance, ETA and reflectivity beside the lightning.
 
 ## Planes
 
 [![What the Sky Cam is watching: the camera's view, the blocked arc, the tracker's aim, and planes colored by altitude](../assets/sky-cam/map.jpg)](../assets/sky-cam/map.jpg)
 
-Every 5 seconds the tracker reads free ADS-B feeds within 15 nautical miles and projects each plane ahead. It sends the camera only to a plane that will, in the next 90 seconds, be above the rooftops in that direction, inside the frame, and big enough in the picture to see (wingspan over slant range, at least a few pixels). A plane above the cloud ceiling (from the nearest airport's METAR) counts as clouded out.
+Every 5 seconds the tracker reads free ADS-B feeds within 15 nautical miles and projects each plane ahead. A plane counts as a pass when, in the next 90 seconds, it will be above the rooftops in that direction, inside the frame, away from the sun, and big enough in the picture to see (wingspan over slant range; at night any plane, since it shows as its lights). A plane above the cloud ceiling (from the nearest airport's METAR) counts as clouded out.
+
+For each pass the tracker picks one moment: where the plane will be biggest in the picture, with room over the rooftops. Once the camera is calibrated, the zoom lens steers straight to that spot, zooms as far as it can while the plane is still sure to be in the frame, and takes a burst there with a short shutter. Before that, it uses the nearest preset. The fixed wide lens watches the plane meanwhile and corrects the aim if ADS-B is late. Each burst is also stacked into one sharper picture of the plane.
 
 [![Plane passes: each pass's burst of zoom pictures with what ADS-B predicted and the review answer](../assets/sky-cam/planes.jpg)](../assets/sky-cam/planes.jpg)
 
-Each pass is a burst of 15 zoom pictures. Grafana's **Sky Cam planes** dashboard shows every burst with the plane's type, bearing, elevation, distance and predicted size, and the answer from review.
+Grafana's **Sky Cam planes** dashboard shows every burst with the plane's type, bearing, elevation, distance and predicted size, Claude's verdict and the review answer.
 
-## Review and calibration
+## Review
 
-A pass is a prediction, so each one is checked two ways:
+A pass is a prediction, so each one is checked:
 
-- **By a person:** the status page's review queue shows the pictures with a ring where the plane should be. Answer Plane seen or No plane, and click the plane to record how far off the ring was.
-- **By Claude:** every hour, the digest container finds the frame with the biggest small change in the sky and asks Claude whether an aircraft is visible, given what ADS-B predicted.
+- **By Claude:** right after the pass, Claude looks at two crops around where the plane should be and says whether it's there, or whether roofs, clouds, a bird or empty sky explain it. The verdict goes onto the pass's record and its review card. It never tunes anything.
+- **By a person:** the status page's Review tab shows each pass's pictures with a ring where the plane should be, the stacked picture and Claude's verdict. Answer Plane seen or No plane, and click the plane to record how far off the ring was; a mark that doesn't move along the plane's track is taken for a bird. The tracker also looks for a speck that sits at the same offset in most of the pictures and offers it as the mark.
 
-The tracker keeps a **sky model**: the rooftop line around the camera, each preset's real bearing, the middle of the frame and the smallest visible plane. A nightly refit proposes changes from the review answers, and a weekly sweep traces the skyline from fresh zoom stills to catch a bumped camera. Nothing changes until it's approved on the status page, and every approval can be rolled back. A 3D view draws the spotting volume, the rooftops and every reviewed pass.
+The answers feed two loops. Each found plane trims the next pass's aim and tells auto zoom how much error to allow. And every night a refit proposes new filter values (the smallest visible plane, the farthest distance, the margin over the rooftops) from what was seen and what wasn't. Nothing changes until it's approved on the status page, and every approval can be rolled back.
+
+## Calibration
+
+The camera's pan and tilt sensors don't say where it points in the sky, so the tracker fits a camera model: the lens's width and distortion at each zoom, and the mount's pointing terms as a telescope uses them. It's anchored to something independent of the camera: the true skyline of rooftops and trees around the shed, from the USGS 3DEP lidar point cloud.
+
+- **Observations:** a Calibrate run (the button, a clear morning until each preset has enough stills, then weekly) visits every preset at two tilts and steps the zoom. Each still's skyline is traced and fitted against the lidar; stills from several runs are combined so clouds drop out, and Claude checks each trace. Stars, planets, the Sun and the Moon add points with exactly known places, and tie points can be placed by hand in a 3D view of the lidar and the stills. Matches between neighboring stills where they overlap tie the presets to each other.
+- **The fit:** one robust least-squares fit over all of it, with held-out checks. A fit that passes the checks becomes a proposed camera version, shown with each still's overlay against the camera in use.
+- **Approve:** approving a version makes it the one camera everything uses: steering, the review rings, plane sizes, the overlays and the pass filter. The rooftop line is the lidar skyline seen from the approved lens position. Any earlier version can be rolled back to.
 
 ## Mounting
 
 [![The camera on the shed's corner bracket, with plan and side views of what it can see](../assets/sky-cam/mounting.jpg)](../assets/sky-cam/mounting.jpg)
 
 - **Upright, under the eave:** Reolink says to mount the TrackMix upright only, and the eave keeps the rain off. No hood, because a hood cuts off the sky when the camera aims level.
-- **How high it sees:** the zoom lens tilts to about level, and at 1x its frame reaches about 25° above the horizon. That's enough for an incoming shelf cloud and storm towers, but not straight overhead.
-- **Finding north:** the camera doesn't know which way it faces. Calibrate the pan sensor against two or three landmarks on a satellite map, or against the moon, whose azimuth the tracker publishes.
+- **How high it sees:** the zoom lens tilts to about level, and at 1x its frame reaches about 25° above the horizon. That's enough for an incoming shelf cloud and storm towers, but not straight overhead. A wedge that tips the camera back about 25° is planned, so the zoom lens can look higher; the tracker already aims and levels the pictures through it.
 - **Night:** infrared off. City sky glow lights the clouds enough for lightning, and rain reflects the infrared.
+
+## The night sky
+
+After dark the tracker works out which bright satellites (the space stations and about 150 others) cross the camera's sky in sunlight, and shoots each pass with a trail picture. On clear nights an optional meteor watch rests on one preset and looks for streaks between other jobs.
 
 ## The garden between storms
 
-The stock-tank beds sit below the camera, so it watches them when no storm is near: one picture a day at 5 PM for a monthly growth time-lapse, a few lines from Claude in the weekly digest on what's flowering, and a push when an animal is in the beds at night.
+The stock-tank beds sit below the camera, so it watches them when no storm is near: one picture a day timed to the sun so the light stays the same through the year, sunset stills for the weekly highlights, a few lines from Claude in the weekly digest on what's flowering, and a push when an animal is in the beds at night.
