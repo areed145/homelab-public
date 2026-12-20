@@ -79,9 +79,9 @@ The camera's pan and tilt sensors don't say where it points in the sky, so the t
 - **The 3D view:** the lidar scene drawn through the calibrated camera. From the lens, the lidar points, roof edges and the traced skyline sit on top of a kept still, so a wrong fit shows at a glance; in Orbit (above), the yard is seen from outside with each still's view and the tie points' rays. Tie points and stretches where the lidar is out of date are marked there.
 - **Approve:** approving a version makes it the one camera everything uses: steering, the review rings, plane sizes, the overlays and the pass filter. The rooftop line is the lidar skyline seen from the approved lens position. Any earlier version can be rolled back to.
 
-[![Where the Sky Cam can spot a light plane: the airspace where a Cessna-size plane shows big enough, with the 500 and 1,000 ft rings and the reviewed passes as dots](../assets/sky-cam/spotting-volume.jpg)](../assets/sky-cam/spotting-volume.jpg)
+[![The Airspace view, where the Sky Cam can spot a light plane: the airspace where a Cessna-size plane shows big enough, with the 500 and 1,000 ft rings and the reviewed passes as dots](../assets/sky-cam/airspace.jpg)](../assets/sky-cam/airspace.jpg)
 
-A second 3D view draws the spotting volume: the airspace where a light plane shows big enough, above the rooftops in use, with every reviewed pass as a dot (green seen, red missed in clear sky, gray above the clouds).
+The same 3D page's **Airspace** view draws the spotting volume through the approved camera: the airspace where a light plane shows big enough with the most zoom that still holds it, above the rooftops in use, with every reviewed pass as a dot (green seen, red missed in clear sky, gray above the clouds).
 
 ## Mounting
 
