@@ -118,6 +118,9 @@ Pictures come from the makers' sites and are there to show what each thing looks
 | 1 | ![](assets/products/rachio-3.jpg){ .bom-thumb loading=lazy } Rachio 3 (8 zones) | |
 | 1 | ![](assets/products/roku-streambar.jpg){ .bom-thumb loading=lazy } TCL Roku TV + Roku Streambar Pro; outdoor TV + Roku Soundbar | |
 | 1 | ![](assets/products/eufy-solocam-e42.jpg){ .bom-thumb loading=lazy } eufy camera | Shed |
+| 1 | :material-cctv:{ .bom-icon } Reolink TrackMix WiFi | The [Sky Cam](data/sky-cam.md), on the shed |
+| 1 | :material-chip:{ .bom-icon } Raspberry Pi 5 (2 GB) with a PoE HAT | In the shed; runs the Sky Cam's tracker |
+| 1 | ![](assets/products/adsbx-blue.jpg){ .bom-thumb loading=lazy } [ADSBexchange Blue SDR](https://store.adsbexchange.com/) | The Sky Cam's ADS-B receiver, on that Pi |
 | 1 | ![](assets/products/tempest.jpg){ .bom-thumb loading=lazy } Tempest weather station + hub | Hub moves into the rack |
 | 2 | ![](assets/products/pura.jpg){ .bom-thumb loading=lazy } Pura diffusers | Stay in their own app |
 | 1 | ![](assets/products/govee-permanent.jpg){ .bom-thumb loading=lazy } Govee Permanent Outdoor Lights Pro, 200 ft (Matter) | Eaves |
