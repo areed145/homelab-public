@@ -18,6 +18,7 @@ Why GitHub issues rather than a notification app: they're free, they persist, th
 | Grafana | A house's HA stopped sending data | **GitHub direct**, so an HA outage can't hide itself |
 | [Main home](../houses/main-house.md) HA | [Weekend home](../houses/weekend-house.md) unreachable 10 minutes | Straight to GitHub, labeled for the weekend home |
 | Weekend home HA | The main home's Tailscale nodes off the tailnet 10 minutes | Straight to GitHub, labeled for the main home |
+| [Sky Cam](../data/sky-cam.md) tracker | One of its own checks failing, or no heartbeat for 20 minutes | Webhook → main home HA → phone push |
 | Scrutiny (planned) | Failing drive | Webhook → HA → issue |
 | NAS | Disk and system warnings | Email |
 

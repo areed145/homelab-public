@@ -4,12 +4,12 @@ The [Sky Cam](sky-cam.md) tracker as a set of flowcharts: what runs, when, and w
 
 ## The parts and what flows between them
 
-One service, the tracker in a small LXC on the main home's Proxmox host, does everything. It reads the outside feeds, decides what's worth a picture, moves the camera itself through the Reolink HTTP API, and writes what it saw to InfluxDB and the hub's NAS. Home Assistant only supplies the Tempest's lightning and rain, and pushes alerts to the phone.
+One service, the tracker on a Raspberry Pi 5 in the shed, does everything. It reads the Pi's own ADS-B receiver and the outside feeds, decides what's worth a picture, moves the camera itself through the Reolink HTTP API, and writes what it saw to InfluxDB and the hub's NAS. Home Assistant only supplies the Tempest's lightning and rain, and pushes alerts to the phone.
 
 ```mermaid
 flowchart TB
   subgraph feeds["Outside feeds"]
-    adsb["ADS-B<br/>adsb.lol, adsb.fi, airplanes.live"]
+    adsb["ADS-B, when the Pi's own is silent<br/>adsb.lol, adsb.fi, airplanes.live"]
     radar["NWS storm cells<br/>Iowa Mesonet"]
     metar["Nearest airport METAR<br/>cloud ceiling"]
     celes["CelesTrak orbits"]
@@ -18,21 +18,24 @@ flowchart TB
   subgraph main["Main home's LAN"]
     ha["Home Assistant<br/>Tempest lightning and rain;<br/>watchdog and tracker-silent alerts"]
     cam["Reolink TrackMix<br/>zoom lens and wide lens"]
-    subgraph ct101["Tracker LXC"]
+    subgraph pi["Raspberry Pi 5 in the shed"]
+      readsb["ADS-B receiver<br/>readsb, tar1090"]
       tracker["The tracker<br/>app.py and its parts"]
       page["Status page :8080<br/>Live, Map, Review,<br/>Calibrate, 3D, Logs, Settings"]
       state[("Tracker state<br/>sky model, camera versions,<br/>review.db with each verdict,<br/>observations.db")]
     end
+    tunnel["Small LXC on Proxmox<br/>Cloudflare Tunnel for the page"]
   end
   subgraph hub["The hub, over Tailscale"]
     influx[("InfluxDB")]
     nas[("NAS<br/>stills, bursts, garden")]
-    digest["Digest container<br/>time-lapse, reports"]
+    digest["Digest container<br/>storm videos, reports"]
     grafana["Grafana<br/>Sky Cam page"]
   end
   claude["Claude API"]
 
-  adsb --> tracker
+  readsb -- "planes, every 1 s" --> tracker
+  adsb -. "fallback, every 5 s" .-> tracker
   radar --> tracker
   metar --> tracker
   celes --> tracker
@@ -44,10 +47,12 @@ flowchart TB
   claude -- "verdict: seen, roofs, clouds, bird or empty;<br/>where the rooftops are in a still" --> tracker
   tracker <--> state
   tracker --> page
-  tracker -- "passes with Claude's verdict<br/>and your answer, storms, live map" --> influx
+  tunnel -- "from anywhere,<br/>behind Access" --> page
+  tracker -- "passes with Claude's verdict<br/>and your answer, storms,<br/>live map, timings" --> influx
   tracker -- "pictures (SMB)" --> nas
   influx --> grafana
   nas --> digest
+  digest -- "storm videos" --> grafana
 ```
 
 Claude does two jobs for the tracker, and both answers come back into it. For each pass, Claude checks the two crops, and its verdict goes onto the pass's InfluxDB point and into the review card beside your answer. It never tunes anything; only your answers do. For calibration, Claude looks once at each kept still and traces where the rooftops are, and the fit drops the traced columns that disagree with that ([Calibration](#calibration)). Separately, the digest container asks Claude about each burst on the NAS for the reports.
@@ -55,7 +60,7 @@ Claude does two jobs for the tracker, and both answers come back into it. For ea
 
 ## The core loop: what runs when
 
-`app.py` makes each part once and starts the loops. The 5 second aircraft look runs in the main thread, so a slow radar or METAR answer never delays it. Every background loop is supervised by `loops.py`: a failed round is logged and the next one comes as usual, and each round leaves a heartbeat for the watchdog.
+`app.py` makes each part once and starts the loops. The aircraft look (every second from the Pi's own receiver, every 5 seconds from an internet feed) runs in the main thread, so a slow radar or METAR answer never delays it. Every background loop is supervised by `loops.py`: a failed round is logged and the next one comes as usual, and each round leaves a heartbeat for the watchdog.
 
 ```mermaid
 flowchart TB
@@ -67,7 +72,7 @@ flowchart TB
 
   subgraph main["Main thread, every 1 s"]
     direction TB
-    due{"Aircraft look due?<br/>every 5 s"} -- yes --> look["sky.aircraft:<br/>fetch ADS-B, find passes,<br/>offer each new one"]
+    due{"Aircraft look due?<br/>1 s after the Pi's own feed answers,<br/>5 s after an internet one"} -- yes --> look["sky.aircraft:<br/>fetch ADS-B, find passes, offer each<br/>new one, and tell the pass being<br/>followed where its plane is now"]
     due -- no --> ping
     look --> ping{"Watchdog loop<br/>going round?"}
     ping -- yes --> wd["Ping systemd's watchdog"]
@@ -82,9 +87,12 @@ flowchart TB
     sunset["Sunset pictures"]
     night["Night sky: satellites and meteors"]
     health["Watchdog every minute"]
+    timing["Timings to InfluxDB every minute"]
   end
   bg --> loops
 ```
+
+InfluxDB writes go through a thread of their own, and the work after a pass (crops, stack, Claude's check, the Review row) through another, so neither holds up the camera. When the service stops, the last pass's work, the queued writes and the databases are finished first.
 
 `--once` runs one weather and aircraft round and prints it instead (the deploy's check).
 
@@ -94,7 +102,7 @@ From an ADS-B report to a card in the Review tab. `sky.py` decides which planes 
 
 ```mermaid
 flowchart TB
-  feed["Every 5 s: planes within 15 nm<br/>from the first feed that answers"] --> proj["Project each plane's track<br/>90 s ahead"]
+  feed["Every 1 s (5 s from an internet feed):<br/>planes within 15 nm from the first<br/>feed that answers, the Pi's own first"] --> proj["Project each plane's track<br/>90 s ahead"]
   proj --> visible{"Shows in the camera's sky?<br/>on its way in, over the rooftops by AIM_MARGIN,<br/>under the top of the picture, off the shed,<br/>away from the sun, at least MIN_PX big<br/>(any size at night), at least 10 s out"}
   visible -- no --> drop1(["Not a pass"])
   visible -- yes --> moment["Pick the one moment worth shooting:<br/>steerable: biggest in the picture with<br/>AIM_ROOM over the rooftops, then widest gap;<br/>presets: widest gap over the rooftops"]
@@ -113,16 +121,46 @@ flowchart TB
   direct --> shutter["Short shutter by day"]
   preset --> shutter
   shutter --> how{"Steered?"}
-  how -- yes --> burst["Hold, re-aim on the wide lens's fix,<br/>then a burst around the moment"]
+  how -- yes --> hold["Hold there, and keep the aim right<br/>(next chart)"]
+  hold --> burst["A burst around the moment,<br/>a picture every 0.5 s"]
   how -- no --> sched["A still every 2 s from 13 s before<br/>until it leaves; next preset once<br/>it's 30 degrees off"]
+  hold -- "plane lost,<br/>4 looks in a row" --> home
   burst --> stop
-  sched --> stop{"A storm, a better plane,<br/>or the plane dropped?"}
+  sched --> stop["Ends when the pictures are done, or early<br/>for a storm or a better plane"]
   stop --> home["Exposure back, zoom 1x, Garden;<br/>release the camera"]
-  home --> finish["Finish: stack the burst, Claude checks<br/>the two crops, verdict onto the same point"]
-  finish --> queue["Into the review queue<br/>(needs both review pictures)"]
+  home --> finish["After-pass worker: stack the burst, Claude<br/>checks the two crops (when it took both),<br/>verdict onto the same point"]
+  finish --> queue["Into the review queue,<br/>with whatever pictures it took"]
 ```
 
-The four review pictures are frames 5, 7, 9 and 11: 5 s before the moment, at it, 5 s after and 10 s after. A plane that turns out of its planned path is dropped and the camera stops waiting for it.
+The four review pictures are frames 5, 7, 9 and 11. On a steered pass they're the burst's start, the moment, halfway out and the burst's end; on presets, 5 s before the moment, at it, 5 s after and 10 s after.
+
+### When the plane turns
+
+While the camera waits for the burst, each ADS-B look goes to the pass (`sky.keep_following`, `passes.track`), so the aim, the burst and the review ring go by the plane's latest position, and the plan changes in place without giving up the camera.
+
+```mermaid
+flowchart TB
+  look["Each look: the plane's latest position"] --> shows{"Will it still show at<br/>the planned moment?"}
+  shows -- yes --> better{"A better moment? It clears the rooftops<br/>by REAIM_GAIN (3 degrees) more than<br/>the plan's own moment does now"}
+  better -- yes --> newplan["The plan moves to it:<br/>new moment, new zoom"]
+  better -- no --> keep["The plan stands"]
+  shows -- no --> out{"Any moment left, on the way in<br/>or on the way out?"}
+  out -- yes --> newplan2["The plan moves to it<br/>(on the way out, a burst of<br/>at most 2.5 s each side)"]
+  out -- no --> lost{"4 looks in a row<br/>(LOST_LOOKS)?"}
+  lost -- yes --> drop(["Dropped: back to Garden"])
+  lost -- no --> keep
+  newplan --> aim
+  newplan2 --> aim
+  keep --> aim{"Move the lens again?<br/>the turn moved the aim 1 degree (RESTEER_MIN),<br/>the wide lens sees it 0.4 degrees off (REFINE_MIN),<br/>or the last move ran out of time"}
+  aim -- yes --> steer["Steer to it"]
+  aim -- no --> wait["Hold still"]
+  steer --> lead{"1.5 s to the burst<br/>(REFINE_LEAD)?"}
+  wait --> lead
+  lead -- no --> look
+  lead -- yes --> burst(["The plan is fixed: the burst"])
+```
+
+The wide lens turns with the zoom lens, so its stills count only when a fitted camera version places it on the head, and only stills from one pose are compared.
 
 ## Who gets the camera
 
@@ -174,7 +212,11 @@ flowchart TB
   r20 --> save
   r60 --> save
   rn --> save
-  save --> digest["Digest container makes the time-lapse<br/>and the report's four stills"]
+  save --> digest["Digest container makes the storm's videos<br/>(hourly) and the report's four stills"]
+  digest --> grafana["Grafana's Storm pictures panel<br/>plays the videos"]
+  digest --> done{"48 h after the storm: videos made<br/>and complete, report stills copied?"}
+  done -- yes --> gone["The hub's Proxmox host deletes the stills<br/>the videos hold, hourly"]
+  done -- no --> keep(["Kept, and checked again;<br/>30 days at most"])
 ```
 
 The lightning and rain come from the Tempest through HA.
@@ -187,14 +229,18 @@ Your answers in the Review tab feed two loops: a fast one that trims the very ne
 flowchart TB
   pass["A followed pass"] --> card["Review card: four pictures with the ring,<br/>crops, stacked picture, Claude's verdict"]
   card --> speck["Speck tracking: a speck at the same offset<br/>from the ring in 3 of the 4 pictures"]
+  speck --> trust{"Claude saw a plane? Or it didn't say,<br/>and the plane was under<br/>the clouds by day?"}
+  trust -- no --> notused(["Shown on the card,<br/>not learned from"])
   card --> you["You: Plane seen or No plane,<br/>and a mark on the plane"]
   you --> trackchk{"Mark moved along the<br/>plane's track?"}
   trackchk -- no --> bird(["Kept, but not used:<br/>most likely a bird"])
   trackchk -- yes --> miss
-  speck --> miss["A miss: how far the plane was<br/>from the ring, across and up"]
+  trust -- yes --> miss["A miss: how far the plane was<br/>from the ring, across and up"]
+  miss --> far{"Over 15 degrees<br/>(AIM_MISS_MAX)?"}
+  far -- yes --> ignored(["Ignored: a turn,<br/>or another plane"])
 
   subgraph fast["Fast loop: aim feedback (aim.py)"]
-    miss --> fb["Last 40 misses a preset;<br/>steered passes on their own"]
+    far -- no --> fb["Last 40 misses a preset;<br/>steered passes on their own"]
     fb --> trim["Once 3 agree: the next pass aims by<br/>their median (at most 3 degrees off)"]
     fb --> err["Auto zoom leaves room for<br/>the aim error the misses show"]
   end
@@ -230,7 +276,7 @@ flowchart TB
   clear --> lidar
   weekly --> lidar
   lidar -- no --> nolidar(["Fails: build the lidar skyline first"])
-  lidar -- yes --> sweep["Guided sweep (job calibrate):<br/>each sky preset at the top tilt and tipped down,<br/>Garden, the wide lens, the zoom ladder"]
+  lidar -- yes --> sweep["Guided sweep (job calibrate):<br/>each sky preset at the top tilt and tipped down,<br/>both lenses at each stop, then the zoom ladder"]
   sweep --> keep["Keep each still: last 5 runs<br/>from the same spot per preset"]
 
   subgraph obs["Observations for the fit"]
@@ -242,6 +288,7 @@ flowchart TB
     sights["Sun and Moon sightings:<br/>clear sky, camera free, every 30 min"]
     ties["Tie points you place<br/>in the 3D view"]
     pairs["Overlap matches: the same spot<br/>in two neighboring stills"]
+    zoomlad["Zoom ladder, 1x to 6x: each still matched<br/>onto the one below gives every step's<br/>width, middle and distortion"]
   end
   keep --> stills
   stills --> comp
@@ -254,6 +301,8 @@ flowchart TB
   ties --> fit
   keep --> pairs
   pairs --> fit
+  keep --> zoomlad
+  zoomlad --> fit
   fitagain["Fit again button"] --> fit
 ```
 
@@ -265,12 +314,12 @@ flowchart TB
   enough -- no --> waitmore(["Wait: says how many more"])
   enough -- yes --> start["Start from the approved camera"]
   start --> gate["Cloud gate: drop columns more than<br/>2 degrees off each still's own rooftop line"]
-  gate --> lm["Joint fit: robust least squares<br/>over the terms the data can tell apart"]
+  gate --> lm["Joint fit of both lenses: robust least squares<br/>over the terms the data can tell apart;<br/>the wide lens as an offset on the head"]
   lm --> odd["Leave out stills that don't fit<br/>with the rest, and fit again"]
-  odd --> moved{"Lens spot moved<br/>0.3 m or more?"}
+  odd --> moved{"Lens spot moved 0.3 m or more,<br/>and rebuilds on here?"}
   moved -- yes --> rebuild["Rebuild the lidar skyline there<br/>(its own service)"]
   rebuild --> lm
-  moved -- no --> checks{"Checks: terms within physical bounds, and<br/>held-out miss 1 degree or less, or 1 degree<br/>better than the camera in use, or the zoomed<br/>pictures fixed with the rest no worse"}
+  moved -- no --> checks{"Checks: terms within physical bounds, and<br/>held-out miss 1 degree or less, or 1 degree<br/>better than the camera in use, or the zoomed<br/>pictures fixed with the rest no worse, or the wide<br/>lens on the head for the first time, no worse"}
   checks -- fails --> roofmoved{"Rooftop line from the<br/>lidar moved anyway?"}
   roofmoved -- no --> keepit(["Verdict keep: the camera in use stays"])
   roofmoved -- yes --> waiting
@@ -284,14 +333,15 @@ flowchart TB
   review --> choice{"You"}
   choice -- Approve --> approve["Version N becomes the camera in use"]
   choice -- Reject --> reject(["Proposal dropped"])
-  rollback["Roll back to any earlier version"] --> handover
-  approve --> handover["Hand over: north offset, middle, tilt scale,<br/>zoom profile and preset bearings into the sky model"]
+  rollback["Roll back to any earlier version"] --> site
+  approve --> site["The lens position goes into site.json,<br/>the one core config"]
+  site --> handover["Hand over: north offset, middle, tilt scale,<br/>zoom profile and preset bearings into the sky model"]
   handover --> roof["Rooftop line set: the lidar skyline seen from<br/>the approved lens spot, raised to what the<br/>kept stills show"]
-  roof --> relocate["Lens moved 0.3 m or more?<br/>Rebuild the lidar skyline there"]
+  roof --> relocate["Lens moved 0.3 m or more?<br/>Rebuild the lidar skyline there,<br/>where rebuilds are on"]
   relocate --> inuse["geometry.in_use: steering, review rings,<br/>plane sizes, overlays, the pass filter,<br/>sightings and the 3D view all use it"]
 ```
 
-Overlap matches tie neighboring stills to each other where they overlap, so they pin the pan scale, roll, lens width and distortion without the lidar; the lidar and the stars still set north. The rooftop line changes only on Approve, Roll back, or a lidar rebuild; between those, the 2 minute tick leaves it alone. A wedge set by hand is a camera version like any other: it waits for Approve, and the next Calibrate fits the real wedge from there. A restart keeps a waiting proposal that passed the checks when it was made, including one offered as an improvement. The page's nudge arrows only check how far off a still looks; they don't change the camera.
+The lidar rebuild runs as a service of its own, and it's off on the Pi for now to save memory, so the skyline stays as it was built before the move. Overlap matches tie neighboring stills to each other where they overlap, so they pin the pan scale, roll, lens width and distortion without the lidar; the lidar and the stars still set north. The rooftop line changes only on Approve, Roll back, or a lidar rebuild; between those, the 2 minute tick leaves it alone. A wedge set by hand is a camera version like any other: it waits for Approve, and the next Calibrate fits the real wedge from there. A restart keeps a waiting proposal that passed the checks when it was made, including one offered as an improvement. The page's nudge arrows only check how far off a still looks; they don't change the camera.
 
 ## The night sky
 
@@ -321,22 +371,23 @@ A merge to main reaches the camera within about 5 minutes, and rolls itself back
 
 ```mermaid
 flowchart TB
-  merge["Merge to main"] --> timer["Autodeploy timer, every 5 min:<br/>pull main"]
+  merge["Merge to main"] --> timer["Autodeploy timer on the Pi,<br/>every 5 min: pull main"]
   timer --> changed{"the tracker's code changed?"}
   changed -- no --> nothing(["Nothing to do"])
-  changed -- yes --> release["A new release, beside the old one"]
+  changed -- yes --> on{"A calibration fit running?"}
+  on -- yes --> off(["Wait: the next run deploys it"])
+  on -- no --> release["A new release, beside the old one"]
   release --> check{"It imports, and one<br/>round runs (--once)?"}
   check -- no --> fail(["Deploy fails; the old release keeps running"])
   check -- yes --> switch["Point the current link at it,<br/>restart the tracker"]
   switch --> healthy{"Healthy within 90 s?"}
-  healthy -- no --> back["current goes back to the release before"]
+  healthy -- no --> back["current goes back to the release before;<br/>that commit isn't tried again"]
   healthy -- yes --> running["Running: the page shows the new version"]
 
   running --> wd["Watchdog, every minute"]
-  wd --> checks{"ADS-B feed, InfluxDB writes,<br/>camera answering and moving,<br/>radar scans, tracker loop,<br/>background loops"}
+  wd --> checks{"ADS-B feed, InfluxDB writes,<br/>camera answering and moving,<br/>radar scans, tracker loop,<br/>background loops, state files"}
   checks -- "a check starts failing" --> push["Webhook to HA: phone push;<br/>again every 12 h while it lasts"]
   checks -- "working again" --> okpush["A working again push replaces it"]
   hb["Moon heartbeat every 5 min"] --> silent{"HA hears nothing<br/>for 20 min?"}
   silent -- yes --> trackersilent["HA pushes tracker silent"]
 ```
-

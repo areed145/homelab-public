@@ -62,7 +62,7 @@ The weather hub is Wi-Fi only, so in the rack it just needs power and a good sig
 | Climate | ecobee thermostat + 3 room sensors |
 | Water | Rachio 3 (8 zones); 3 Eve Water Guards planned (attic water heater, washer, kitchen sink) |
 | Media | TCL Roku TV, Roku Streambar Pro, outdoor TV with a Roku Soundbar |
-| Cameras | One [eufy](../data/cameras.md) camera in the shed |
+| Cameras | One [eufy](../data/cameras.md) camera in the shed; the [Sky Cam](../data/sky-cam.md), a Reolink TrackMix on the shed, driven by a Raspberry Pi 5 with its own ADS-B receiver |
 | Weather | [Tempest](../data/weather.md) station and hub |
 | Lighting | Govee Permanent Outdoor Lights Pro along the eaves (Matter) |
 | Hubs | Apple TV and HomePod mini (Thread border routers), HomeView |
