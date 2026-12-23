@@ -10,6 +10,7 @@ Every diagram on this page is drawn with Mermaid, so you can copy the source int
 ```mermaid
 flowchart TB
   subgraph main["Main home"]
+    sky["Sky Cam tracker<br/>Raspberry Pi 5 in the shed<br/>own ADS-B receiver"]:::compute
     mapple["Apple Home<br/>HomeView · Apple TV · HomePod mini"]:::apple
     mha["Proxmox on the NUC 7<br/>Home Assistant VM<br/>subnet router · since Dec 13, 2026"]:::core
     mapple --- mha
@@ -46,6 +47,10 @@ flowchart TB
   mha ==>|"VM backups · SMB only"| nas
   nas -->|encrypted| b2
   mha ==>|"history · InfluxDB port only"| influx
+  mha -->|"lightning · rain"| sky
+  sky -->|"heartbeat · health"| mha
+  sky -->|"passes · storms"| influx
+  sky -->|"pictures"| nas
   mha -.->|"watches the weekend home"| influx
   wha -.->|"watches the main home · Tailscale integration"| ts
   ent -.->|"reads HA · web port only"| mha
@@ -165,7 +170,7 @@ flowchart LR
 flowchart TB
   visitor["Browser"] --> cf["Cloudflare DNS + TLS"]
   cf -->|"public pages"| tun["Tunnel"]
-  cf --> acc{"Cloudflare Access<br/>email code"}
+  cf --> acc{"Cloudflare Access<br/>passkey"}
   acc -->|"grafana · entity · ha"| tun
   tun -. "outbound connection" .- ct["web container<br/>firewalled"]
   ct --> site["Personal site"]
@@ -244,6 +249,7 @@ flowchart TD
 flowchart TB
   wha["Weekend HA"] -->|"every state change"| b1[("homeassistant bucket")]
   mha["Main HA"] -->|"over Tailscale"| b3[("main-house bucket")]
+  sky["Sky Cam tracker"] -->|"over Tailscale"| b3
   pve["Proxmox metric server"] --> b2[("proxmox bucket")]
   radio["Telegraf (ADS-B)<br/>aprs2influx"] --> b4[("adsb · aprs buckets")]
   ent["Entity service"] --> b1

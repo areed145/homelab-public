@@ -1,6 +1,6 @@
 # Cameras
 
-**eufy** cameras on a HomeBase 3 at the [weekend home](../houses/weekend-house.md) (a solar SoloCam, three indoor cameras) and one at the [main home](../houses/main-house.md). Local storage on the HomeBase, **no subscription**.
+**eufy** cameras on a HomeBase 3 at the [weekend home](../houses/weekend-house.md) (a solar SoloCam, three indoor cameras) and one at the [main home](../houses/main-house.md). Local storage on the HomeBase, **no subscription**. The Reolink camera on the main home's shed is separate: see [Sky Cam](sky-cam.md).
 
 - **Into [Home Assistant](../automation/home-assistant.md):** the Eufy Mega Security integration from the Marketplace, signed in with a **separate eufy account** that the main account shares devices with. eufy asks for an emailed code the first time.
 - **Into [Apple Home](../automation/apple-home.md):** through HA's HomeKit Bridge, one accessory per camera.

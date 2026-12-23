@@ -6,7 +6,7 @@ A couple of personal web apps used to run on a paid host. They now run at the [w
 flowchart TB
   v["Visitor"] --> cf["Cloudflare DNS + TLS"]
   cf -->|"public pages"| t["Tunnel<br/>(outbound from the container)"]
-  cf --> a{"Access<br/>email code"} --> t
+  cf --> a{"Access<br/>passkey"} --> t
   t --> site["Personal site"]
   t --> g["nginx → Grafana"]
   t --> e["Entity service"]
@@ -15,9 +15,9 @@ flowchart TB
 
 ## The container
 
-- **One unprivileged LXC** (Debian 13, nesting on for Docker), a few cores, 8 GB RAM, 40 GB disk.
+- **One unprivileged LXC** (Debian 13, nesting on for Docker), 4 cores, 12 GB RAM, 40 GB disk.
 - **Proxmox firewall on the container:** inbound only from the LAN to the app ports and ping; outbound to the internet, the router's DNS, InfluxDB, and the three services the tunnel carries. Nothing else on the LAN or the tailnet, so a compromised app can't reach the NAS, the Proxmox UI or HA's other ports.
-- **Docker Compose:** the app(s) and `cloudflared`, which starts once the tunnel token is in `.env`.
+- **Docker Compose:** the app(s), Pocket ID, the [digest](../data/digests.md), and `cloudflared`, which starts once the tunnel token is in `.env`.
 - **Secrets** only in mode-600 `.env` files on the container, typed at hidden prompts. Never in Git.
 - **Trusted proxies:** the app trusts `X-Forwarded-For` only from cloudflared's Docker network, so a client address can't be forged.
 - **Backups:** the nightly Proxmox job covers the container, including app data and its own database dumps.
@@ -27,11 +27,12 @@ flowchart TB
 
 ## Cloudflare Access
 
-- **Zero Trust Free** (up to 50 users), login by **one-time email code**.
+- **Zero Trust Free** (up to 50 users), login by **passkey** since Dec 18, 2026, through [Pocket ID](https://pocket-id.org/), a small self-hosted sign-in service in the same container. (It was a one-time email code before.) Pocket ID's own name is public, because Access sends you there to sign in.
 - One reusable policy (allow, one email address) and two apps: **Homelab admin** (grafana., entity., ha.) and **Site sign-in** (only the site's sign-in path; the rest of the site is public).
 - **Grafana** signs in the user from Access's email header (`auth.proxy`). **Home Assistant** trusts `X-Forwarded-For` from the container (Settings → System → Network → HTTP server) and keeps its own login behind Access.
 - The site checks Access's signed token itself and starts its own session; inside the house (LAN or [Tailscale](remote-access.md)) no sign-in is needed.
 - **The HA iPhone app can't get through Access,** so it stays on Nabu Casa (or Tailscale).
+- **The main home has a tunnel of its own** since Dec 20, 2026, in a small container on its Proxmox host. It carries only the [Sky Cam](../data/sky-cam.md)'s status page, behind the same sign-in. The hub's container is firewalled off from the main home's network, so it can't carry it.
 
 ## Setting up the tunnel
 

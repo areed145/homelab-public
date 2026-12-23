@@ -16,6 +16,8 @@ What's next, in order, across both homes. The runbooks ([weekend home](runbooks/
 - **The main home's housekeeping matches the weekend home's** (Dec 13, 2026): its Proxmox configs are recorded nightly into Git, a merged HA config change deploys itself within seconds, Ping checks push to the phone after 5 minutes down, HA has a home dashboard like the weekend home's, the sprinklers are in HA, and the weather cross-check and the eero speed test are on.
 - **The main home's eero Beacon** has a ping check. That home runs an eero Max 7 with one Beacon, which serves the eave lights' Wi-Fi.
 - **The [digest](data/digests.md)** knows the owner's own truck, and tells a visitor at the front door from someone walking through the side gap.
+- **[Sky Cam](data/sky-cam.md)** (Dec 18 to 23, 2026): a camera on the main home's shed that photographs storms and low planes. Its tracker moved from a container to a Raspberry Pi 5 in the shed on Dec 21, with its own ADS-B receiver, and since Dec 22 it follows planes that turn and each storm gets a video in Grafana.
+- **[Passkey sign-in](platform/public-access.md#cloudflare-access)** (Dec 18, 2026): Cloudflare Access signs in with a passkey through a self-hosted Pocket ID, instead of an emailed code.
 - **The site's [ADS-B page](extras/radio.md)** can hide overflights.
 
 ## 1. At the main home: what's left

@@ -16,12 +16,14 @@ flowchart LR
   end
   subgraph M["Main home"]
     HA2["Home Assistant"]:::ha
+    SKY["Sky Cam tracker"]:::compute
   end
   HA1 -- "every state change" --> DB[("InfluxDB 2")]:::store
   PVE -- "CPU, memory, disk" --> DB
   RADIO -- "ADS-B, APRS" --> DB
   ENT -- "things and connections" --> DB
   HA2 -- "over Tailscale" --> DB
+  SKY -- "passes, storms, live map" --> DB
   DB -- "hourly task" --> DS[("1-hour<br/>downsampled")]:::store
   DB --> G["Grafana"]:::graf
   DS --> G
@@ -68,6 +70,7 @@ That means a broken dashboard is fixed with `git revert`, and a rebuilt Grafana 
 | `proxmox` | The weekend home's Proxmox metric server | Per-guest CPU, memory, disk, network |
 | `proxmox_main` | The main home's Proxmox metric server, over Tailscale | Since Dec 13, 2026. Its own bucket because both houses have a VM called `homeassistant` |
 | `main` | [Main home](../houses/main-house.md) HA, over [Tailscale](../platform/remote-access.md) | Live since Dec 13, 2026; same schema as `homeassistant`, tagged with the house. Two small HA packages also write each entity's Area and floor (`ha_area`) and the device registry (`ha_device`) here, as the weekend home's do |
+| `main_sky` | The [Sky Cam](sky-cam.md) tracker, over Tailscale | The live map: the planes it sees and where the camera will aim. Passes and storms go to `main` |
 | `adsb`, `aprs` | Telegraf and a small Python logger on the radio Pis | Live since Dec 12, 2026 |
 
 **Tokens:** one write token per writer, one read token for Grafana, and a separate **read-only** token for the [digest](digests.md). A setup script creates all of them and writes each straight into the service that uses it, without printing it. InfluxDB can't add a bucket to an existing token, so adding a bucket means a new Grafana read token: a small script makes it, restarts Grafana and deletes the old one.
@@ -101,6 +104,7 @@ Each shows both homes where both have the data. **Weather, Climate and Home Assi
 | **Home Assistant** | HA's own health: load, database, automations, unavailable devices. One home at a time (House dropdown) |
 | **Media** | What's playing in each home |
 | **Lights** | Every light by room: dark when off, colored by brightness when on, history on hover; lights that aren't reporting are outlined |
+| **[Sky Cam](sky-cam.md)** | A live map of the planes and the camera's aim, every pass's burst with what ADS-B predicted and the review answer, and each storm's video with the radar beside it |
 | **Radio** | Aircraft now, farthest and planes today; a live aircraft map with recent tracks; receiver coverage over the chosen time range as kriged contours; every APRS packet the iGate hears, mapped |
 
 ## What it looks like
