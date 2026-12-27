@@ -58,7 +58,7 @@ The weather hub is Wi-Fi only, so in the rack it just needs power and a good sig
 
 | Kind | Devices |
 | --- | --- |
-| Network | eero Max 7 (router) + one eero Beacon (for the outdoor lights' Wi-Fi) |
+| Network | eero Max 7 (router) + one eero Outdoor 7 |
 | Climate | ecobee thermostat + 3 room sensors |
 | Water | Rachio 3 (8 zones); 3 Eve Water Guards planned (attic water heater, washer, kitchen sink) |
 | Media | TCL Roku TV, Roku Streambar Pro, outdoor TV with a Roku Soundbar |
