@@ -171,10 +171,10 @@ flowchart TB
   visitor["Browser"] --> cf["Cloudflare DNS + TLS"]
   cf -->|"public pages"| tun["Tunnel"]
   cf --> acc{"Cloudflare Access<br/>passkey"}
-  acc -->|"grafana · entity · ha"| tun
+  acc -->|"trends · entity · ha"| tun
   tun -. "outbound connection" .- ct["web container<br/>firewalled"]
   ct --> site["Personal site"]
-  ct --> g["Grafana :3000"]
+  ct --> g["Trends<br/>(Grafana :3000)"]
   ct --> e["Entity service"]
   ct --> h["Home Assistant<br/>+ its own login"]
 ```

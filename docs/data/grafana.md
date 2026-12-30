@@ -78,6 +78,7 @@ That means a broken dashboard is fixed with `git revert`, and a rebuilt Grafana 
 ## Grafana
 
 - Data sources, alert rules and dashboards are **provisioned from the repo**. A Python script generates the dashboard JSON, and a timer on the Proxmox host pulls the repo and applies changes every 10 minutes (or immediately on push).
+- **The site is called Trends,** so its name and address don't get mixed up with the product. Grafana is the software that runs it.
 - **nginx in front** of Grafana adds a shared header (logo, links to the other services, Edit/Kiosk toggle) and kiosk view by default.
 - **Custom panel plugins** in the repo, plain JavaScript with no build step: a topology map, a house timeline (with camera pictures on hover), a wind rose, a network graph, a treemap, a lights treemap, an aircraft map and a kriged coverage map. Bump a plugin's version whenever its code changes, or browsers keep the cached copy.
 - **Signed in by [Cloudflare Access](../platform/public-access.md)** from outside (`auth.proxy` with the email header); open on the LAN and Tailscale.
